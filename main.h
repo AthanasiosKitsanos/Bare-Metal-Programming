@@ -1,9 +1,9 @@
 #pragma once
 
 #include <stdint.h>
-#include "terminal/output.h"
+// #include "terminal/output.h"
 #include "terminal/input.h"
-#include "kernel/logger.h"
+// #include "kernel/logger.h"
 #include "kernel/exceptions.h"
 #include "kernel/timer.h"
 #include "kernel/pit.h"
@@ -16,3 +16,4 @@
 #include "cpu/gdt.h"
 #include "tools/stopwatch.h"
 #include "tools/builtin.h"
+#include "terminal/print.h"

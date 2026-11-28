@@ -2,7 +2,7 @@
 
 #include <stdint.h>
 #include "kernel/timer.h"
-#include "terminal/output.h"
+#include "terminal/print.h"
 
 namespace tools
 {
@@ -13,7 +13,7 @@ namespace tools
         public:
             stopwatch(const stopwatch&) = delete;
             stopwatch& operator=(stopwatch&) = delete;
-            
+
             stopwatch() noexcept: start{kernel::timer_ticks()}
             {}
 
@@ -44,8 +44,7 @@ namespace tools
                         }
                     }
 
-                    terminal::output console{};
-                    console << "Time elapsed: " << elapsed_ms << "ms\n";
+                    terminal::print<"Time Elapsed: ">();
                 }
             }
     };

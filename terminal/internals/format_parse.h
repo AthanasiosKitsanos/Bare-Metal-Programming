@@ -182,7 +182,7 @@ namespace terminal::format_parser
 
         public:
             static constexpr size_t size{temp_collection.counter};
-            static constexpr size_t total_arguments{temp_collection.argument_count};
+            static constexpr size_t total_arguments{temp_collection.total_arguments};
 
         private:
             token entries[size];

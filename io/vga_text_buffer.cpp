@@ -17,7 +17,7 @@ namespace
 
 namespace io
 {
-    [[REGPARM(3)]] [[gnu::hot]] [[gnu::noinline]]
+    [[REGPARM(3)]] [[gnu::hot]] [[gnu::noinline]] [[nodiscard]]
     vga_state_packed vga_text_buffer::write_on_screen(vga_state_packed state_snapshot, const char *ptr, size_t length) noexcept
     {
         const uint32_t color{static_cast<uint32_t>(state_snapshot >> layout::isolate_color)};
@@ -42,7 +42,7 @@ namespace io
         return state_snapshot;
     }
 
-    [[gnu::noinline]] [[REGPARM(1)]] [[gnu::cold]]
+    [[gnu::noinline]] [[REGPARM(1)]] [[gnu::cold]] [[nodiscard]]
     vga_state_packed vga_text_buffer::reset(vga_state_packed s) noexcept
     {
         const volatile uint32_t* source{begin_32() + ((static_cast<uint8_t>(s >> layout::isolate_base_row) * vga_width) >> 1)};
@@ -76,7 +76,7 @@ namespace io
         hardware_cursor::set_display_start(0);
     }
 
-    [[REGPARM(2)]] [[gnu::noinline]]
+    [[REGPARM(2)]] [[gnu::noinline]] [[nodiscard]]
     vga_state_packed vga_text_buffer::put(vga_state_packed state_snapshot, const char c) noexcept
     {
         const uint32_t color{static_cast<uint32_t>(state_snapshot >> layout::isolate_color)};
@@ -89,7 +89,7 @@ namespace io
         return state_snapshot;
     }
 
-    [[gnu::noinline]] [[gnu::cold]] [[REGPARM(1)]]
+    [[gnu::noinline]] [[gnu::cold]] [[REGPARM(1)]] [[nodiscard]]
     vga_state_packed vga_text_buffer::remove_last_char(vga_state_packed state_snapshot) noexcept
     {
         if((state_snapshot & ~layout::keep_color_n_reset) != 0)
@@ -100,7 +100,7 @@ namespace io
         return state_snapshot;
     }
 
-    [[REGPARM(1)]] [[gnu::noinline]]
+    [[REGPARM(1)]] [[gnu::noinline]] [[nodiscard]]
     vga_state_packed vga_text_buffer::next_line(vga_state_packed state_snapshot) noexcept
     {
             state_snapshot &= layout::reset_column;
@@ -124,7 +124,7 @@ namespace io
         return state_snapshot;
     }
 
-    [[REGPARM(1)]] [[gnu::noinline]]
+    [[REGPARM(1)]] [[gnu::noinline]] [[nodiscard]]
     vga_state_packed vga_text_buffer::move_backwards(vga_state_packed state_snapshot) noexcept
     {
         constexpr vga_state_packed e{static_cast<vga_state_packed>((vga_width << layout::isolate_column) - layout::step)};
@@ -148,7 +148,7 @@ namespace io
     }
 
     // The destination is one that is already written
-    [[REGPARM(2)]] [[gnu::noinline]]
+    [[REGPARM(2)]] [[gnu::noinline]] [[nodiscard]]
     vga_state_packed vga_text_buffer::move_cursor_left_n(vga_state_packed state_snapshot, const uint8_t count) noexcept
     {
         uint16_t pos{get_position(state_snapshot)};
@@ -173,7 +173,7 @@ namespace io
     }
 
     // The destination is one that is already written
-    [[REGPARM(2)]] [[gnu::noinline]]
+    [[REGPARM(2)]] [[gnu::noinline]] [[nodiscard]]
     vga_state_packed vga_text_buffer::move_cursor_right_n(vga_state_packed state_snapshot, const uint8_t count) noexcept
     {
         uint16_t pos{get_position(state_snapshot)};

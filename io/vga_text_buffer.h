@@ -58,36 +58,37 @@ namespace io
 
         static void clear() noexcept;
 
-        [[gnu::noinline]] [[gnu::cold]] [[REGPARM(1)]]
+        [[gnu::noinline]] [[gnu::cold]] [[REGPARM(1)]] [[nodiscard]]
         static vga_state_packed remove_last_char(vga_state_packed state_snapshot) noexcept;
 
-        [[REGPARM(1)]] [[gnu::noinline]]
+        [[REGPARM(1)]] [[gnu::noinline]] [[nodiscard]]
         static vga_state_packed move_backwards(vga_state_packed snapshot) noexcept;
 
-        [[REGPARM(1)]] [[gnu::noinline]]
+        [[REGPARM(1)]] [[gnu::noinline]] [[nodiscard]]
         static vga_state_packed next_line(vga_state_packed snapshot) noexcept;
 
         // No inline to avoid inlining inside a hotpath and taking more bytes in L1i  cache lines
         // Called about once per 14400 characters and more often when lines are cut short by '\n', hence cold.
-        [[gnu::noinline]] [[REGPARM(1)]] [[gnu::cold]]
+        [[gnu::noinline]] [[REGPARM(1)]] [[gnu::cold]] [[nodiscard]]
         static vga_state_packed reset(vga_state_packed) noexcept;
 
-        [[REGPARM(3)]] [[gnu::hot]] [[gnu::noinline]]
+        [[REGPARM(3)]] [[gnu::hot]] [[gnu::noinline]] [[nodiscard]]
         static vga_state_packed write_on_screen(vga_state_packed state_snapshot, const char* ptr, size_t length) noexcept;
 
-        [[REGPARM(2)]] [[gnu::noinline]]
+        [[REGPARM(2)]] [[gnu::noinline]] [[nodiscard]]
         static vga_state_packed put(vga_state_packed state_snapshot, const char c) noexcept;
 
-        [[REGPARM(2)]] [[gnu::noinline]]
+        [[REGPARM(2)]] [[gnu::noinline]] [[nodiscard]]
         static vga_state_packed move_cursor_left_n(vga_state_packed state_snapshot, const uint8_t count) noexcept;
 
-        [[REGPARM(2)]] [[gnu::noinline]]
+        [[REGPARM(2)]] [[gnu::noinline]] [[nodiscard]]
         static vga_state_packed move_cursor_right_n(vga_state_packed state_snapshot, const uint8_t count) noexcept;
 
-        // t is called when the '\n' is detected
-        [[gnu::noinline]]
+        // Called when the '\n' is detected
+        [[gnu::always_inline]] [[nodiscard]]
         static vga_state_packed new_line(vga_state_packed state_snapshot) noexcept
         {
+            // In case of compiling in 64-bit, the index can only move forward by vga_width - column
             if constexpr(types_t::wide)
             {
                 state_snapshot += static_cast<vga_state_packed>(vga_width - static_cast<uint8_t>(state_snapshot >> layout::isolate_column));
@@ -151,7 +152,7 @@ namespace io
         inline static volatile uint32_t* cell_32(const vga_state_packed s) noexcept { return reinterpret_cast<volatile uint32_t*>(VGA_BASE + (get_position(s) << 1)); }
 
 
-        [[gnu::always_inline]]
+        [[gnu::always_inline]] [[nodiscard]]
         inline static vga_state_packed line_start(vga_state_packed state_snapshot) noexcept
         {
             const vga_state_packed steps_to_lstart{layout::step * static_cast<uint8_t>(state_snapshot >> layout::isolate_column)};
