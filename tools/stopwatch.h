@@ -44,7 +44,7 @@ namespace tools
                         }
                     }
 
-                    terminal::print<"Time Elapsed: ">();
+                    terminal::print<"Time Elapsed: {}">(elapsed_ms);
                 }
             }
     };

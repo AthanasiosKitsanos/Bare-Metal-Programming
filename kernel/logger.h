@@ -15,7 +15,7 @@ namespace kernel
 
         public:
             // Constructor
-            constexpr logger() noexcept = default;
+            // constexpr logger() noexcept = default;
             ~logger() noexcept = default;
 
             logger(const logger&) = delete;

@@ -21,9 +21,9 @@ namespace terminal
 
         [&]<size_t... I>(sequence::index_list<I...>)
         {
-            auto step = [&]<size_t J>(sequence::index_list<J>)
+            auto step = [&]<size_t T>(sequence::index_list<T>)
             {
-                constexpr format_parser::token t{tkn_collection{}[J]};
+                constexpr format_parser::token t{tkn_collection{}[T]};
                 if constexpr(t.o_type == format_parser::output_type::plain_text)
                 {
                     if constexpr(t.length > 1)
@@ -36,13 +36,54 @@ namespace terminal
                     }
 
                 }
+                else if constexpr(t.o_type == format_parser::output_type::special_character)
+                {
+                    constexpr char c{Fmt.data[t.base]};
+                    if constexpr(c == '\n')
+                    {
+                        [&]<size_t... Z>(sequence::index_list<Z...>)
+                        {
+                            ((static_cast<void>(Z), state_snapshot = output::go_to_next_line(state_snapshot)), ...);
+                        }(sequence::make_index_list<t.length>{});
+                    }
+                    else if constexpr(c == '\t')
+                    {
+                        static_assert(t.length <= output::spaces_t::max_tabs, "To meny consecutive '\\t: at most one line of tabs stops (vga_width/ 8). Split them across prints or separate them with other text");
+                        state_snapshot = output::horizontal_tab(state_snapshot, t.length);
+                    }
+                    else if constexpr(c == '\r')
+                    {
+                        state_snapshot = output::go_to_line_start(state_snapshot);
+                    }
+                    else static_assert(false, "Control character recognized by is_special_character has no branch in print's step: add one, or remove it from is_special_character");
+                }
+                else if constexpr(t.o_type == format_parser::output_type::argument)
+                {
+                    if constexpr(t.rep == format_parser::representation::bin)
+                    {
+
+                    }
+                    else if constexpr(t.rep == format_parser::representation::hex)
+                    {
+
+                    }
+                    else if constexpr(t.rep == format_parser::representation::lex)
+                    {
+                        static_assert(types::equal<Args, bool>::value, "Argument for lexical representation must be a bool type");
+                    }
+                    else
+                    {
+
+                    }
+                }
                 else
                 {
-
+                    static_assert(false, "Unhandled output_type: add a branch for it in print's step");
                 }
             };
 
             (step(sequence::index_list<I>{}), ...);
+
         }(sequence::make_index_list<tkn_collection::size>{});
         output::write_vga_state(state_snapshot);
         output::sync_cursor(state_snapshot);

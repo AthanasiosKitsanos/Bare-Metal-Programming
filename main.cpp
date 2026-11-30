@@ -17,22 +17,13 @@ extern "C" [[noreturn]] void kernel_main()
     {
         kernel::memory::e820_memory_map map{kernel::memory::get_e820_memory_map()};
         kernel::memory::pmm_initialize(&map, reinterpret_cast<uintptr_t>(&_kernel_start), reinterpret_cast<uintptr_t>(&_kernel_end));
-
-        // for(const kernel::memory::e820_entry* entry{map.entries}; entry < map.entries + map.count; ++entry)
-        // {
-        //     out << terminal::hex
-        //     << "Start: " << entry->base
-        //     << " End: " << entry->base + entry->length << " Type: " << types[static_cast<uint32_t>(entry->type)]
-        //     << '\n';
-        // }
-
-        // out << terminal::dec << "Total frames: " << kernel::memory::pmm_total_frames() << '\n';
     }
 
     kernel::initialize_exceptions();
     drivers::initialize();
 
-    terminal::print<"Hello">();
+    terminal::print<"AB">();
+
     // app::shell shell{};
     asm volatile("sti");
     // shell.run();

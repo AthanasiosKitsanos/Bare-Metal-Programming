@@ -10,7 +10,8 @@ namespace terminal::format_parser
     enum class output_type: uint8_t
     {
         plain_text = 0,
-        argument = 1
+        argument = 1,
+        special_character = 2
     };
 
     enum class representation: uint8_t
@@ -23,6 +24,7 @@ namespace terminal::format_parser
 
     struct token
     {
+        // in case of the o_type is an argument, base is used as the ascending order of them
         size_t base{0};
         size_t length{0};
         output_type o_type{output_type::plain_text};
@@ -40,35 +42,68 @@ namespace terminal::format_parser
         no_opening_or_escape_closed_brace = 5, // "}"
         contiguous_reprs = 6, // "{hx}" or "{hl}"
         invalid_repr = 7, // "{x}" anything that is not h,b or l representation formats
+        special_ch = 8
     };
 
     struct report
     {
-        uint8_t width{0};
+        uint32_t width{0};
         lexeme_kind kind{lexeme_kind::wrong_syntax};
         representation rep{representation::dec};
     };
 
-    void format_error_internal_parser_bug_report_this();
-    void format_error_unclosed_brace_add_closing_brace();
-    void format_error_unclosed_brace_add_closing_or_escape_brace();
-    void format_error_no_opening_brace_add_opening_or_escape_brace();
-    void format_error_contiguous_reprs_add_only_one();
-    void format_error_invalid_repr_did_you_mean_h_or_b_or_l();
+    void wrong_syntax_error() noexcept;
+    void format_error_unclosed_brace_add_closing_brace() noexcept;
+    void format_error_unclosed_brace_add_closing_or_escape_brace() noexcept;
+    void format_error_no_opening_brace_add_opening_or_escape_brace() noexcept;
+    void format_error_contiguous_reprs_add_only_one() noexcept;
+    void format_error_invalid_repr_did_you_mean_h_or_b_or_l() noexcept;
+    void format_error_invalid_special_character() noexcept;
 
-    // Recognizes the lexeme that starts at 'index'. Does not loop.
+    consteval bool is_special_character(const char c) noexcept
+    {
+        switch(c)
+        {
+            // Valid special characters
+            case '\n': case '\t': case '\r':
+                return true;
+            // Special characters that will not be handled
+            case '\b':
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    // Recognizes the lexeme that starts at 'index' and returns its kind and width.
     //
+    // Control characters ('\n', '\t', '\r'):
+    //   A run of the SAME control character is one lexeme. Its token means
+    //   "the character data[base], repeated 'length' times".
+    //   A different control character starts a new run: "\n\t\n" gives three tokens.
+    //   This is the only branch that loops. It stops at the first character that
+    //   differs from the previous one. Since data[index] is a control character,
+    //   every character in the run is that same character, and '\0' never equals it,
+    //   so the loop stops at data[N - 1] at the latest and never reads data[N].
+    //
+    // Braces ('{', '}'): does not loop.
     // Bounds safety relies on two rules working together:
     //   1. Caller contract: index <= N - 2 (only real characters, never the '\0').
     //      Therefore index + 1 <= N - 1, so reading data[index + 1] is always in bounds.
     //   2. Sentinel: data[N - 1] is always '\0'. data[index + 2] is read only when
     //      data[index + 1] is not '\0'. A letter is not '\0',
     //      so index + 1 <= N - 2, which means index + 2 <= N - 1, still in bounds.
-
-    // Changing the caller's loop bound or the order of the reads breaks this proof.
+    //
+    // Changing the caller's loop bound or the order of the reads breaks these proofs.
     template<size_t N>
     consteval report locate_characteristics(const tools::fixed_string<N> Fmt, const size_t index) noexcept
     {
+        if(is_special_character(Fmt.data[index]))
+        {
+            uint32_t width{1};
+            for(size_t i{index + 1}; Fmt.data[i] == Fmt.data[i - 1]; ++i) ++width;
+            return report{width, lexeme_kind::special_ch};
+        }
         if(Fmt.data[index] == '{')
         {
             switch(Fmt.data[index + 1])
@@ -116,7 +151,8 @@ namespace terminal::format_parser
         constexpr const token& operator[](const size_t index) const noexcept { return entries[index]; }
     };
 
-    void wrong_syntax_error() noexcept;
+
+    consteval bool is_argument_start(const char c) noexcept { return c == '{' || c == '}'; }
 
     template<size_t N>
     consteval token_collection<N - 1> generate_token_collection(const tools::fixed_string<N> Fmt) noexcept
@@ -137,7 +173,7 @@ namespace terminal::format_parser
         for(size_t i{0}; i < end;)
         {
             const char c{Fmt.data[i]};
-            if(c != '{' && c != '}')
+            if(!is_argument_start(c) && !is_special_character(c))
             {
                 ++i;
                 continue;
@@ -147,15 +183,18 @@ namespace terminal::format_parser
             switch(rpt.kind)
             {
                 case lexeme_kind::argument_placeholder:
-                    collection[collection.counter++] = token{0, 0, output_type::argument, rpt.rep};
+                    collection[collection.counter++] = token{collection.total_arguments++, 0, output_type::argument, rpt.rep};
                     text_start = i + rpt.width;
-                    ++collection.total_arguments;
                     break;
                 case lexeme_kind::escape:
                     text_start = i + 1;
                     break;
+                case lexeme_kind::special_ch:
+                    collection[collection.counter++] = token{i, rpt.width, output_type::special_character, rpt.rep};
+                    text_start = i + rpt.width;
+                    break;
                 case lexeme_kind::wrong_syntax:
-                    format_error_internal_parser_bug_report_this();
+                    wrong_syntax_error();
                 case lexeme_kind::unclosed_brace:
                     format_error_unclosed_brace_add_closing_brace();
                 case lexeme_kind::unclosed_or_opening_escape:

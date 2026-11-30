@@ -9,7 +9,6 @@ namespace app
     class alignas(64) shell
     {
         terminal::input m_input;
-        terminal::output m_output;
         uint8_t m_is_running;
 
         [[gnu::regparm(1)]]

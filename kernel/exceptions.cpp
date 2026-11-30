@@ -1,6 +1,6 @@
 #include "idt.h"
 #include "pic.h"
-#include "logger.h"
+// #include "logger.h"
 #include "exceptions.h"
 #include "internal/interrupt_frame.h"
 #include "timer.h"
@@ -31,12 +31,12 @@ namespace
     using interrupt_handler = void (*)(kernel::interrupt_frame*) noexcept [[gnu::regparm(1)]];
 
     #define X(vector, name, title, mnemonic) extern "C" void isr_##vector() noexcept;
-        
+
     CPU_INTERRUPT_LIST
     #undef X
 
     #define X(vector, name_space, name, title, mnemonic) extern "C" void irq_##vector() noexcept;
-        
+
     HARDWARE_INTERRUPT_LIST
     #undef X
 
@@ -49,7 +49,7 @@ namespace
         constexpr exception_descriptor name##_desc{vector, irq_##vector, title, mnemonic};
     HARDWARE_INTERRUPT_LIST
     #undef X
-    
+
     [[gnu::always_inline]]
     inline void install_exception(const exception_descriptor& ex) noexcept
     {
@@ -61,20 +61,20 @@ namespace
         for(;;) asm volatile("cli; hlt");
     }
 
-    kernel::logger log{};
+    // kernel::logger log{};
 
     [[gnu::regparm(1)]] [[noreturn]]
     void handle_exception(const char* name, const char* mnemonic, kernel::interrupt_frame* frame) noexcept
     {
-        log.error() << "CPU exception: " << name << ' ' << mnemonic
-        << terminal::hex << "\nEIP:" << frame->eip << "\nEFLAGS:" << frame->eflags << "\nError Code:" << frame->error_code
-        << "\nEAX:" << frame->eax << "     ECX:" << frame->ecx << "\nEDX:" << frame->edx << " EBX:" << frame->ebx
-        << "\nESP:" << frame->esp << " EBP:" << frame->ebp << "\nESI:" << frame->esi << "  EDI:" << frame->edi
-        << "\nVector:" << frame->vector << '\n';
-        log.panic("Unhandled CPU exception");
+        // log.error() << "CPU exception: " << name << ' ' << mnemonic
+        // << terminal::hex << "\nEIP:" << frame->eip << "\nEFLAGS:" << frame->eflags << "\nError Code:" << frame->error_code
+        // << "\nEAX:" << frame->eax << "     ECX:" << frame->ecx << "\nEDX:" << frame->edx << " EBX:" << frame->ebx
+        // << "\nESP:" << frame->esp << " EBP:" << frame->ebp << "\nESI:" << frame->esi << "  EDI:" << frame->edi
+        // << "\nVector:" << frame->vector << '\n';
+        // log.panic("Unhandled CPU exception");
     }
 
-    [[gnu::regparm(1)]] [[noreturn]] 
+    [[gnu::regparm(1)]] [[noreturn]]
     void handle_cpu_exception(kernel::interrupt_frame* frame) noexcept
     {
         switch(frame->vector)
@@ -87,7 +87,7 @@ namespace
 
             default:
             {
-                log.warning() << "No handler registered in vector " << frame->vector;
+                // log.warning() << "No handler registered in vector " << frame->vector;
                 halt_forever();
             }
         }
@@ -98,9 +98,9 @@ namespace
     {
         if(!frame) halt_forever();
         const uint32_t vector{frame->vector};
-        log.error() << "Unhandled interrupt vector: " << vector << "\nError Code: " << frame->error_code
-        << "\nEIP: " << terminal::hex << frame->eip << '\n' << terminal::dec;
-        if(vector >= irq_base && vector <= irq_max) return;
+        // log.error() << "Unhandled interrupt vector: " << vector << "\nError Code: " << frame->error_code
+        // << "\nEIP: " << terminal::hex << frame->eip << '\n' << terminal::dec;
+        // if(vector >= irq_base && vector <= irq_max) return;
         halt_forever();
     }
 
@@ -119,7 +119,7 @@ namespace
                 *(entries + vector) = handle_cpu_exception;
             CPU_INTERRUPT_LIST
             #undef X
-            
+
             #define X(vector, name_space, name, title, mnemonic)    \
                 *(entries + vector) = name_space::handle_##name;
             HARDWARE_INTERRUPT_LIST

@@ -1206,30 +1206,30 @@ namespace kernel::memory
         // Changes bitmap values without restoring them
         void allocate_8_frames() noexcept
         {
-            *g_bitmap.start = 0x0F;
-            g_bitmap.start[1] = 0xF0;
-            const uint8_t* curr{g_bitmap.start};
+            // *g_bitmap.start = 0x0F;
+            // g_bitmap.start[1] = 0xF0;
+            // const uint8_t* curr{g_bitmap.start};
 
-            allocation_run run{};
-            constexpr size_t frames{8};
-            contiguous_8_core(&run, frames, (curr + 2), &curr);
-            terminal::output out{};
+            // allocation_run run{};
+            // constexpr size_t frames{8};
+            // contiguous_8_core(&run, frames, (curr + 2), &curr);
+            // terminal::output out{};
 
-            if(run.length >= frames) out << "Found\n";
-            else out << "Not Found\n";
+            // if(run.length >= frames) out << "Found\n";
+            // else out << "Not Found\n";
 
-            const bit_n_byte start{get_bit_n_byte(run.start_frame)};
-            const bit_n_byte end{get_bit_n_byte(run.start_frame + frames - 1)};
-            out << "Frames: " << frames
-            << "\nLength: " << run.length
-            << "\nStart value: " << terminal::hex << *g_bitmap.start << terminal::dec
-            << "\nByte index: " << start.byte_index
-            << "\nBit index: " << start.bit_index;
+            // const bit_n_byte start{get_bit_n_byte(run.start_frame)};
+            // const bit_n_byte end{get_bit_n_byte(run.start_frame + frames - 1)};
+            // out << "Frames: " << frames
+            // << "\nLength: " << run.length
+            // << "\nStart value: " << terminal::hex << *g_bitmap.start << terminal::dec
+            // << "\nByte index: " << start.byte_index
+            // << "\nBit index: " << start.bit_index;
 
-            out << "\n\nEnd value: " << terminal::hex << g_bitmap.start[1] << terminal::dec
-            << "\nByte end: " << end.byte_index
-            << "\nBit end: " << end.bit_index
-            << "\nCurrent Finished: " << static_cast<size_t>(curr - g_bitmap.start);
+            // out << "\n\nEnd value: " << terminal::hex << g_bitmap.start[1] << terminal::dec
+            // << "\nByte end: " << end.byte_index
+            // << "\nBit end: " << end.bit_index
+            // << "\nCurrent Finished: " << static_cast<size_t>(curr - g_bitmap.start);
         }
     }
 }

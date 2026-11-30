@@ -247,8 +247,8 @@ namespace driver
         flush_keyboard_output_buffer();
         if(!send_keyboard_byte_and_wait_ack(set_leds_command) || !send_keyboard_byte_and_wait_ack(all_leds_off))
         {
-            kernel::logger log;
-            log.warning() << "Failed to initialize Keyboard\n";
+            // kernel::logger log;
+            // log.warning() << "Failed to initialize Keyboard\n";
             return;
         }
     }

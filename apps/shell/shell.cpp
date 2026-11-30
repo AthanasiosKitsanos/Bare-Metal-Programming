@@ -83,7 +83,7 @@ namespace
 
 namespace app
 {
-    shell::shell() noexcept: m_input{}, m_output{}, m_is_running{true}
+    shell::shell() noexcept: m_input{}, m_is_running{true}
     {}
 
     [[gnu::regparm(1)]]
@@ -113,7 +113,7 @@ namespace app
             g_command_functions.entries[index](this);
             return;
         }
-        m_output << "Command not found\n";
+        // m_output << "Command not found\n";
     }
 
     [[gnu::regparm(1)]]
@@ -121,7 +121,7 @@ namespace app
     {
         while(m_is_running == 1)
         {
-            m_output << "my_OS:> ";
+            // m_output << "my_OS:> ";
             m_input.start();
             execute_command();
             m_input.reset();
@@ -132,37 +132,40 @@ namespace app
     void shell::clear() noexcept
     {
         m_input.reset();
-        m_output.clear();
+        // m_output.clear();
     }
 
     [[gnu::regparm(1)]]
     void shell::exit() noexcept
     {
         m_is_running = 0;
-        m_output << "Program terminated\n";
+        // m_output << "Program terminated\n";
     }
 
     [[gnu::regparm(1)]]
-    void shell::flag() noexcept { m_output << "mm_flag: " << cpu::features::get() << '\n'; }
+    void shell::flag() noexcept
+    {
+        // m_output << "mm_flag: " << cpu::features::get() << '\n';
+    }
 
     [[gnu::regparm(1)]]
     void shell::ticks() noexcept
     {
-        m_output << "Ticks: " << kernel::timer_ticks() << '\n';
+        // m_output << "Ticks: " << kernel::timer_ticks() << '\n';
     }
 
     [[gnu::regparm(1)]]
     void shell::interrupt_stack() noexcept
     {
         const uintptr_t interrupt_stack{reinterpret_cast<uintptr_t>(&_interrupt_stack_top) - reinterpret_cast<uintptr_t>(&_interrupt_stack_bottom)};
-        m_output << interrupt_stack << " bytes\n";
+        // m_output << interrupt_stack << " bytes\n";
     }
 
     [[gnu::regparm(1)]]
     void shell::kernel_stack() noexcept
     {
         const uintptr_t kernel_stack{reinterpret_cast<uintptr_t>(&_kernel_stack_top) - reinterpret_cast<uintptr_t>(&_kernel_stack_bottom)};
-        m_output << kernel_stack << " bytes\n";
+        // m_output << kernel_stack << " bytes\n";
     }
 
     [[gnu::regparm(1)]]
