@@ -115,8 +115,8 @@ namespace io
         [[gnu::always_inline]]
         constexpr static inline uint16_t make_entry(T color, const unsigned char c) noexcept
         {
-            constexpr bool is_8_bit{types::equal<T, color_code>::value};
-            static_assert(types::equal<T, uint32_t>::value || is_8_bit, "The color must to be a 32-bit or 8-bit value");
+            constexpr bool is_8_bit{types::cmp::equal<T, color_code>::value};
+            static_assert(types::cmp::equal<T, uint32_t>::value || is_8_bit, "The color must to be a 32-bit or 8-bit value");
             if constexpr(is_8_bit)
             {
                 return static_cast<uint16_t>((color << 8) | c);

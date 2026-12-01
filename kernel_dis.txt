@@ -522,7 +522,7 @@ Disassembly of section .text:
   10061d:	f4                   	hlt
   10061e:	eb fd                	jmp    10061d <halt_interrupt_table>
 
-00100620 <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)65, (char)8, (char)66}}>()>:
+00100620 <void terminal::print<tools::fixed_string<3ul>{char [3]{(char)65, (char)66}}>()>:
   100620:	55                   	push   %ebp
   100621:	89 e5                	mov    %esp,%ebp
   100623:	53                   	push   %ebx
@@ -531,7 +531,7 @@ Disassembly of section .text:
   100628:	5b                   	pop    %ebx
   100629:	fa                   	cli
   10062a:	a1 d8 32 10 00       	mov    0x1032d8,%eax
-  10062f:	b9 03 00 00 00       	mov    $0x3,%ecx
+  10062f:	b9 02 00 00 00       	mov    $0x2,%ecx
   100634:	ba e0 2b 10 00       	mov    $0x102be0,%edx
   100639:	e8 e2 23 00 00       	call   102a20 <io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)>
   10063e:	89 c1                	mov    %eax,%ecx
@@ -546,7 +546,7 @@ Disassembly of section .text:
   100659:	01 d0                	add    %edx,%eax
   10065b:	e8 00 25 00 00       	call   102b60 <io::hardware_cursor::set_position(unsigned short)>
   100660:	80 e7 02             	and    $0x2,%bh
-  100663:	74 01                	je     100666 <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)65, (char)8, (char)66}}>()+0x46>
+  100663:	74 01                	je     100666 <void terminal::print<tools::fixed_string<3ul>{char [3]{(char)65, (char)66}}>()+0x46>
   100665:	fb                   	sti
   100666:	8b 5d fc             	mov    -0x4(%ebp),%ebx
   100669:	c9                   	leave
@@ -577,7 +577,7 @@ Disassembly of section .text:
   1006b1:	e8 8a 1b 00 00       	call   102240 <kernel::memory::pmm_initialize(kernel::memory::e820_memory_map const*, unsigned long, unsigned long)>
   1006b6:	e8 95 00 00 00       	call   100750 <kernel::initialize_exceptions()>
   1006bb:	e8 b0 1d 00 00       	call   102470 <driver::initialize_keyboard()>
-  1006c0:	e8 5b ff ff ff       	call   100620 <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)65, (char)8, (char)66}}>()>
+  1006c0:	e8 5b ff ff ff       	call   100620 <void terminal::print<tools::fixed_string<3ul>{char [3]{(char)65, (char)66}}>()>
   1006c5:	fb                   	sti
   1006c6:	66 90                	xchg   %ax,%ax
   1006c8:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi

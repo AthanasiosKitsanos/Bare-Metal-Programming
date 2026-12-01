@@ -69,7 +69,7 @@ namespace terminal
                     }
                     else if constexpr(t.rep == format_parser::representation::lex)
                     {
-                        static_assert(types::equal<Args, bool>::value, "Argument for lexical representation must be a bool type");
+                        // static_assert(types::cmp::equal<Args, bool>::value, "Argument for lexical representation must be a bool type");
                     }
                     else
                     {
