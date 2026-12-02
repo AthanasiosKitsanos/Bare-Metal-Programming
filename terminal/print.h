@@ -8,6 +8,29 @@
 
 namespace terminal
 {
+    // Compile-time formatted print to the VGA text terminal.
+    // Usage: terminal::print<"format">(args...);
+    // Format string (Fmt):
+    //   {}   decimal (dec)         {h}  hexadecimal (hex)
+    //   {b}  binary (bin)          {l}  lexical, bool only: "true" / "false"
+    //   {{   prints '{'            }}   prints '}'
+    //   The number of placeholders must equal the number of arguments (checked at compile time).
+    //
+    // Control characters:
+    //   '\n', '\t' and '\r' are handled ONLY when written inside Fmt.
+    //   The parser turns them into terminal operations at compile time.
+    //
+    // Text arguments (char, const char*):
+    //   Printed as-is, glyph by glyph. A control character inside an argument
+    //   is NOT executed; it appears as its code page 437 symbol (e.g. '\n' -> ◙).
+    //   Put line breaks in Fmt instead:  print<"{}\n">(name), not print<"{}">("name\n").
+    //
+    // Preconditions:
+    //   - A const char* argument must point to a '\0'-terminated string.
+    //     Its length is found by scanning for '\0' (one read per character).
+    //
+    // The whole call runs under an interrupt_guard: the VGA state is loaded once,
+    // updated through every token, then stored once and the cursor synced.
     template<tools::fixed_string Fmt, typename... Args>
     [[REGPARM(3)]]
     void print(Args... values) noexcept
@@ -48,7 +71,7 @@ namespace terminal
                     }
                     else if constexpr(c == '\t')
                     {
-                        static_assert(t.length <= output::spaces_t::max_tabs, "To meny consecutive '\\t: at most one line of tabs stops (vga_width/ 8). Split them across prints or separate them with other text");
+                        static_assert(t.length <= output::spaces_t::max_tabs, "To many consecutive '\\t: at most one line of tabs stops (vga_width/ 8). Split them across prints or separate them with other text");
                         state_snapshot = output::horizontal_tab(state_snapshot, t.length);
                     }
                     else if constexpr(c == '\r')
@@ -59,22 +82,39 @@ namespace terminal
                 }
                 else if constexpr(t.o_type == format_parser::output_type::argument)
                 {
-                    if constexpr(t.rep == format_parser::representation::bin)
+                    using variable = types::get_type<t.base, Args...>;
+                    const auto var_value{variable::value(values...)};
+                    if constexpr(types::cmp::equal<typename variable::type, char>::value)
                     {
-
+                        state_snapshot = output::write_single_character(state_snapshot, var_value);
                     }
-                    else if constexpr(t.rep == format_parser::representation::hex)
+                    else if constexpr(types::cmp::equal<typename variable::type, const char*>::value)
                     {
-
-                    }
-                    else if constexpr(t.rep == format_parser::representation::lex)
-                    {
-                        // static_assert(types::cmp::equal<Args, bool>::value, "Argument for lexical representation must be a bool type");
+                        const char* ptr{var_value};
+                        while(*ptr != '\0') ++ptr;
+                        size_t length{static_cast<size_t>(ptr - var_value)};
+                        state_snapshot = output::write_text(state_snapshot, var_value, length);
                     }
                     else
                     {
+                        if constexpr(t.rep == format_parser::representation::bin)
+                        {
 
+                        }
+                        else if constexpr(t.rep == format_parser::representation::hex)
+                        {
+
+                        }
+                        else if constexpr(t.rep == format_parser::representation::lex)
+                        {
+                            static_assert(types::cmp::equal<typename variable::type, bool>::value, "To use lexical, the type of the value needs to be a bool");
+                        }
+                        else
+                        {
+
+                        }
                     }
+
                 }
                 else
                 {
