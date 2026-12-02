@@ -22,8 +22,6 @@ extern "C" [[noreturn]] void kernel_main()
     kernel::initialize_exceptions();
     drivers::initialize();
 
-    terminal::print<"AB">();
-
     // app::shell shell{};
     asm volatile("sti");
     // shell.run();
