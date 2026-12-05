@@ -6,7 +6,7 @@ namespace
     constexpr char table[] =  {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
     [[gnu::always_inline]]
-    inline char hex_digit(uint8_t nibble) noexcept { return *(table + nibble); }
+    inline char hex_digit(uint8_t nibble) noexcept { return table[nibble]; }
 }
 
 namespace terminal
