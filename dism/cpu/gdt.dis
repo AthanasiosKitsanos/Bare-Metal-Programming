@@ -1,0 +1,18 @@
+
+obj/cpu/gdt.o:     file format elf32-i386
+
+
+Disassembly of section .text._ZN3cpu3gdt10initializeEv:
+
+00000000 <cpu::gdt::initialize()>:
+   0:	b8 10 00 00 00       	mov    $0x10,%eax
+   5:	0f 01 15 00 00 00 00 	lgdtl  0x0
+			8: R_386_32	.rodata._ZN12_GLOBAL__N_1L6g_descE
+   c:	8e d8                	mov    %eax,%ds
+   e:	8e c0                	mov    %eax,%es
+  10:	8e e0                	mov    %eax,%fs
+  12:	8e e8                	mov    %eax,%gs
+  14:	8e d0                	mov    %eax,%ss
+  16:	ea 1d 00 00 00 08 00 	ljmp   $0x8,$0x1d
+			17: R_386_32	.text._ZN3cpu3gdt10initializeEv
+  1d:	c3                   	ret

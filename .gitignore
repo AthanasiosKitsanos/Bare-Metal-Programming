@@ -1,9 +1,1 @@
-bin
-obj
 .vscode
-.zed
-elf
-lib
-.clangd
-ci_files
-dism

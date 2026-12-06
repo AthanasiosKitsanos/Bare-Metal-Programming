@@ -1,0 +1,596 @@
+
+obj/io/vga_text_buffer.o:     file format elf32-i386
+
+
+Disassembly of section .text._ZN2io3vga7copy_32ILm3840EEEPVmPVKmS3_:
+
+00000000 <unsigned long volatile* io::vga::copy_32<3840ul>(unsigned long const volatile*, unsigned long volatile*)>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	56                   	push   %esi
+   4:	89 d6                	mov    %edx,%esi
+   6:	53                   	push   %ebx
+   7:	8d 98 00 0f 00 00    	lea    0xf00(%eax),%ebx
+   d:	8d 76 00             	lea    0x0(%esi),%esi
+  10:	8b 08                	mov    (%eax),%ecx
+  12:	83 c0 04             	add    $0x4,%eax
+  15:	83 c2 04             	add    $0x4,%edx
+  18:	89 4a fc             	mov    %ecx,-0x4(%edx)
+  1b:	39 c3                	cmp    %eax,%ebx
+  1d:	75 f1                	jne    10 <unsigned long volatile* io::vga::copy_32<3840ul>(unsigned long const volatile*, unsigned long volatile*)+0x10>
+  1f:	8d 86 00 0f 00 00    	lea    0xf00(%esi),%eax
+  25:	5b                   	pop    %ebx
+  26:	5e                   	pop    %esi
+  27:	5d                   	pop    %ebp
+  28:	c3                   	ret
+
+Disassembly of section .text._ZN2io3vga10copy_sse_2ILm3840EEEPVmPVKmS3_:
+
+00000000 <unsigned long volatile* io::vga::copy_sse_2<3840ul>(unsigned long const volatile*, unsigned long volatile*)>:
+   0:	89 c1                	mov    %eax,%ecx
+   2:	31 c0                	xor    %eax,%eax
+   4:	eb 1a                	jmp    20 <unsigned long volatile* io::vga::copy_sse_2<3840ul>(unsigned long const volatile*, unsigned long volatile*)+0x20>
+   6:	66 90                	xchg   %ax,%ax
+   8:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+   f:	00 
+  10:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  17:	00 
+  18:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  1f:	00 
+  20:	66 0f 6f 04 01       	movdqa (%ecx,%eax,1),%xmm0
+  25:	0f 29 04 02          	movaps %xmm0,(%edx,%eax,1)
+  29:	83 c0 10             	add    $0x10,%eax
+  2c:	3d 00 0f 00 00       	cmp    $0xf00,%eax
+  31:	75 ed                	jne    20 <unsigned long volatile* io::vga::copy_sse_2<3840ul>(unsigned long const volatile*, unsigned long volatile*)+0x20>
+  33:	8d 82 00 0f 00 00    	lea    0xf00(%edx),%eax
+  39:	c3                   	ret
+
+Disassembly of section .text._ZN2io3vga10copy_avx_2ILm3840EEEPVmPVKmS3_:
+
+00000000 <unsigned long volatile* io::vga::copy_avx_2<3840ul>(unsigned long const volatile*, unsigned long volatile*)>:
+   0:	89 c1                	mov    %eax,%ecx
+   2:	31 c0                	xor    %eax,%eax
+   4:	eb 1a                	jmp    20 <unsigned long volatile* io::vga::copy_avx_2<3840ul>(unsigned long const volatile*, unsigned long volatile*)+0x20>
+   6:	66 90                	xchg   %ax,%ax
+   8:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+   f:	00 
+  10:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  17:	00 
+  18:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  1f:	00 
+  20:	c5 fd 6f 04 01       	vmovdqa (%ecx,%eax,1),%ymm0
+  25:	c5 fd 7f 04 02       	vmovdqa %ymm0,(%edx,%eax,1)
+  2a:	83 c0 20             	add    $0x20,%eax
+  2d:	3d 00 0f 00 00       	cmp    $0xf00,%eax
+  32:	75 ec                	jne    20 <unsigned long volatile* io::vga::copy_avx_2<3840ul>(unsigned long const volatile*, unsigned long volatile*)+0x20>
+  34:	8d 82 00 0f 00 00    	lea    0xf00(%edx),%eax
+  3a:	c5 f8 77             	vzeroupper
+  3d:	c3                   	ret
+
+Disassembly of section .text._ZN2io3vga7fill_32ILm253759264EEEvPVmm:
+
+00000000 <void io::vga::fill_32<253759264ul>(unsigned long volatile*, unsigned long)>:
+   0:	83 e2 fc             	and    $0xfffffffc,%edx
+   3:	01 c2                	add    %eax,%edx
+   5:	39 d0                	cmp    %edx,%eax
+   7:	73 4b                	jae    54 <void io::vga::fill_32<253759264ul>(unsigned long volatile*, unsigned long)+0x54>
+   9:	89 c1                	mov    %eax,%ecx
+   b:	c7 00 20 0f 20 0f    	movl   $0xf200f20,(%eax)
+  11:	83 c0 04             	add    $0x4,%eax
+  14:	f7 d1                	not    %ecx
+  16:	01 d1                	add    %edx,%ecx
+  18:	c1 e9 02             	shr    $0x2,%ecx
+  1b:	39 d0                	cmp    %edx,%eax
+  1d:	73 39                	jae    58 <void io::vga::fill_32<253759264ul>(unsigned long volatile*, unsigned long)+0x58>
+  1f:	83 e1 01             	and    $0x1,%ecx
+  22:	74 1c                	je     40 <void io::vga::fill_32<253759264ul>(unsigned long volatile*, unsigned long)+0x40>
+  24:	c7 00 20 0f 20 0f    	movl   $0xf200f20,(%eax)
+  2a:	83 c0 04             	add    $0x4,%eax
+  2d:	39 d0                	cmp    %edx,%eax
+  2f:	73 28                	jae    59 <void io::vga::fill_32<253759264ul>(unsigned long volatile*, unsigned long)+0x59>
+  31:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
+  38:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  3f:	00 
+  40:	c7 00 20 0f 20 0f    	movl   $0xf200f20,(%eax)
+  46:	83 c0 08             	add    $0x8,%eax
+  49:	c7 40 fc 20 0f 20 0f 	movl   $0xf200f20,-0x4(%eax)
+  50:	39 d0                	cmp    %edx,%eax
+  52:	72 ec                	jb     40 <void io::vga::fill_32<253759264ul>(unsigned long volatile*, unsigned long)+0x40>
+  54:	c3                   	ret
+  55:	8d 76 00             	lea    0x0(%esi),%esi
+  58:	c3                   	ret
+  59:	c3                   	ret
+
+Disassembly of section .text._ZN2io3vga10fill_sse_2ILm253759264EEEvPVmm:
+
+00000000 <void io::vga::fill_sse_2<253759264ul>(unsigned long volatile*, unsigned long)>:
+   0:	83 e2 f0             	and    $0xfffffff0,%edx
+   3:	01 c2                	add    %eax,%edx
+   5:	39 d0                	cmp    %edx,%eax
+   7:	73 45                	jae    4e <void io::vga::fill_sse_2<253759264ul>(unsigned long volatile*, unsigned long)+0x4e>
+   9:	b9 20 0f 20 0f       	mov    $0xf200f20,%ecx
+   e:	66 0f 6e c1          	movd   %ecx,%xmm0
+  12:	89 c1                	mov    %eax,%ecx
+  14:	83 c0 10             	add    $0x10,%eax
+  17:	f7 d1                	not    %ecx
+  19:	66 0f 70 c0 00       	pshufd $0x0,%xmm0,%xmm0
+  1e:	0f 29 40 f0          	movaps %xmm0,-0x10(%eax)
+  22:	01 d1                	add    %edx,%ecx
+  24:	c1 e9 04             	shr    $0x4,%ecx
+  27:	39 d0                	cmp    %edx,%eax
+  29:	73 25                	jae    50 <void io::vga::fill_sse_2<253759264ul>(unsigned long volatile*, unsigned long)+0x50>
+  2b:	83 e1 01             	and    $0x1,%ecx
+  2e:	74 10                	je     40 <void io::vga::fill_sse_2<253759264ul>(unsigned long volatile*, unsigned long)+0x40>
+  30:	0f 29 00             	movaps %xmm0,(%eax)
+  33:	83 c0 10             	add    $0x10,%eax
+  36:	39 d0                	cmp    %edx,%eax
+  38:	73 17                	jae    51 <void io::vga::fill_sse_2<253759264ul>(unsigned long volatile*, unsigned long)+0x51>
+  3a:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
+  40:	0f 29 00             	movaps %xmm0,(%eax)
+  43:	83 c0 20             	add    $0x20,%eax
+  46:	0f 29 40 f0          	movaps %xmm0,-0x10(%eax)
+  4a:	39 d0                	cmp    %edx,%eax
+  4c:	72 f2                	jb     40 <void io::vga::fill_sse_2<253759264ul>(unsigned long volatile*, unsigned long)+0x40>
+  4e:	c3                   	ret
+  4f:	90                   	nop
+  50:	c3                   	ret
+  51:	c3                   	ret
+
+Disassembly of section .text._ZN2io3vga10fill_avx_2ILm253759264EEEvPVmm:
+
+00000000 <void io::vga::fill_avx_2<253759264ul>(unsigned long volatile*, unsigned long)>:
+   0:	83 e2 e0             	and    $0xffffffe0,%edx
+   3:	01 c2                	add    %eax,%edx
+   5:	39 d0                	cmp    %edx,%eax
+   7:	73 4a                	jae    53 <void io::vga::fill_avx_2<253759264ul>(unsigned long volatile*, unsigned long)+0x53>
+   9:	b9 20 0f 20 0f       	mov    $0xf200f20,%ecx
+   e:	c5 f9 6e c1          	vmovd  %ecx,%xmm0
+  12:	89 c1                	mov    %eax,%ecx
+  14:	83 c0 20             	add    $0x20,%eax
+  17:	c4 e2 7d 58 c0       	vpbroadcastd %xmm0,%ymm0
+  1c:	f7 d1                	not    %ecx
+  1e:	01 d1                	add    %edx,%ecx
+  20:	c5 fd 7f 40 e0       	vmovdqa %ymm0,-0x20(%eax)
+  25:	c1 e9 05             	shr    $0x5,%ecx
+  28:	39 d0                	cmp    %edx,%eax
+  2a:	73 24                	jae    50 <void io::vga::fill_avx_2<253759264ul>(unsigned long volatile*, unsigned long)+0x50>
+  2c:	83 e1 01             	and    $0x1,%ecx
+  2f:	74 0f                	je     40 <void io::vga::fill_avx_2<253759264ul>(unsigned long volatile*, unsigned long)+0x40>
+  31:	c5 fd 7f 00          	vmovdqa %ymm0,(%eax)
+  35:	83 c0 20             	add    $0x20,%eax
+  38:	39 d0                	cmp    %edx,%eax
+  3a:	73 14                	jae    50 <void io::vga::fill_avx_2<253759264ul>(unsigned long volatile*, unsigned long)+0x50>
+  3c:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
+  40:	c5 fd 7f 00          	vmovdqa %ymm0,(%eax)
+  44:	83 c0 40             	add    $0x40,%eax
+  47:	c5 fd 7f 40 e0       	vmovdqa %ymm0,-0x20(%eax)
+  4c:	39 d0                	cmp    %edx,%eax
+  4e:	72 f0                	jb     40 <void io::vga::fill_avx_2<253759264ul>(unsigned long volatile*, unsigned long)+0x40>
+  50:	c5 f8 77             	vzeroupper
+  53:	c3                   	ret
+
+Disassembly of section .text.unlikely._ZN2io15vga_text_buffer5resetEm:
+
+00000000 <io::vga_text_buffer::reset(unsigned long)>:
+   0:	55                   	push   %ebp
+   1:	ba a0 80 0b 00       	mov    $0xb80a0,%edx
+   6:	89 e5                	mov    %esp,%ebp
+   8:	56                   	push   %esi
+   9:	0f b6 35 00 00 00 00 	movzbl 0x0,%esi
+			c: R_386_32	_mm_flag
+  10:	53                   	push   %ebx
+  11:	89 c3                	mov    %eax,%ebx
+  13:	c1 e8 10             	shr    $0x10,%eax
+  16:	0f b6 c0             	movzbl %al,%eax
+  19:	81 e3 00 00 00 ff    	and    $0xff000000,%ebx
+  1f:	69 c0 a0 00 00 00    	imul   $0xa0,%eax,%eax
+  25:	05 00 80 0b 00       	add    $0xb8000,%eax
+  2a:	ff 14 b5 00 00 00 00 	call   *0x0(,%esi,4)
+			2d: R_386_32	io::vga::g_copy_dispatch<3840ul>
+  31:	ba a0 00 00 00       	mov    $0xa0,%edx
+  36:	ff 14 b5 00 00 00 00 	call   *0x0(,%esi,4)
+			39: R_386_32	io::vga::g_fill_dispatch<253759264ul>
+  3d:	89 d8                	mov    %ebx,%eax
+  3f:	5b                   	pop    %ebx
+  40:	5e                   	pop    %esi
+  41:	0d 00 18 01 00       	or     $0x11800,%eax
+  46:	5d                   	pop    %ebp
+  47:	c3                   	ret
+
+Disassembly of section .text._ZN2io15vga_text_buffer5clearEv:
+
+00000000 <io::vga_text_buffer::clear()>:
+   0:	55                   	push   %ebp
+   1:	b8 00 80 0b 00       	mov    $0xb8000,%eax
+   6:	ba a0 0f 00 00       	mov    $0xfa0,%edx
+   b:	89 e5                	mov    %esp,%ebp
+   d:	83 ec 08             	sub    $0x8,%esp
+  10:	0f b6 0d 00 00 00 00 	movzbl 0x0,%ecx
+			13: R_386_32	_mm_flag
+  17:	ff 14 8d 00 00 00 00 	call   *0x0(,%ecx,4)
+			1a: R_386_32	io::vga::g_fill_dispatch<253759264ul>
+  1e:	31 c0                	xor    %eax,%eax
+  20:	81 25 00 00 00 00 00 	andl   $0xff000000,0x0
+  27:	00 00 ff 
+			22: R_386_32	io::vga_text_buffer::state
+  2a:	c9                   	leave
+  2b:	e9 fc ff ff ff       	jmp    2c <io::vga_text_buffer::clear()+0x2c>
+			2c: R_386_PC32	io::hardware_cursor::set_display_start(unsigned short)
+
+Disassembly of section .text.unlikely._ZN2io15vga_text_buffer9next_lineEm:
+
+00000000 <io::vga_text_buffer::next_line(unsigned long) [clone .cold]>:
+   0:	89 d8                	mov    %ebx,%eax
+   2:	e8 fc ff ff ff       	call   3 <io::vga_text_buffer::next_line(unsigned long) [clone .cold]+0x3>
+			3: R_386_PC32	io::vga_text_buffer::reset(unsigned long)
+   7:	89 c3                	mov    %eax,%ebx
+   9:	c1 e8 10             	shr    $0x10,%eax
+   c:	89 c6                	mov    %eax,%esi
+   e:	e9 57 00 00 00       	jmp    6a <io::vga_text_buffer::next_line(unsigned long) [clone .cold]+0x6a>
+			f: R_386_PC32	.text._ZN2io15vga_text_buffer9next_lineEm
+
+Disassembly of section .text._ZN2io15vga_text_buffer9next_lineEm:
+
+00000000 <io::vga_text_buffer::next_line(unsigned long)>:
+   0:	55                   	push   %ebp
+   1:	30 c0                	xor    %al,%al
+   3:	89 e5                	mov    %esp,%ebp
+   5:	56                   	push   %esi
+   6:	53                   	push   %ebx
+   7:	8d 98 00 01 00 00    	lea    0x100(%eax),%ebx
+   d:	89 da                	mov    %ebx,%edx
+   f:	c1 ea 08             	shr    $0x8,%edx
+  12:	80 fa 19             	cmp    $0x19,%dl
+  15:	74 09                	je     20 <io::vga_text_buffer::next_line(unsigned long)+0x20>
+  17:	89 d8                	mov    %ebx,%eax
+  19:	5b                   	pop    %ebx
+  1a:	5e                   	pop    %esi
+  1b:	5d                   	pop    %ebp
+  1c:	c3                   	ret
+  1d:	8d 76 00             	lea    0x0(%esi),%esi
+  20:	8d 98 00 00 01 00    	lea    0x10000(%eax),%ebx
+  26:	89 d8                	mov    %ebx,%eax
+  28:	c1 e8 10             	shr    $0x10,%eax
+  2b:	89 c6                	mov    %eax,%esi
+  2d:	3c b3                	cmp    $0xb3,%al
+  2f:	0f 87 fc ff ff ff    	ja     31 <io::vga_text_buffer::next_line(unsigned long)+0x31>
+			31: R_386_PC32	.text.unlikely._ZN2io15vga_text_buffer9next_lineEm
+  35:	0f b6 d7             	movzbl %bh,%edx
+  38:	0f b6 c0             	movzbl %al,%eax
+  3b:	0f b6 0d 00 00 00 00 	movzbl 0x0,%ecx
+			3e: R_386_32	_mm_flag
+  42:	01 d0                	add    %edx,%eax
+  44:	ba a0 00 00 00       	mov    $0xa0,%edx
+  49:	8d 04 80             	lea    (%eax,%eax,4),%eax
+  4c:	c1 e0 05             	shl    $0x5,%eax
+  4f:	05 00 80 0b 00       	add    $0xb8000,%eax
+  54:	ff 14 8d 00 00 00 00 	call   *0x0(,%ecx,4)
+			57: R_386_32	io::vga::g_fill_dispatch<253759264ul>
+  5b:	89 f0                	mov    %esi,%eax
+  5d:	0f b6 c0             	movzbl %al,%eax
+  60:	8d 04 80             	lea    (%eax,%eax,4),%eax
+  63:	c1 e0 04             	shl    $0x4,%eax
+  66:	0f b7 c0             	movzwl %ax,%eax
+  69:	e8 fc ff ff ff       	call   6a <io::vga_text_buffer::next_line(unsigned long)+0x6a>
+			6a: R_386_PC32	io::hardware_cursor::set_display_start(unsigned short)
+  6e:	89 d8                	mov    %ebx,%eax
+  70:	5b                   	pop    %ebx
+  71:	5e                   	pop    %esi
+  72:	5d                   	pop    %ebp
+  73:	c3                   	ret
+
+Disassembly of section .text.hot._ZN2io15vga_text_buffer15write_on_screenEmPKcm:
+
+00000000 <io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	57                   	push   %edi
+   4:	56                   	push   %esi
+   5:	53                   	push   %ebx
+   6:	83 ec 1c             	sub    $0x1c,%esp
+   9:	89 4d e0             	mov    %ecx,-0x20(%ebp)
+   c:	85 c9                	test   %ecx,%ecx
+   e:	74 7a                	je     8a <io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)+0x8a>
+  10:	89 d3                	mov    %edx,%ebx
+  12:	89 c2                	mov    %eax,%edx
+  14:	0f b6 cc             	movzbl %ah,%ecx
+  17:	c1 ea 10             	shr    $0x10,%edx
+  1a:	0f b6 f2             	movzbl %dl,%esi
+  1d:	01 f1                	add    %esi,%ecx
+  1f:	8d 34 89             	lea    (%ecx,%ecx,4),%esi
+  22:	0f b6 c8             	movzbl %al,%ecx
+  25:	c1 e6 04             	shl    $0x4,%esi
+  28:	01 f1                	add    %esi,%ecx
+  2a:	8d bc 09 00 80 0b 00 	lea    0xb8000(%ecx,%ecx,1),%edi
+  31:	89 7d e4             	mov    %edi,-0x1c(%ebp)
+  34:	89 d7                	mov    %edx,%edi
+  36:	66 81 e7 00 ff       	and    $0xff00,%di
+  3b:	2e 8d 74 26 00       	lea    %cs:0x0(%esi,%eiz,1),%esi
+  40:	8b 4d e0             	mov    -0x20(%ebp),%ecx
+  43:	0f b6 d0             	movzbl %al,%edx
+  46:	be 50 00 00 00       	mov    $0x50,%esi
+  4b:	29 d6                	sub    %edx,%esi
+  4d:	39 ce                	cmp    %ecx,%esi
+  4f:	0f 47 f1             	cmova  %ecx,%esi
+  52:	8d 0c 33             	lea    (%ebx,%esi,1),%ecx
+  55:	39 cb                	cmp    %ecx,%ebx
+  57:	73 26                	jae    7f <io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)+0x7f>
+  59:	89 75 dc             	mov    %esi,-0x24(%ebp)
+  5c:	8b 55 e4             	mov    -0x1c(%ebp),%edx
+  5f:	90                   	nop
+  60:	0f b6 33             	movzbl (%ebx),%esi
+  63:	83 c3 01             	add    $0x1,%ebx
+  66:	83 c2 02             	add    $0x2,%edx
+  69:	09 fe                	or     %edi,%esi
+  6b:	66 89 72 fe          	mov    %si,-0x2(%edx)
+  6f:	39 d9                	cmp    %ebx,%ecx
+  71:	75 ed                	jne    60 <io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)+0x60>
+  73:	8b 55 e4             	mov    -0x1c(%ebp),%edx
+  76:	8b 75 dc             	mov    -0x24(%ebp),%esi
+  79:	8d 0c 72             	lea    (%edx,%esi,2),%ecx
+  7c:	89 4d e4             	mov    %ecx,-0x1c(%ebp)
+  7f:	01 f0                	add    %esi,%eax
+  81:	3c 4f                	cmp    $0x4f,%al
+  83:	77 13                	ja     98 <io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)+0x98>
+  85:	29 75 e0             	sub    %esi,-0x20(%ebp)
+  88:	75 b6                	jne    40 <io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)+0x40>
+  8a:	83 c4 1c             	add    $0x1c,%esp
+  8d:	5b                   	pop    %ebx
+  8e:	5e                   	pop    %esi
+  8f:	5f                   	pop    %edi
+  90:	5d                   	pop    %ebp
+  91:	c3                   	ret
+  92:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
+  98:	e8 fc ff ff ff       	call   99 <io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)+0x99>
+			99: R_386_PC32	io::vga_text_buffer::next_line(unsigned long)
+  9d:	89 c1                	mov    %eax,%ecx
+  9f:	0f b6 d4             	movzbl %ah,%edx
+  a2:	c1 e9 10             	shr    $0x10,%ecx
+  a5:	0f b6 c9             	movzbl %cl,%ecx
+  a8:	01 ca                	add    %ecx,%edx
+  aa:	8d 14 92             	lea    (%edx,%edx,4),%edx
+  ad:	c1 e2 05             	shl    $0x5,%edx
+  b0:	81 c2 00 80 0b 00    	add    $0xb8000,%edx
+  b6:	89 55 e4             	mov    %edx,-0x1c(%ebp)
+  b9:	eb ca                	jmp    85 <io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)+0x85>
+
+Disassembly of section .text._ZN2io15vga_text_buffer3putEmc:
+
+00000000 <io::vga_text_buffer::put(unsigned long, char)>:
+   0:	55                   	push   %ebp
+   1:	89 c1                	mov    %eax,%ecx
+   3:	0f b6 d2             	movzbl %dl,%edx
+   6:	c1 e9 10             	shr    $0x10,%ecx
+   9:	89 e5                	mov    %esp,%ebp
+   b:	53                   	push   %ebx
+   c:	89 cb                	mov    %ecx,%ebx
+   e:	81 e3 00 ff 00 00    	and    $0xff00,%ebx
+  14:	09 da                	or     %ebx,%edx
+  16:	0f b6 d9             	movzbl %cl,%ebx
+  19:	0f b6 cc             	movzbl %ah,%ecx
+  1c:	01 d9                	add    %ebx,%ecx
+  1e:	8d 1c 89             	lea    (%ecx,%ecx,4),%ebx
+  21:	0f b6 c8             	movzbl %al,%ecx
+  24:	83 c0 01             	add    $0x1,%eax
+  27:	c1 e3 04             	shl    $0x4,%ebx
+  2a:	01 d9                	add    %ebx,%ecx
+  2c:	01 c9                	add    %ecx,%ecx
+  2e:	66 89 91 00 80 0b 00 	mov    %dx,0xb8000(%ecx)
+  35:	3c 4f                	cmp    $0x4f,%al
+  37:	77 07                	ja     40 <io::vga_text_buffer::put(unsigned long, char)+0x40>
+  39:	8b 5d fc             	mov    -0x4(%ebp),%ebx
+  3c:	c9                   	leave
+  3d:	c3                   	ret
+  3e:	66 90                	xchg   %ax,%ax
+  40:	8b 5d fc             	mov    -0x4(%ebp),%ebx
+  43:	c9                   	leave
+  44:	e9 fc ff ff ff       	jmp    45 <io::vga_text_buffer::put(unsigned long, char)+0x45>
+			45: R_386_PC32	io::vga_text_buffer::next_line(unsigned long)
+
+Disassembly of section .text._ZN2io15vga_text_buffer14move_backwardsEm:
+
+00000000 <io::vga_text_buffer::move_backwards(unsigned long)>:
+   0:	84 c0                	test   %al,%al
+   2:	75 1c                	jne    20 <io::vga_text_buffer::move_backwards(unsigned long)+0x20>
+   4:	8d 90 4f ff ff ff    	lea    -0xb1(%eax),%edx
+   a:	f6 c4 ff             	test   $0xff,%ah
+   d:	75 09                	jne    18 <io::vga_text_buffer::move_backwards(unsigned long)+0x18>
+   f:	89 c2                	mov    %eax,%edx
+  11:	a9 00 00 ff 00       	test   $0xff0000,%eax
+  16:	75 18                	jne    30 <io::vga_text_buffer::move_backwards(unsigned long)+0x30>
+  18:	89 d0                	mov    %edx,%eax
+  1a:	c3                   	ret
+  1b:	2e 8d 74 26 00       	lea    %cs:0x0(%esi,%eiz,1),%esi
+  20:	8d 50 ff             	lea    -0x1(%eax),%edx
+  23:	89 d0                	mov    %edx,%eax
+  25:	c3                   	ret
+  26:	66 90                	xchg   %ax,%ax
+  28:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  2f:	00 
+  30:	81 ea b1 ff 00 00    	sub    $0xffb1,%edx
+  36:	55                   	push   %ebp
+  37:	89 d0                	mov    %edx,%eax
+  39:	c1 e8 10             	shr    $0x10,%eax
+  3c:	0f b6 c0             	movzbl %al,%eax
+  3f:	89 e5                	mov    %esp,%ebp
+  41:	83 ec 18             	sub    $0x18,%esp
+  44:	8d 04 80             	lea    (%eax,%eax,4),%eax
+  47:	89 55 f4             	mov    %edx,-0xc(%ebp)
+  4a:	c1 e0 04             	shl    $0x4,%eax
+  4d:	0f b7 c0             	movzwl %ax,%eax
+  50:	e8 fc ff ff ff       	call   51 <io::vga_text_buffer::move_backwards(unsigned long)+0x51>
+			51: R_386_PC32	io::hardware_cursor::set_display_start(unsigned short)
+  55:	8b 45 f4             	mov    -0xc(%ebp),%eax
+  58:	c9                   	leave
+  59:	c3                   	ret
+
+Disassembly of section .text.unlikely._ZN2io15vga_text_buffer16remove_last_charEm:
+
+00000000 <io::vga_text_buffer::remove_last_char(unsigned long)>:
+   0:	a9 ff ff ff 00       	test   $0xffffff,%eax
+   5:	74 37                	je     3e <io::vga_text_buffer::remove_last_char(unsigned long)+0x3e>
+   7:	55                   	push   %ebp
+   8:	89 e5                	mov    %esp,%ebp
+   a:	53                   	push   %ebx
+   b:	52                   	push   %edx
+   c:	e8 fc ff ff ff       	call   d <io::vga_text_buffer::remove_last_char(unsigned long)+0xd>
+			d: R_386_PC32	io::vga_text_buffer::move_backwards(unsigned long)
+  11:	89 c2                	mov    %eax,%edx
+  13:	0f b6 cc             	movzbl %ah,%ecx
+  16:	c1 ea 10             	shr    $0x10,%edx
+  19:	89 d3                	mov    %edx,%ebx
+  1b:	0f b6 d2             	movzbl %dl,%edx
+  1e:	01 d1                	add    %edx,%ecx
+  20:	0f b6 d0             	movzbl %al,%edx
+  23:	81 e3 00 ff 00 00    	and    $0xff00,%ebx
+  29:	6b c9 50             	imul   $0x50,%ecx,%ecx
+  2c:	83 cb 20             	or     $0x20,%ebx
+  2f:	01 ca                	add    %ecx,%edx
+  31:	01 d2                	add    %edx,%edx
+  33:	66 89 9a 00 80 0b 00 	mov    %bx,0xb8000(%edx)
+  3a:	59                   	pop    %ecx
+  3b:	5b                   	pop    %ebx
+  3c:	5d                   	pop    %ebp
+  3d:	c3                   	ret
+  3e:	c3                   	ret
+
+Disassembly of section .text._ZN2io15vga_text_buffer18move_cursor_left_nEmh:
+
+00000000 <io::vga_text_buffer::move_cursor_left_n(unsigned long, unsigned char)>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	57                   	push   %edi
+   4:	56                   	push   %esi
+   5:	89 c6                	mov    %eax,%esi
+   7:	c1 ee 10             	shr    $0x10,%esi
+   a:	53                   	push   %ebx
+   b:	89 c3                	mov    %eax,%ebx
+   d:	89 f0                	mov    %esi,%eax
+   f:	0f b6 c8             	movzbl %al,%ecx
+  12:	0f b6 c7             	movzbl %bh,%eax
+  15:	01 c8                	add    %ecx,%eax
+  17:	0f b6 cb             	movzbl %bl,%ecx
+  1a:	83 ec 1c             	sub    $0x1c,%esp
+  1d:	8d 04 80             	lea    (%eax,%eax,4),%eax
+  20:	c1 e0 04             	shl    $0x4,%eax
+  23:	01 c1                	add    %eax,%ecx
+  25:	0f b6 c2             	movzbl %dl,%eax
+  28:	66 39 c8             	cmp    %cx,%ax
+  2b:	89 cf                	mov    %ecx,%edi
+  2d:	0f 47 c1             	cmova  %ecx,%eax
+  30:	89 f1                	mov    %esi,%ecx
+  32:	29 c7                	sub    %eax,%edi
+  34:	0f b7 c7             	movzwl %di,%eax
+  37:	66 89 7d e6          	mov    %di,-0x1a(%ebp)
+  3b:	bf cd cc cc cc       	mov    $0xcccccccd,%edi
+  40:	f7 e7                	mul    %edi
+  42:	c1 ea 06             	shr    $0x6,%edx
+  45:	89 d0                	mov    %edx,%eax
+  47:	38 d1                	cmp    %dl,%cl
+  49:	0f 46 c6             	cmovbe %esi,%eax
+  4c:	89 c7                	mov    %eax,%edi
+  4e:	38 ca                	cmp    %cl,%dl
+  50:	72 3e                	jb     90 <io::vga_text_buffer::move_cursor_left_n(unsigned long, unsigned char)+0x90>
+  52:	89 f9                	mov    %edi,%ecx
+  54:	b8 b0 ff ff ff       	mov    $0xffffffb0,%eax
+  59:	81 e3 00 00 00 ff    	and    $0xff000000,%ebx
+  5f:	0f af c2             	imul   %edx,%eax
+  62:	0f b6 c9             	movzbl %cl,%ecx
+  65:	02 45 e6             	add    -0x1a(%ebp),%al
+  68:	83 c4 1c             	add    $0x1c,%esp
+  6b:	0f b6 c0             	movzbl %al,%eax
+  6e:	c1 e1 10             	shl    $0x10,%ecx
+  71:	09 c8                	or     %ecx,%eax
+  73:	09 c3                	or     %eax,%ebx
+  75:	89 f8                	mov    %edi,%eax
+  77:	29 c2                	sub    %eax,%edx
+  79:	0f b6 c2             	movzbl %dl,%eax
+  7c:	c1 e0 08             	shl    $0x8,%eax
+  7f:	09 d8                	or     %ebx,%eax
+  81:	5b                   	pop    %ebx
+  82:	5e                   	pop    %esi
+  83:	5f                   	pop    %edi
+  84:	5d                   	pop    %ebp
+  85:	c3                   	ret
+  86:	66 90                	xchg   %ax,%ax
+  88:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  8f:	00 
+  90:	0f b6 c0             	movzbl %al,%eax
+  93:	89 55 e0             	mov    %edx,-0x20(%ebp)
+  96:	8d 04 80             	lea    (%eax,%eax,4),%eax
+  99:	c1 e0 04             	shl    $0x4,%eax
+  9c:	0f b7 c0             	movzwl %ax,%eax
+  9f:	e8 fc ff ff ff       	call   a0 <io::vga_text_buffer::move_cursor_left_n(unsigned long, unsigned char)+0xa0>
+			a0: R_386_PC32	io::hardware_cursor::set_display_start(unsigned short)
+  a4:	8b 55 e0             	mov    -0x20(%ebp),%edx
+  a7:	eb a9                	jmp    52 <io::vga_text_buffer::move_cursor_left_n(unsigned long, unsigned char)+0x52>
+
+Disassembly of section .text._ZN2io15vga_text_buffer19move_cursor_right_nEmh:
+
+00000000 <io::vga_text_buffer::move_cursor_right_n(unsigned long, unsigned char)>:
+   0:	55                   	push   %ebp
+   1:	0f b6 d2             	movzbl %dl,%edx
+   4:	89 e5                	mov    %esp,%ebp
+   6:	57                   	push   %edi
+   7:	bf cd cc cc cc       	mov    $0xcccccccd,%edi
+   c:	56                   	push   %esi
+   d:	89 c6                	mov    %eax,%esi
+   f:	c1 ee 10             	shr    $0x10,%esi
+  12:	53                   	push   %ebx
+  13:	89 c3                	mov    %eax,%ebx
+  15:	89 f0                	mov    %esi,%eax
+  17:	0f b6 c8             	movzbl %al,%ecx
+  1a:	0f b6 c7             	movzbl %bh,%eax
+  1d:	01 c8                	add    %ecx,%eax
+  1f:	83 ec 1c             	sub    $0x1c,%esp
+  22:	8d 0c 80             	lea    (%eax,%eax,4),%ecx
+  25:	0f b6 c3             	movzbl %bl,%eax
+  28:	c1 e1 04             	shl    $0x4,%ecx
+  2b:	01 c8                	add    %ecx,%eax
+  2d:	b9 bf 3f 00 00       	mov    $0x3fbf,%ecx
+  32:	29 c1                	sub    %eax,%ecx
+  34:	66 39 d1             	cmp    %dx,%cx
+  37:	0f 47 ca             	cmova  %edx,%ecx
+  3a:	01 c8                	add    %ecx,%eax
+  3c:	66 89 45 e6          	mov    %ax,-0x1a(%ebp)
+  40:	0f b7 c0             	movzwl %ax,%eax
+  43:	f7 e7                	mul    %edi
+  45:	8d 46 18             	lea    0x18(%esi),%eax
+  48:	c1 ea 06             	shr    $0x6,%edx
+  4b:	38 d0                	cmp    %dl,%al
+  4d:	89 d7                	mov    %edx,%edi
+  4f:	0f 43 f8             	cmovae %eax,%edi
+  52:	89 f0                	mov    %esi,%eax
+  54:	83 ef 18             	sub    $0x18,%edi
+  57:	89 f9                	mov    %edi,%ecx
+  59:	38 c8                	cmp    %cl,%al
+  5b:	74 17                	je     74 <io::vga_text_buffer::move_cursor_right_n(unsigned long, unsigned char)+0x74>
+  5d:	0f b6 c1             	movzbl %cl,%eax
+  60:	89 55 e0             	mov    %edx,-0x20(%ebp)
+  63:	8d 04 80             	lea    (%eax,%eax,4),%eax
+  66:	c1 e0 04             	shl    $0x4,%eax
+  69:	0f b7 c0             	movzwl %ax,%eax
+  6c:	e8 fc ff ff ff       	call   6d <io::vga_text_buffer::move_cursor_right_n(unsigned long, unsigned char)+0x6d>
+			6d: R_386_PC32	io::hardware_cursor::set_display_start(unsigned short)
+  71:	8b 55 e0             	mov    -0x20(%ebp),%edx
+  74:	b8 b0 ff ff ff       	mov    $0xffffffb0,%eax
+  79:	81 e3 00 00 00 ff    	and    $0xff000000,%ebx
+  7f:	0f af c2             	imul   %edx,%eax
+  82:	02 45 e6             	add    -0x1a(%ebp),%al
+  85:	83 c4 1c             	add    $0x1c,%esp
+  88:	0f b6 c0             	movzbl %al,%eax
+  8b:	09 c3                	or     %eax,%ebx
+  8d:	89 f8                	mov    %edi,%eax
+  8f:	0f b6 c0             	movzbl %al,%eax
+  92:	c1 e0 10             	shl    $0x10,%eax
+  95:	09 c3                	or     %eax,%ebx
+  97:	89 f8                	mov    %edi,%eax
+  99:	29 c2                	sub    %eax,%edx
+  9b:	0f b6 c2             	movzbl %dl,%eax
+  9e:	c1 e0 08             	shl    $0x8,%eax
+  a1:	09 d8                	or     %ebx,%eax
+  a3:	5b                   	pop    %ebx
+  a4:	5e                   	pop    %esi
+  a5:	5f                   	pop    %edi
+  a6:	5d                   	pop    %ebp
+  a7:	c3                   	ret

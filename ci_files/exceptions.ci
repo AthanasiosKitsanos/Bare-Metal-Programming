@@ -1,0 +1,23 @@
+graph: { title: "kernel/exceptions.cpp"
+node: { title: "kernel/exceptions.cpp:_ZN12_GLOBAL__N_1L20handle_cpu_exceptionEPN6kernel15interrupt_frameE" label: "void {anonymous}::handle_cpu_exception(kernel::interrupt_frame*)\nkernel/exceptions.cpp:78:10\n4 bytes (static)" }
+node: { title: "kernel/exceptions.cpp:_ZN12_GLOBAL__N_1L25default_interrupt_handlerEPN6kernel15interrupt_frameE" label: "void {anonymous}::default_interrupt_handler(kernel::interrupt_frame*)\nkernel/exceptions.cpp:97:10\n4 bytes (static)" }
+node: { title: "interrupt_dispatcher" label: "void interrupt_dispatcher(kernel::interrupt_frame*)\nkernel/exceptions.cpp:133:17\n16 bytes (static)" }
+node: { title: "__indirect_call" label: "Indirect Call Placeholder" shape : ellipse }
+edge: { sourcename: "interrupt_dispatcher" targetname: "__indirect_call" label: "kernel/exceptions.cpp:136:41" }
+node: { title: "_ZN6kernel8send_eoiEh" label: "void kernel::send_eoi(uint8_t)\nkernel/pic.h:9:10" shape : ellipse }
+edge: { sourcename: "interrupt_dispatcher" targetname: "_ZN6kernel8send_eoiEh" label: "kernel/exceptions.cpp:137:65" }
+node: { title: "_ZN6kernel21initialize_exceptionsEv" label: "void kernel::initialize_exceptions()\nkernel/exceptions.cpp:142:10\n48 bytes (dynamic,bounded)" }
+node: { title: "_ZN6kernel9pic_remapEhh" label: "void kernel::pic_remap(uint8_t, uint8_t)\nkernel/pic.h:11:10" shape : ellipse }
+edge: { sourcename: "_ZN6kernel21initialize_exceptionsEv" targetname: "_ZN6kernel9pic_remapEhh" label: "kernel/exceptions.cpp:146:18" }
+node: { title: "_ZN6kernel18set_interrupt_gateEhmth" label: "void kernel::set_interrupt_gate(uint8_t, uint32_t, uint16_t, uint8_t)\nkernel/idt.h:25:10" shape : ellipse }
+edge: { sourcename: "_ZN6kernel21initialize_exceptionsEv" targetname: "_ZN6kernel18set_interrupt_gateEhmth" label: "kernel/exceptions.cpp:56:35" }
+edge: { sourcename: "_ZN6kernel21initialize_exceptionsEv" targetname: "_ZN6kernel18set_interrupt_gateEhmth" label: "kernel/exceptions.cpp:56:35" }
+edge: { sourcename: "_ZN6kernel21initialize_exceptionsEv" targetname: "_ZN6kernel18set_interrupt_gateEhmth" label: "kernel/exceptions.cpp:56:35" }
+edge: { sourcename: "_ZN6kernel21initialize_exceptionsEv" targetname: "_ZN6kernel18set_interrupt_gateEhmth" label: "kernel/exceptions.cpp:56:35" }
+edge: { sourcename: "_ZN6kernel21initialize_exceptionsEv" targetname: "_ZN6kernel18set_interrupt_gateEhmth" label: "kernel/exceptions.cpp:56:35" }
+edge: { sourcename: "_ZN6kernel21initialize_exceptionsEv" targetname: "_ZN6kernel18set_interrupt_gateEhmth" label: "kernel/exceptions.cpp:56:35" }
+node: { title: "_ZN6kernel34mask_all_except_timer_and_keyboardEv" label: "void kernel::mask_all_except_timer_and_keyboard()\nkernel/pic.h:12:10" shape : ellipse }
+edge: { sourcename: "_ZN6kernel21initialize_exceptionsEv" targetname: "_ZN6kernel34mask_all_except_timer_and_keyboardEv" label: "kernel/exceptions.cpp:160:51" }
+node: { title: "_ZN6kernel8load_idtEv" label: "void kernel::load_idt()\nkernel/idt.h:26:10" shape : ellipse }
+edge: { sourcename: "_ZN6kernel21initialize_exceptionsEv" targetname: "_ZN6kernel8load_idtEv" label: "kernel/exceptions.cpp:162:17" }
+}

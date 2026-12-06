@@ -1,0 +1,21 @@
+#Than_OS — overrides the user defaults (code analysis only; make is unaffected)
+
+# --- Kernel: mirrors COMPILE_FLAGS from the Makefile ---
+If:
+  PathExclude: diagnostic_tools/.*
+CompileFlags:
+  Compiler: C:/cross_compiler/x86_32/bin/i686-elf-g++.exe
+  Remove:
+    - -std=*              # drop the user default -std=c++20
+    - -fcallgraph-info*   # GCC-only flag
+  Add:
+    - --target=i686-elf
+    - -xc++
+    - -Wno-gcc-compat
+    - -std=gnu++20
+    - -ffreestanding
+    - -fno-exceptions
+    - -fno-rtti
+    - -mgeneral-regs-only
+    - -D_MM_MALLOC_H_INCLUDED
+    - -IC:/Users/thano/OneDrive/Desktop/C++/Than_OS

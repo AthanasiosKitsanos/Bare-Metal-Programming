@@ -1,0 +1,113 @@
+
+obj/kernel/exceptions.o:     file format elf32-i386
+
+
+Disassembly of section .text._ZN12_GLOBAL__N_1L20handle_cpu_exceptionEPN6kernel15interrupt_frameE:
+
+00000000 <(anonymous namespace)::handle_cpu_exception(kernel::interrupt_frame*)>:
+   0:	fa                   	cli
+   1:	f4                   	hlt
+   2:	eb fc                	jmp    0 <(anonymous namespace)::handle_cpu_exception(kernel::interrupt_frame*)>
+
+Disassembly of section .text._ZN12_GLOBAL__N_1L25default_interrupt_handlerEPN6kernel15interrupt_frameE:
+
+00000000 <(anonymous namespace)::default_interrupt_handler(kernel::interrupt_frame*)>:
+   0:	85 c0                	test   %eax,%eax
+   2:	74 14                	je     18 <(anonymous namespace)::default_interrupt_handler(kernel::interrupt_frame*)+0x18>
+   4:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
+   8:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+   f:	00 
+  10:	fa                   	cli
+  11:	f4                   	hlt
+  12:	eb fc                	jmp    10 <(anonymous namespace)::default_interrupt_handler(kernel::interrupt_frame*)+0x10>
+  14:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
+  18:	fa                   	cli
+  19:	f4                   	hlt
+  1a:	eb fc                	jmp    18 <(anonymous namespace)::default_interrupt_handler(kernel::interrupt_frame*)+0x18>
+
+Disassembly of section .text.interrupt_dispatcher:
+
+00000000 <interrupt_dispatcher>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	53                   	push   %ebx
+   4:	83 ec 04             	sub    $0x4,%esp
+   7:	8b 45 08             	mov    0x8(%ebp),%eax
+   a:	8b 58 20             	mov    0x20(%eax),%ebx
+   d:	ff 14 9d 00 00 00 00 	call   *0x0(,%ebx,4)
+			10: R_386_32	.rodata._ZN12_GLOBAL__N_1L20g_interrupt_handlersE
+  14:	8d 43 e0             	lea    -0x20(%ebx),%eax
+  17:	83 f8 0f             	cmp    $0xf,%eax
+  1a:	76 0c                	jbe    28 <interrupt_dispatcher+0x28>
+  1c:	8b 5d fc             	mov    -0x4(%ebp),%ebx
+  1f:	c9                   	leave
+  20:	c3                   	ret
+  21:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
+  28:	8d 43 e0             	lea    -0x20(%ebx),%eax
+  2b:	8b 5d fc             	mov    -0x4(%ebp),%ebx
+  2e:	c9                   	leave
+  2f:	0f b6 c0             	movzbl %al,%eax
+  32:	e9 fc ff ff ff       	jmp    33 <interrupt_dispatcher+0x33>
+			33: R_386_PC32	kernel::send_eoi(unsigned char)
+
+Disassembly of section .text._ZN6kernel21initialize_exceptionsEv:
+
+00000000 <kernel::initialize_exceptions()>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	83 ec 10             	sub    $0x10,%esp
+   6:	6a 28                	push   $0x28
+   8:	6a 20                	push   $0x20
+   a:	e8 fc ff ff ff       	call   b <kernel::initialize_exceptions()+0xb>
+			b: R_386_PC32	kernel::pic_remap(unsigned char, unsigned char)
+   f:	68 8e 00 00 00       	push   $0x8e
+  14:	6a 08                	push   $0x8
+  16:	68 00 00 00 00       	push   $0x0
+			17: R_386_32	isr_0
+  1b:	6a 00                	push   $0x0
+  1d:	e8 fc ff ff ff       	call   1e <kernel::initialize_exceptions()+0x1e>
+			1e: R_386_PC32	kernel::set_interrupt_gate(unsigned char, unsigned long, unsigned short, unsigned char)
+  22:	83 c4 20             	add    $0x20,%esp
+  25:	68 8e 00 00 00       	push   $0x8e
+  2a:	6a 08                	push   $0x8
+  2c:	68 00 00 00 00       	push   $0x0
+			2d: R_386_32	isr_6
+  31:	6a 06                	push   $0x6
+  33:	e8 fc ff ff ff       	call   34 <kernel::initialize_exceptions()+0x34>
+			34: R_386_PC32	kernel::set_interrupt_gate(unsigned char, unsigned long, unsigned short, unsigned char)
+  38:	68 8e 00 00 00       	push   $0x8e
+  3d:	6a 08                	push   $0x8
+  3f:	68 00 00 00 00       	push   $0x0
+			40: R_386_32	isr_13
+  44:	6a 0d                	push   $0xd
+  46:	e8 fc ff ff ff       	call   47 <kernel::initialize_exceptions()+0x47>
+			47: R_386_PC32	kernel::set_interrupt_gate(unsigned char, unsigned long, unsigned short, unsigned char)
+  4b:	83 c4 20             	add    $0x20,%esp
+  4e:	68 8e 00 00 00       	push   $0x8e
+  53:	6a 08                	push   $0x8
+  55:	68 00 00 00 00       	push   $0x0
+			56: R_386_32	isr_14
+  5a:	6a 0e                	push   $0xe
+  5c:	e8 fc ff ff ff       	call   5d <kernel::initialize_exceptions()+0x5d>
+			5d: R_386_PC32	kernel::set_interrupt_gate(unsigned char, unsigned long, unsigned short, unsigned char)
+  61:	68 8e 00 00 00       	push   $0x8e
+  66:	6a 08                	push   $0x8
+  68:	68 00 00 00 00       	push   $0x0
+			69: R_386_32	irq_32
+  6d:	6a 20                	push   $0x20
+  6f:	e8 fc ff ff ff       	call   70 <kernel::initialize_exceptions()+0x70>
+			70: R_386_PC32	kernel::set_interrupt_gate(unsigned char, unsigned long, unsigned short, unsigned char)
+  74:	83 c4 20             	add    $0x20,%esp
+  77:	68 8e 00 00 00       	push   $0x8e
+  7c:	6a 08                	push   $0x8
+  7e:	68 00 00 00 00       	push   $0x0
+			7f: R_386_32	irq_33
+  83:	6a 21                	push   $0x21
+  85:	e8 fc ff ff ff       	call   86 <kernel::initialize_exceptions()+0x86>
+			86: R_386_PC32	kernel::set_interrupt_gate(unsigned char, unsigned long, unsigned short, unsigned char)
+  8a:	e8 fc ff ff ff       	call   8b <kernel::initialize_exceptions()+0x8b>
+			8b: R_386_PC32	kernel::mask_all_except_timer_and_keyboard()
+  8f:	83 c4 10             	add    $0x10,%esp
+  92:	c9                   	leave
+  93:	e9 fc ff ff ff       	jmp    94 <kernel::initialize_exceptions()+0x94>
+			94: R_386_PC32	kernel::load_idt()

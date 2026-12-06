@@ -1,0 +1,85 @@
+
+obj/kernel/pic.o:     file format elf32-i386
+
+
+Disassembly of section .text._ZN6kernel9pic_remapEhh:
+
+00000000 <kernel::pic_remap(unsigned char, unsigned char)>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	53                   	push   %ebx
+   4:	83 ec 04             	sub    $0x4,%esp
+   7:	0f b6 45 08          	movzbl 0x8(%ebp),%eax
+   b:	0f b6 5d 0c          	movzbl 0xc(%ebp),%ebx
+   f:	88 45 fb             	mov    %al,-0x5(%ebp)
+  12:	e4 21                	in     $0x21,%al
+  14:	88 45 fa             	mov    %al,-0x6(%ebp)
+  17:	e4 a1                	in     $0xa1,%al
+  19:	88 45 f9             	mov    %al,-0x7(%ebp)
+  1c:	b8 11 00 00 00       	mov    $0x11,%eax
+  21:	e6 20                	out    %al,$0x20
+  23:	31 c0                	xor    %eax,%eax
+  25:	e6 80                	out    %al,$0x80
+  27:	b8 11 00 00 00       	mov    $0x11,%eax
+  2c:	e6 a0                	out    %al,$0xa0
+  2e:	31 c0                	xor    %eax,%eax
+  30:	e6 80                	out    %al,$0x80
+  32:	0f b6 45 fb          	movzbl -0x5(%ebp),%eax
+  36:	e6 21                	out    %al,$0x21
+  38:	31 c0                	xor    %eax,%eax
+  3a:	e6 80                	out    %al,$0x80
+  3c:	89 d8                	mov    %ebx,%eax
+  3e:	e6 a1                	out    %al,$0xa1
+  40:	31 c0                	xor    %eax,%eax
+  42:	e6 80                	out    %al,$0x80
+  44:	b8 04 00 00 00       	mov    $0x4,%eax
+  49:	e6 21                	out    %al,$0x21
+  4b:	31 c0                	xor    %eax,%eax
+  4d:	e6 80                	out    %al,$0x80
+  4f:	b8 02 00 00 00       	mov    $0x2,%eax
+  54:	e6 a1                	out    %al,$0xa1
+  56:	31 c0                	xor    %eax,%eax
+  58:	e6 80                	out    %al,$0x80
+  5a:	b8 01 00 00 00       	mov    $0x1,%eax
+  5f:	e6 21                	out    %al,$0x21
+  61:	31 c0                	xor    %eax,%eax
+  63:	e6 80                	out    %al,$0x80
+  65:	b8 01 00 00 00       	mov    $0x1,%eax
+  6a:	e6 a1                	out    %al,$0xa1
+  6c:	31 c0                	xor    %eax,%eax
+  6e:	e6 80                	out    %al,$0x80
+  70:	0f b6 45 fa          	movzbl -0x6(%ebp),%eax
+  74:	e6 21                	out    %al,$0x21
+  76:	31 c0                	xor    %eax,%eax
+  78:	e6 80                	out    %al,$0x80
+  7a:	0f b6 45 f9          	movzbl -0x7(%ebp),%eax
+  7e:	e6 a1                	out    %al,$0xa1
+  80:	31 c0                	xor    %eax,%eax
+  82:	e6 80                	out    %al,$0x80
+  84:	8b 5d fc             	mov    -0x4(%ebp),%ebx
+  87:	c9                   	leave
+  88:	c3                   	ret
+
+Disassembly of section .text._ZN6kernel8send_eoiEh:
+
+00000000 <kernel::send_eoi(unsigned char)>:
+   0:	3c 07                	cmp    $0x7,%al
+   2:	76 07                	jbe    b <kernel::send_eoi(unsigned char)+0xb>
+   4:	b8 20 00 00 00       	mov    $0x20,%eax
+   9:	e6 a0                	out    %al,$0xa0
+   b:	b8 20 00 00 00       	mov    $0x20,%eax
+  10:	e6 20                	out    %al,$0x20
+  12:	c3                   	ret
+
+Disassembly of section .text._ZN6kernel34mask_all_except_timer_and_keyboardEv:
+
+00000000 <kernel::mask_all_except_timer_and_keyboard()>:
+   0:	b8 fc ff ff ff       	mov    $0xfffffffc,%eax
+   5:	e6 21                	out    %al,$0x21
+   7:	31 c0                	xor    %eax,%eax
+   9:	e6 80                	out    %al,$0x80
+   b:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  10:	e6 a1                	out    %al,$0xa1
+  12:	31 c0                	xor    %eax,%eax
+  14:	e6 80                	out    %al,$0x80
+  16:	c3                   	ret

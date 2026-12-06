@@ -1,0 +1,110 @@
+
+obj/io/hardware_cursor.o:     file format elf32-i386
+
+
+Disassembly of section .text._ZN2io15hardware_cursor14write_registerEhh:
+
+00000000 <io::hardware_cursor::write_register(unsigned char, unsigned char)>:
+   0:	89 d1                	mov    %edx,%ecx
+   2:	ba d4 03 00 00       	mov    $0x3d4,%edx
+   7:	ee                   	out    %al,(%dx)
+   8:	ba d5 03 00 00       	mov    $0x3d5,%edx
+   d:	89 c8                	mov    %ecx,%eax
+   f:	ee                   	out    %al,(%dx)
+  10:	c3                   	ret
+
+Disassembly of section .text._ZN2io15hardware_cursor13read_registerEh:
+
+00000000 <io::hardware_cursor::read_register(unsigned char)>:
+   0:	ba d4 03 00 00       	mov    $0x3d4,%edx
+   5:	ee                   	out    %al,(%dx)
+   6:	ba d5 03 00 00       	mov    $0x3d5,%edx
+   b:	ec                   	in     (%dx),%al
+   c:	c3                   	ret
+
+Disassembly of section .text._ZN2io15hardware_cursor6enableEhh:
+
+00000000 <io::hardware_cursor::enable(unsigned char, unsigned char)>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	57                   	push   %edi
+   4:	56                   	push   %esi
+   5:	89 c6                	mov    %eax,%esi
+   7:	b8 0a 00 00 00       	mov    $0xa,%eax
+   c:	53                   	push   %ebx
+   d:	83 ec 04             	sub    $0x4,%esp
+  10:	89 55 f0             	mov    %edx,-0x10(%ebp)
+  13:	ba d4 03 00 00       	mov    $0x3d4,%edx
+  18:	ee                   	out    %al,(%dx)
+  19:	ba d5 03 00 00       	mov    $0x3d5,%edx
+  1e:	ec                   	in     (%dx),%al
+  1f:	ba d4 03 00 00       	mov    $0x3d4,%edx
+  24:	89 c1                	mov    %eax,%ecx
+  26:	b8 0a 00 00 00       	mov    $0xa,%eax
+  2b:	ee                   	out    %al,(%dx)
+  2c:	89 c8                	mov    %ecx,%eax
+  2e:	83 e6 1f             	and    $0x1f,%esi
+  31:	ba d5 03 00 00       	mov    $0x3d5,%edx
+  36:	83 e0 c0             	and    $0xffffffc0,%eax
+  39:	09 f0                	or     %esi,%eax
+  3b:	ee                   	out    %al,(%dx)
+  3c:	b8 0b 00 00 00       	mov    $0xb,%eax
+  41:	ba d4 03 00 00       	mov    $0x3d4,%edx
+  46:	ee                   	out    %al,(%dx)
+  47:	ba d5 03 00 00       	mov    $0x3d5,%edx
+  4c:	ec                   	in     (%dx),%al
+  4d:	ba d4 03 00 00       	mov    $0x3d4,%edx
+  52:	89 c1                	mov    %eax,%ecx
+  54:	b8 0b 00 00 00       	mov    $0xb,%eax
+  59:	ee                   	out    %al,(%dx)
+  5a:	0f b6 55 f0          	movzbl -0x10(%ebp),%edx
+  5e:	89 c8                	mov    %ecx,%eax
+  60:	83 e0 e0             	and    $0xffffffe0,%eax
+  63:	83 e2 1f             	and    $0x1f,%edx
+  66:	09 d0                	or     %edx,%eax
+  68:	ba d5 03 00 00       	mov    $0x3d5,%edx
+  6d:	ee                   	out    %al,(%dx)
+  6e:	83 c4 04             	add    $0x4,%esp
+  71:	5b                   	pop    %ebx
+  72:	5e                   	pop    %esi
+  73:	5f                   	pop    %edi
+  74:	5d                   	pop    %ebp
+  75:	c3                   	ret
+
+Disassembly of section .text._ZN2io15hardware_cursor12set_positionEt:
+
+00000000 <io::hardware_cursor::set_position(unsigned short)>:
+   0:	89 c1                	mov    %eax,%ecx
+   2:	ba d4 03 00 00       	mov    $0x3d4,%edx
+   7:	b8 0f 00 00 00       	mov    $0xf,%eax
+   c:	ee                   	out    %al,(%dx)
+   d:	ba d5 03 00 00       	mov    $0x3d5,%edx
+  12:	89 c8                	mov    %ecx,%eax
+  14:	ee                   	out    %al,(%dx)
+  15:	b8 0e 00 00 00       	mov    $0xe,%eax
+  1a:	ba d4 03 00 00       	mov    $0x3d4,%edx
+  1f:	ee                   	out    %al,(%dx)
+  20:	89 c8                	mov    %ecx,%eax
+  22:	ba d5 03 00 00       	mov    $0x3d5,%edx
+  27:	66 c1 e8 08          	shr    $0x8,%ax
+  2b:	ee                   	out    %al,(%dx)
+  2c:	c3                   	ret
+
+Disassembly of section .text._ZN2io15hardware_cursor17set_display_startEt:
+
+00000000 <io::hardware_cursor::set_display_start(unsigned short)>:
+   0:	89 c1                	mov    %eax,%ecx
+   2:	ba d4 03 00 00       	mov    $0x3d4,%edx
+   7:	b8 0d 00 00 00       	mov    $0xd,%eax
+   c:	ee                   	out    %al,(%dx)
+   d:	ba d5 03 00 00       	mov    $0x3d5,%edx
+  12:	89 c8                	mov    %ecx,%eax
+  14:	ee                   	out    %al,(%dx)
+  15:	b8 0c 00 00 00       	mov    $0xc,%eax
+  1a:	ba d4 03 00 00       	mov    $0x3d4,%edx
+  1f:	ee                   	out    %al,(%dx)
+  20:	89 c8                	mov    %ecx,%eax
+  22:	ba d5 03 00 00       	mov    $0x3d5,%edx
+  27:	66 c1 e8 08          	shr    $0x8,%ax
+  2b:	ee                   	out    %al,(%dx)
+  2c:	c3                   	ret

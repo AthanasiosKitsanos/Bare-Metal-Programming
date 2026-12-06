@@ -1,0 +1,29 @@
+
+obj/terminal/output.o:     file format elf32-i386
+
+
+Disassembly of section .text._ZN8terminal6output10initializeEv:
+
+00000000 <terminal::output::initialize()>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	53                   	push   %ebx
+   4:	83 ec 04             	sub    $0x4,%esp
+   7:	9c                   	pushf
+   8:	5b                   	pop    %ebx
+   9:	fa                   	cli
+   a:	e8 fc ff ff ff       	call   b <terminal::output::initialize()+0xb>
+			b: R_386_PC32	io::vga_text_buffer::clear()
+   f:	b8 0e 00 00 00       	mov    $0xe,%eax
+  14:	ba 0f 00 00 00       	mov    $0xf,%edx
+  19:	e8 fc ff ff ff       	call   1a <terminal::output::initialize()+0x1a>
+			1a: R_386_PC32	io::hardware_cursor::enable(unsigned char, unsigned char)
+  1e:	31 c0                	xor    %eax,%eax
+  20:	e8 fc ff ff ff       	call   21 <terminal::output::initialize()+0x21>
+			21: R_386_PC32	io::hardware_cursor::set_position(unsigned short)
+  25:	80 e7 02             	and    $0x2,%bh
+  28:	74 01                	je     2b <terminal::output::initialize()+0x2b>
+  2a:	fb                   	sti
+  2b:	8b 5d fc             	mov    -0x4(%ebp),%ebx
+  2e:	c9                   	leave
+  2f:	c3                   	ret

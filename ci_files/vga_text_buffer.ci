@@ -1,0 +1,32 @@
+graph: { title: "io/vga_text_buffer.cpp"
+node: { title: "io/vga_text_buffer.cpp:_ZN2io3vga7copy_32ILm3840EEEPVmPVKmS3_" label: "volatile uint32_t* io::vga::copy_32(const volatile uint32_t*, volatile uint32_t*) [with long unsigned int B = 3840]\n./io/internal/vga_templates.h:78:24\n16 bytes (static)" }
+node: { title: "io/vga_text_buffer.cpp:_ZN2io3vga10copy_sse_2ILm3840EEEPVmPVKmS3_" label: "volatile uint32_t* io::vga::copy_sse_2(const volatile uint32_t*, volatile uint32_t*) [with long unsigned int B = 3840]\n./io/internal/vga_templates.h:44:24\n4 bytes (static)" }
+node: { title: "io/vga_text_buffer.cpp:_ZN2io3vga10copy_avx_2ILm3840EEEPVmPVKmS3_" label: "volatile uint32_t* io::vga::copy_avx_2(const volatile uint32_t*, volatile uint32_t*) [with long unsigned int B = 3840]\n./io/internal/vga_templates.h:61:24\n4 bytes (static)" }
+node: { title: "io/vga_text_buffer.cpp:_ZN2io3vga7fill_32ILm253759264EEEvPVmm" label: "void io::vga::fill_32(volatile uint32_t*, size_t) [with long unsigned int E = 253759264]\n./io/internal/vga_templates.h:35:10\n4 bytes (static)" }
+node: { title: "io/vga_text_buffer.cpp:_ZN2io3vga10fill_sse_2ILm253759264EEEvPVmm" label: "void io::vga::fill_sse_2(volatile uint32_t*, size_t) [with long unsigned int E = 253759264]\n./io/internal/vga_templates.h:12:10\n4 bytes (static)" }
+node: { title: "io/vga_text_buffer.cpp:_ZN2io3vga10fill_avx_2ILm253759264EEEvPVmm" label: "void io::vga::fill_avx_2(volatile uint32_t*, size_t) [with long unsigned int E = 253759264]\n./io/internal/vga_templates.h:23:10\n4 bytes (static)" }
+node: { title: "_ZN2io15vga_text_buffer5resetEm" label: "static vga_state_packed io::vga_text_buffer::reset(vga_state_packed)\nio/vga_text_buffer.cpp:46:22\n16 bytes (static)" }
+node: { title: "__indirect_call" label: "Indirect Call Placeholder" shape : ellipse }
+edge: { sourcename: "_ZN2io15vga_text_buffer5resetEm" targetname: "__indirect_call" label: "io/vga_text_buffer.cpp:55:60" }
+edge: { sourcename: "_ZN2io15vga_text_buffer5resetEm" targetname: "__indirect_call" label: "io/vga_text_buffer.cpp:62:52" }
+node: { title: "_ZN2io15vga_text_buffer5clearEv" label: "static void io::vga_text_buffer::clear()\nio/vga_text_buffer.cpp:67:10\n16 bytes (static)" }
+edge: { sourcename: "_ZN2io15vga_text_buffer5clearEv" targetname: "__indirect_call" label: "io/vga_text_buffer.cpp:70:69" }
+node: { title: "_ZN2io15hardware_cursor17set_display_startEt" label: "static void io::hardware_cursor::set_display_start(uint16_t)\nio/hardware_cursor.h:28:25" shape : ellipse }
+edge: { sourcename: "_ZN2io15vga_text_buffer5clearEv" targetname: "_ZN2io15hardware_cursor17set_display_startEt" label: "io/vga_text_buffer.cpp:76:43" }
+node: { title: "_ZN2io15vga_text_buffer9next_lineEm" label: "static vga_state_packed io::vga_text_buffer::next_line(vga_state_packed)\nio/vga_text_buffer.cpp:104:22\n16 bytes (static)" }
+edge: { sourcename: "_ZN2io15vga_text_buffer9next_lineEm" targetname: "_ZN2io15vga_text_buffer5resetEm" label: "io/vga_text_buffer.cpp:115:43" }
+edge: { sourcename: "_ZN2io15vga_text_buffer9next_lineEm" targetname: "__indirect_call" label: "io/vga_text_buffer.cpp:14:40" }
+edge: { sourcename: "_ZN2io15vga_text_buffer9next_lineEm" targetname: "_ZN2io15hardware_cursor17set_display_startEt" label: "io/vga_text_buffer.cpp:122:51" }
+node: { title: "_ZN2io15vga_text_buffer15write_on_screenEmPKcm" label: "static vga_state_packed io::vga_text_buffer::write_on_screen(vga_state_packed, const char*, size_t)\nio/vga_text_buffer.cpp:21:22\n48 bytes (static)" }
+edge: { sourcename: "_ZN2io15vga_text_buffer15write_on_screenEmPKcm" targetname: "_ZN2io15vga_text_buffer9next_lineEm" label: "io/vga_text_buffer.cpp:37:43" }
+node: { title: "_ZN2io15vga_text_buffer3putEmc" label: "static vga_state_packed io::vga_text_buffer::put(vga_state_packed, char)\nio/vga_text_buffer.cpp:80:22\n12 bytes (static)" }
+edge: { sourcename: "_ZN2io15vga_text_buffer3putEmc" targetname: "_ZN2io15vga_text_buffer9next_lineEm" label: "io/vga_text_buffer.cpp:87:39" }
+node: { title: "_ZN2io15vga_text_buffer14move_backwardsEm" label: "static vga_state_packed io::vga_text_buffer::move_backwards(vga_state_packed)\nio/vga_text_buffer.cpp:128:22\n32 bytes (static)" }
+edge: { sourcename: "_ZN2io15vga_text_buffer14move_backwardsEm" targetname: "_ZN2io15hardware_cursor17set_display_startEt" label: "io/vga_text_buffer.cpp:142:55" }
+node: { title: "_ZN2io15vga_text_buffer16remove_last_charEm" label: "static vga_state_packed io::vga_text_buffer::remove_last_char(vga_state_packed)\nio/vga_text_buffer.cpp:93:22\n16 bytes (static)" }
+edge: { sourcename: "_ZN2io15vga_text_buffer16remove_last_charEm" targetname: "_ZN2io15vga_text_buffer14move_backwardsEm" label: "io/vga_text_buffer.cpp:97:44" }
+node: { title: "_ZN2io15vga_text_buffer18move_cursor_left_nEmh" label: "static vga_state_packed io::vga_text_buffer::move_cursor_left_n(vga_state_packed, uint8_t)\nio/vga_text_buffer.cpp:152:22\n48 bytes (static)" }
+edge: { sourcename: "_ZN2io15vga_text_buffer18move_cursor_left_nEmh" targetname: "_ZN2io15hardware_cursor17set_display_startEt" label: "io/vga_text_buffer.cpp:162:47" }
+node: { title: "_ZN2io15vga_text_buffer19move_cursor_right_nEmh" label: "static vga_state_packed io::vga_text_buffer::move_cursor_right_n(vga_state_packed, uint8_t)\nio/vga_text_buffer.cpp:177:22\n48 bytes (static)" }
+edge: { sourcename: "_ZN2io15vga_text_buffer19move_cursor_right_nEmh" targetname: "_ZN2io15hardware_cursor17set_display_startEt" label: "io/vga_text_buffer.cpp:189:47" }
+}

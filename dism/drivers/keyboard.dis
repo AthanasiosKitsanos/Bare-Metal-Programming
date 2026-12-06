@@ -1,0 +1,450 @@
+
+obj/drivers/keyboard.o:     file format elf32-i386
+
+
+Disassembly of section .text._ZN6driver19initialize_keyboardEv:
+
+00000000 <driver::initialize_keyboard()>:
+   0:	c6 05 00 00 00 00 00 	movb   $0x0,0x0
+			2: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+   7:	ba a0 86 01 00       	mov    $0x186a0,%edx
+   c:	eb 0d                	jmp    1b <driver::initialize_keyboard()+0x1b>
+   e:	66 90                	xchg   %ax,%ax
+  10:	e4 60                	in     $0x60,%al
+  12:	31 c0                	xor    %eax,%eax
+  14:	e6 80                	out    %al,$0x80
+  16:	83 ea 01             	sub    $0x1,%edx
+  19:	74 06                	je     21 <driver::initialize_keyboard()+0x21>
+  1b:	e4 64                	in     $0x64,%al
+  1d:	a8 01                	test   $0x1,%al
+  1f:	75 ef                	jne    10 <driver::initialize_keyboard()+0x10>
+  21:	ba a0 86 01 00       	mov    $0x186a0,%edx
+  26:	eb 11                	jmp    39 <driver::initialize_keyboard()+0x39>
+  28:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  2f:	00 
+  30:	31 c0                	xor    %eax,%eax
+  32:	e6 80                	out    %al,$0x80
+  34:	83 ea 01             	sub    $0x1,%edx
+  37:	74 6f                	je     a8 <driver::initialize_keyboard()+0xa8>
+  39:	e4 64                	in     $0x64,%al
+  3b:	a8 02                	test   $0x2,%al
+  3d:	75 f1                	jne    30 <driver::initialize_keyboard()+0x30>
+  3f:	b8 ed ff ff ff       	mov    $0xffffffed,%eax
+  44:	e6 60                	out    %al,$0x60
+  46:	ba a0 86 01 00       	mov    $0x186a0,%edx
+  4b:	eb 0a                	jmp    57 <driver::initialize_keyboard()+0x57>
+  4d:	8d 76 00             	lea    0x0(%esi),%esi
+  50:	e6 80                	out    %al,$0x80
+  52:	83 ea 01             	sub    $0x1,%edx
+  55:	74 52                	je     a9 <driver::initialize_keyboard()+0xa9>
+  57:	e4 64                	in     $0x64,%al
+  59:	83 e0 01             	and    $0x1,%eax
+  5c:	74 f2                	je     50 <driver::initialize_keyboard()+0x50>
+  5e:	e4 60                	in     $0x60,%al
+  60:	ba a0 86 01 00       	mov    $0x186a0,%edx
+  65:	3c fa                	cmp    $0xfa,%al
+  67:	74 10                	je     79 <driver::initialize_keyboard()+0x79>
+  69:	c3                   	ret
+  6a:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
+  70:	31 c0                	xor    %eax,%eax
+  72:	e6 80                	out    %al,$0x80
+  74:	83 ea 01             	sub    $0x1,%edx
+  77:	74 31                	je     aa <driver::initialize_keyboard()+0xaa>
+  79:	e4 64                	in     $0x64,%al
+  7b:	83 e0 02             	and    $0x2,%eax
+  7e:	75 f0                	jne    70 <driver::initialize_keyboard()+0x70>
+  80:	e6 60                	out    %al,$0x60
+  82:	ba a0 86 01 00       	mov    $0x186a0,%edx
+  87:	eb 0e                	jmp    97 <driver::initialize_keyboard()+0x97>
+  89:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
+  90:	e6 80                	out    %al,$0x80
+  92:	83 ea 01             	sub    $0x1,%edx
+  95:	74 14                	je     ab <driver::initialize_keyboard()+0xab>
+  97:	e4 64                	in     $0x64,%al
+  99:	83 e0 01             	and    $0x1,%eax
+  9c:	74 f2                	je     90 <driver::initialize_keyboard()+0x90>
+  9e:	e4 60                	in     $0x60,%al
+  a0:	c3                   	ret
+  a1:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
+  a8:	c3                   	ret
+  a9:	c3                   	ret
+  aa:	c3                   	ret
+  ab:	c3                   	ret
+
+Disassembly of section .text._ZN6driver8keyboard24try_translate_text_eventEPKNS0_14keyboard_eventEPc:
+
+00000000 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)>:
+   0:	55                   	push   %ebp
+   1:	89 c1                	mov    %eax,%ecx
+   3:	31 c0                	xor    %eax,%eax
+   5:	89 e5                	mov    %esp,%ebp
+   7:	57                   	push   %edi
+   8:	89 d7                	mov    %edx,%edi
+   a:	31 d2                	xor    %edx,%edx
+   c:	56                   	push   %esi
+   d:	53                   	push   %ebx
+   e:	83 ec 04             	sub    $0x4,%esp
+  11:	80 79 03 01          	cmpb   $0x1,0x3(%ecx)
+  15:	74 11                	je     28 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x28>
+  17:	88 17                	mov    %dl,(%edi)
+  19:	83 c4 04             	add    $0x4,%esp
+  1c:	5b                   	pop    %ebx
+  1d:	5e                   	pop    %esi
+  1e:	5f                   	pop    %edi
+  1f:	5d                   	pop    %ebp
+  20:	c3                   	ret
+  21:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
+  28:	0f b7 31             	movzwl (%ecx),%esi
+  2b:	66 83 fe 3a          	cmp    $0x3a,%si
+  2f:	77 e6                	ja     17 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x17>
+  31:	66 83 fe 1c          	cmp    $0x1c,%si
+  35:	76 21                	jbe    58 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x58>
+  37:	8d 46 e3             	lea    -0x1d(%esi),%eax
+  3a:	bb 01 20 00 2a       	mov    $0x2a002001,%ebx
+  3f:	0f a3 c3             	bt     %eax,%ebx
+  42:	0f 92 c0             	setb   %al
+  45:	84 c0                	test   %al,%al
+  47:	74 27                	je     70 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x70>
+  49:	31 c0                	xor    %eax,%eax
+  4b:	88 17                	mov    %dl,(%edi)
+  4d:	83 c4 04             	add    $0x4,%esp
+  50:	5b                   	pop    %ebx
+  51:	5e                   	pop    %esi
+  52:	5f                   	pop    %edi
+  53:	5d                   	pop    %ebp
+  54:	c3                   	ret
+  55:	8d 76 00             	lea    0x0(%esi),%esi
+  58:	66 83 fe 0b          	cmp    $0xb,%si
+  5c:	77 72                	ja     d0 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0xd0>
+  5e:	66 83 fe 01          	cmp    $0x1,%si
+  62:	76 b3                	jbe    17 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x17>
+  64:	0f b6 51 05          	movzbl 0x5(%ecx),%edx
+  68:	0f b7 ce             	movzwl %si,%ecx
+  6b:	83 e2 03             	and    $0x3,%edx
+  6e:	eb 3c                	jmp    ac <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0xac>
+  70:	66 83 fe 3a          	cmp    $0x3a,%si
+  74:	74 a1                	je     17 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x17>
+  76:	66 83 fe 1d          	cmp    $0x1d,%si
+  7a:	0f 84 c2 00 00 00    	je     142 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x142>
+  80:	8d 5e e2             	lea    -0x1e(%esi),%ebx
+  83:	b8 ff cf ff 08       	mov    $0x8ffcfff,%eax
+  88:	0f a3 d8             	bt     %ebx,%eax
+  8b:	66 89 5d f2          	mov    %bx,-0xe(%ebp)
+  8f:	0f 92 c0             	setb   %al
+  92:	84 c0                	test   %al,%al
+  94:	75 6a                	jne    100 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x100>
+  96:	66 83 fe 2b          	cmp    $0x2b,%si
+  9a:	0f 85 77 ff ff ff    	jne    17 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x17>
+  a0:	0f b6 51 05          	movzbl 0x5(%ecx),%edx
+  a4:	b9 2b 00 00 00       	mov    $0x2b,%ecx
+  a9:	83 e2 03             	and    $0x3,%edx
+  ac:	84 d2                	test   %dl,%dl
+  ae:	75 41                	jne    f1 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0xf1>
+  b0:	0f b6 91 00 00 00 00 	movzbl 0x0(%ecx),%edx
+			b3: R_386_32	.rodata._ZN12_GLOBAL__N_1L23normal_characters_tableE
+  b7:	88 17                	mov    %dl,(%edi)
+  b9:	83 c4 04             	add    $0x4,%esp
+  bc:	b8 01 00 00 00       	mov    $0x1,%eax
+  c1:	5b                   	pop    %ebx
+  c2:	5e                   	pop    %esi
+  c3:	5f                   	pop    %edi
+  c4:	5d                   	pop    %ebp
+  c5:	c3                   	ret
+  c6:	66 90                	xchg   %ax,%ax
+  c8:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  cf:	00 
+  d0:	8d 5e f0             	lea    -0x10(%esi),%ebx
+  d3:	66 83 fb 09          	cmp    $0x9,%bx
+  d7:	77 47                	ja     120 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x120>
+  d9:	0f b6 41 05          	movzbl 0x5(%ecx),%eax
+  dd:	0f b7 ce             	movzwl %si,%ecx
+  e0:	89 c2                	mov    %eax,%edx
+  e2:	83 e2 03             	and    $0x3,%edx
+  e5:	c0 e8 07             	shr    $0x7,%al
+  e8:	84 d2                	test   %dl,%dl
+  ea:	0f 95 c2             	setne  %dl
+  ed:	38 d0                	cmp    %dl,%al
+  ef:	74 bf                	je     b0 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0xb0>
+  f1:	0f b6 91 00 00 00 00 	movzbl 0x0(%ecx),%edx
+			f4: R_386_32	.rodata._ZN12_GLOBAL__N_1L24shifted_characters_tableE
+  f8:	eb bd                	jmp    b7 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0xb7>
+  fa:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
+ 100:	0f b6 41 05          	movzbl 0x5(%ecx),%eax
+ 104:	0f b7 ce             	movzwl %si,%ecx
+ 107:	89 c2                	mov    %eax,%edx
+ 109:	83 e2 03             	and    $0x3,%edx
+ 10c:	66 83 7d f2 08       	cmpw   $0x8,-0xe(%ebp)
+ 111:	76 d2                	jbe    e5 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0xe5>
+ 113:	83 ee 2c             	sub    $0x2c,%esi
+ 116:	66 83 fe 06          	cmp    $0x6,%si
+ 11a:	76 c9                	jbe    e5 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0xe5>
+ 11c:	eb 8e                	jmp    ac <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0xac>
+ 11e:	66 90                	xchg   %ax,%ax
+ 120:	66 83 fe 1b          	cmp    $0x1b,%si
+ 124:	77 1c                	ja     142 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x142>
+ 126:	66 83 fe 19          	cmp    $0x19,%si
+ 12a:	0f 87 34 ff ff ff    	ja     64 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x64>
+ 130:	8d 5e f4             	lea    -0xc(%esi),%ebx
+ 133:	66 83 fb 01          	cmp    $0x1,%bx
+ 137:	0f 86 27 ff ff ff    	jbe    64 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x64>
+ 13d:	e9 d5 fe ff ff       	jmp    17 <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x17>
+ 142:	31 d2                	xor    %edx,%edx
+ 144:	31 c0                	xor    %eax,%eax
+ 146:	e9 00 ff ff ff       	jmp    4b <driver::keyboard::try_translate_text_event(driver::keyboard::keyboard_event const*, char*)+0x4b>
+
+Disassembly of section .text._ZN6driver8keyboard25handle_keyboard_interruptEPN6kernel15interrupt_frameE:
+
+00000000 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)>:
+   0:	e4 64                	in     $0x64,%al
+   2:	a8 01                	test   $0x1,%al
+   4:	74 7a                	je     80 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x80>
+   6:	e4 60                	in     $0x60,%al
+   8:	3c e0                	cmp    $0xe0,%al
+   a:	0f 84 e0 00 00 00    	je     f0 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0xf0>
+  10:	0f b6 15 02 02 00 00 	movzbl 0x202,%edx
+			13: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  17:	80 fa 3f             	cmp    $0x3f,%dl
+  1a:	77 64                	ja     80 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x80>
+  1c:	55                   	push   %ebp
+  1d:	89 c1                	mov    %eax,%ecx
+  1f:	83 e1 7f             	and    $0x7f,%ecx
+  22:	89 e5                	mov    %esp,%ebp
+  24:	57                   	push   %edi
+  25:	56                   	push   %esi
+  26:	53                   	push   %ebx
+  27:	83 ec 04             	sub    $0x4,%esp
+  2a:	0f b6 1d 00 00 00 00 	movzbl 0x0,%ebx
+			2d: R_386_32	.bss._ZN12_GLOBAL__N_1L18g_extended_pendingE
+  31:	88 4d f3             	mov    %cl,-0xd(%ebp)
+  34:	89 c1                	mov    %eax,%ecx
+  36:	83 e1 7f             	and    $0x7f,%ecx
+  39:	89 df                	mov    %ebx,%edi
+  3b:	84 db                	test   %bl,%bl
+  3d:	0f 85 bd 00 00 00    	jne    100 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x100>
+  43:	0f b7 8c 09 00 00 00 	movzwl 0x0(%ecx,%ecx,1),%ecx
+  4a:	00 
+			47: R_386_32	.rodata._ZN12_GLOBAL__N_1L14normal_key_mapE
+  4b:	89 c3                	mov    %eax,%ebx
+  4d:	f7 d3                	not    %ebx
+  4f:	c0 eb 07             	shr    $0x7,%bl
+  52:	88 5d f2             	mov    %bl,-0xe(%ebp)
+  55:	0f b6 1d 00 00 00 00 	movzbl 0x0,%ebx
+			58: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+  5c:	66 83 f9 3a          	cmp    $0x3a,%cx
+  60:	0f 87 aa 00 00 00    	ja     110 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x110>
+  66:	66 83 f9 1c          	cmp    $0x1c,%cx
+  6a:	76 26                	jbe    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+  6c:	8d 71 e3             	lea    -0x1d(%ecx),%esi
+  6f:	66 83 fe 1d          	cmp    $0x1d,%si
+  73:	77 1d                	ja     92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+  75:	0f b7 f6             	movzwl %si,%esi
+  78:	ff 24 b5 00 00 00 00 	jmp    *0x0(,%esi,4)
+			7b: R_386_32	.rodata._ZN6driver8keyboard25handle_keyboard_interruptEPN6kernel15interrupt_frameE
+  7f:	90                   	nop
+  80:	c3                   	ret
+  81:	84 c0                	test   %al,%al
+  83:	0f 89 77 01 00 00    	jns    200 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x200>
+  89:	83 e3 fe             	and    $0xfffffffe,%ebx
+  8c:	88 1d 00 00 00 00    	mov    %bl,0x0
+			8e: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+  92:	0f b6 35 01 02 00 00 	movzbl 0x201,%esi
+			95: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  99:	83 c2 01             	add    $0x1,%edx
+  9c:	c6 05 00 00 00 00 00 	movb   $0x0,0x0
+			9e: R_386_32	.bss._ZN12_GLOBAL__N_1L18g_extended_pendingE
+  a3:	88 15 02 02 00 00    	mov    %dl,0x202
+			a5: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  a9:	66 89 0c f5 00 00 00 	mov    %cx,0x0(,%esi,8)
+  b0:	00 
+			ad: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  b1:	0f b6 4d f3          	movzbl -0xd(%ebp),%ecx
+  b5:	89 f0                	mov    %esi,%eax
+  b7:	83 c0 01             	add    $0x1,%eax
+  ba:	88 1c f5 05 00 00 00 	mov    %bl,0x5(,%esi,8)
+			bd: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  c1:	88 0c f5 02 00 00 00 	mov    %cl,0x2(,%esi,8)
+			c4: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  c8:	0f b6 4d f2          	movzbl -0xe(%ebp),%ecx
+  cc:	83 e0 3f             	and    $0x3f,%eax
+  cf:	a2 01 02 00 00       	mov    %al,0x201
+			d0: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  d4:	88 0c f5 03 00 00 00 	mov    %cl,0x3(,%esi,8)
+			d7: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  db:	89 f9                	mov    %edi,%ecx
+  dd:	88 0c f5 04 00 00 00 	mov    %cl,0x4(,%esi,8)
+			e0: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  e4:	83 c4 04             	add    $0x4,%esp
+  e7:	5b                   	pop    %ebx
+  e8:	5e                   	pop    %esi
+  e9:	5f                   	pop    %edi
+  ea:	5d                   	pop    %ebp
+  eb:	c3                   	ret
+  ec:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
+  f0:	c6 05 00 00 00 00 01 	movb   $0x1,0x0
+			f2: R_386_32	.bss._ZN12_GLOBAL__N_1L18g_extended_pendingE
+  f7:	c3                   	ret
+  f8:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  ff:	00 
+ 100:	0f b7 8c 09 00 00 00 	movzwl 0x0(%ecx,%ecx,1),%ecx
+ 107:	00 
+			104: R_386_32	.rodata._ZN12_GLOBAL__N_1L18extended_key_tableE
+ 108:	e9 3e ff ff ff       	jmp    4b <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x4b>
+ 10d:	8d 76 00             	lea    0x0(%esi),%esi
+ 110:	66 81 f9 1d e0       	cmp    $0xe01d,%cx
+ 115:	74 79                	je     190 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x190>
+ 117:	66 81 f9 38 e0       	cmp    $0xe038,%cx
+ 11c:	0f 85 70 ff ff ff    	jne    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 122:	84 c0                	test   %al,%al
+ 124:	0f 89 7e 00 00 00    	jns    1a8 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x1a8>
+ 12a:	83 e3 df             	and    $0xffffffdf,%ebx
+ 12d:	88 1d 00 00 00 00    	mov    %bl,0x0
+			12f: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 133:	e9 5a ff ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 138:	84 c0                	test   %al,%al
+ 13a:	0f 89 a0 00 00 00    	jns    1e0 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x1e0>
+ 140:	83 e3 bf             	and    $0xffffffbf,%ebx
+ 143:	88 1d 00 00 00 00    	mov    %bl,0x0
+			145: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 149:	e9 44 ff ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 14e:	84 c0                	test   %al,%al
+ 150:	0f 89 ba 00 00 00    	jns    210 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x210>
+ 156:	83 e3 ef             	and    $0xffffffef,%ebx
+ 159:	88 1d 00 00 00 00    	mov    %bl,0x0
+			15b: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 15f:	e9 2e ff ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 164:	84 c0                	test   %al,%al
+ 166:	0f 89 b4 00 00 00    	jns    220 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x220>
+ 16c:	83 e3 fd             	and    $0xfffffffd,%ebx
+ 16f:	88 1d 00 00 00 00    	mov    %bl,0x0
+			171: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 175:	e9 18 ff ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 17a:	84 c0                	test   %al,%al
+ 17c:	79 42                	jns    1c0 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x1c0>
+ 17e:	83 e3 fb             	and    $0xfffffffb,%ebx
+ 181:	88 1d 00 00 00 00    	mov    %bl,0x0
+			183: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 187:	e9 06 ff ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 18c:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
+ 190:	84 c0                	test   %al,%al
+ 192:	79 3c                	jns    1d0 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x1d0>
+ 194:	83 e3 f7             	and    $0xfffffff7,%ebx
+ 197:	88 1d 00 00 00 00    	mov    %bl,0x0
+			199: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 19d:	e9 f0 fe ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 1a2:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
+ 1a8:	83 cb 20             	or     $0x20,%ebx
+ 1ab:	88 1d 00 00 00 00    	mov    %bl,0x0
+			1ad: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 1b1:	e9 dc fe ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 1b6:	66 90                	xchg   %ax,%ax
+ 1b8:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+ 1bf:	00 
+ 1c0:	83 cb 04             	or     $0x4,%ebx
+ 1c3:	88 1d 00 00 00 00    	mov    %bl,0x0
+			1c5: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 1c9:	e9 c4 fe ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 1ce:	66 90                	xchg   %ax,%ax
+ 1d0:	83 cb 08             	or     $0x8,%ebx
+ 1d3:	88 1d 00 00 00 00    	mov    %bl,0x0
+			1d5: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 1d9:	e9 b4 fe ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 1de:	66 90                	xchg   %ax,%ax
+ 1e0:	f6 c3 40             	test   $0x40,%bl
+ 1e3:	0f 85 a9 fe ff ff    	jne    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 1e9:	84 db                	test   %bl,%bl
+ 1eb:	78 41                	js     22e <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x22e>
+ 1ed:	83 cb c0             	or     $0xffffffc0,%ebx
+ 1f0:	88 1d 00 00 00 00    	mov    %bl,0x0
+			1f2: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 1f6:	e9 97 fe ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 1fb:	2e 8d 74 26 00       	lea    %cs:0x0(%esi,%eiz,1),%esi
+ 200:	83 cb 01             	or     $0x1,%ebx
+ 203:	88 1d 00 00 00 00    	mov    %bl,0x0
+			205: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 209:	e9 84 fe ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 20e:	66 90                	xchg   %ax,%ax
+ 210:	83 cb 10             	or     $0x10,%ebx
+ 213:	88 1d 00 00 00 00    	mov    %bl,0x0
+			215: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 219:	e9 74 fe ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 21e:	66 90                	xchg   %ax,%ax
+ 220:	83 cb 02             	or     $0x2,%ebx
+ 223:	88 1d 00 00 00 00    	mov    %bl,0x0
+			225: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 229:	e9 64 fe ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+ 22e:	83 e3 7f             	and    $0x7f,%ebx
+ 231:	83 cb 40             	or     $0x40,%ebx
+ 234:	88 1d 00 00 00 00    	mov    %bl,0x0
+			236: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+ 23a:	e9 53 fe ff ff       	jmp    92 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
+
+Disassembly of section .text._ZN6driver8keyboard31current_keyboard_modifier_stateEv:
+
+00000000 <driver::keyboard::current_keyboard_modifier_state()>:
+   0:	9c                   	pushf
+   1:	5a                   	pop    %edx
+   2:	fa                   	cli
+   3:	0f b6 05 00 00 00 00 	movzbl 0x0,%eax
+			6: R_386_32	.bss._ZN12_GLOBAL__N_1L16g_modifier_stateE
+   a:	80 e6 02             	and    $0x2,%dh
+   d:	74 01                	je     10 <driver::keyboard::current_keyboard_modifier_state()+0x10>
+   f:	fb                   	sti
+  10:	c3                   	ret
+
+Disassembly of section .text._ZN6driver8keyboard19poll_keyboard_eventEPNS0_14keyboard_eventE:
+
+00000000 <driver::keyboard::poll_keyboard_event(driver::keyboard::keyboard_event*)>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	57                   	push   %edi
+   4:	56                   	push   %esi
+   5:	53                   	push   %ebx
+   6:	9c                   	pushf
+   7:	5e                   	pop    %esi
+   8:	fa                   	cli
+   9:	0f b6 1d 02 02 00 00 	movzbl 0x202,%ebx
+			c: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  10:	84 db                	test   %bl,%bl
+  12:	74 4c                	je     60 <driver::keyboard::poll_keyboard_event(driver::keyboard::keyboard_event*)+0x60>
+  14:	89 c7                	mov    %eax,%edi
+  16:	0f b6 05 00 02 00 00 	movzbl 0x200,%eax
+			19: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  1d:	83 eb 01             	sub    $0x1,%ebx
+  20:	88 1d 02 02 00 00    	mov    %bl,0x202
+			22: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  26:	89 c1                	mov    %eax,%ecx
+  28:	8b 14 c5 04 00 00 00 	mov    0x4(,%eax,8),%edx
+			2b: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  2f:	8b 04 c5 00 00 00 00 	mov    0x0(,%eax,8),%eax
+			32: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  36:	83 c1 01             	add    $0x1,%ecx
+  39:	83 e1 3f             	and    $0x3f,%ecx
+  3c:	89 57 04             	mov    %edx,0x4(%edi)
+  3f:	88 0d 00 02 00 00    	mov    %cl,0x200
+			41: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+  45:	89 07                	mov    %eax,(%edi)
+  47:	b8 01 00 00 00       	mov    $0x1,%eax
+  4c:	81 e6 00 02 00 00    	and    $0x200,%esi
+  52:	74 01                	je     55 <driver::keyboard::poll_keyboard_event(driver::keyboard::keyboard_event*)+0x55>
+  54:	fb                   	sti
+  55:	5b                   	pop    %ebx
+  56:	5e                   	pop    %esi
+  57:	5f                   	pop    %edi
+  58:	5d                   	pop    %ebp
+  59:	c3                   	ret
+  5a:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
+  60:	31 c0                	xor    %eax,%eax
+  62:	eb e8                	jmp    4c <driver::keyboard::poll_keyboard_event(driver::keyboard::keyboard_event*)+0x4c>
+
+Disassembly of section .text._ZN6driver8keyboard26has_pending_keyboard_eventEv:
+
+00000000 <driver::keyboard::has_pending_keyboard_event()>:
+   0:	9c                   	pushf
+   1:	5a                   	pop    %edx
+   2:	fa                   	cli
+   3:	0f b6 05 02 02 00 00 	movzbl 0x202,%eax
+			6: R_386_32	.bss._ZN12_GLOBAL__N_1L22g_keyboard_event_queueE
+   a:	80 e6 02             	and    $0x2,%dh
+   d:	74 01                	je     10 <driver::keyboard::has_pending_keyboard_event()+0x10>
+   f:	fb                   	sti
+  10:	c3                   	ret

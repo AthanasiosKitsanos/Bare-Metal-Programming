@@ -1,0 +1,45 @@
+
+obj/kernel/idt.o:     file format elf32-i386
+
+
+Disassembly of section .text._ZN6kernel18set_interrupt_gateEhmth:
+
+00000000 <kernel::set_interrupt_gate(unsigned char, unsigned long, unsigned short, unsigned char)>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	56                   	push   %esi
+   4:	0f b6 4d 08          	movzbl 0x8(%ebp),%ecx
+   8:	8b 45 0c             	mov    0xc(%ebp),%eax
+   b:	53                   	push   %ebx
+   c:	8b 75 10             	mov    0x10(%ebp),%esi
+   f:	8b 5d 14             	mov    0x14(%ebp),%ebx
+  12:	8d 14 cd 00 00 00 00 	lea    0x0(,%ecx,8),%edx
+			15: R_386_32	.bss._ZN12_GLOBAL__N_1L15idt_entry_tableE
+  19:	66 89 04 cd 00 00 00 	mov    %ax,0x0(,%ecx,8)
+  20:	00 
+			1d: R_386_32	.bss._ZN12_GLOBAL__N_1L15idt_entry_tableE
+  21:	0f b7 0d 00 00 00 00 	movzwl 0x0,%ecx
+			24: R_386_32	.rodata.cst2
+  28:	c1 e8 10             	shr    $0x10,%eax
+  2b:	66 89 72 02          	mov    %si,0x2(%edx)
+  2f:	88 dd                	mov    %bl,%ch
+  31:	66 89 42 06          	mov    %ax,0x6(%edx)
+  35:	66 89 4a 04          	mov    %cx,0x4(%edx)
+  39:	5b                   	pop    %ebx
+  3a:	5e                   	pop    %esi
+  3b:	5d                   	pop    %ebp
+  3c:	c3                   	ret
+
+Disassembly of section .text._ZN6kernel8load_idtEv:
+
+00000000 <kernel::load_idt()>:
+   0:	55                   	push   %ebp
+   1:	b8 ff 07 00 00       	mov    $0x7ff,%eax
+   6:	89 e5                	mov    %esp,%ebp
+   8:	83 ec 10             	sub    $0x10,%esp
+   b:	66 89 45 fa          	mov    %ax,-0x6(%ebp)
+   f:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%ebp)
+			12: R_386_32	.bss._ZN12_GLOBAL__N_1L15idt_entry_tableE
+  16:	0f 01 5d fa          	lidtl  -0x6(%ebp)
+  1a:	c9                   	leave
+  1b:	c3                   	ret

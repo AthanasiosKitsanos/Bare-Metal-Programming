@@ -1,0 +1,185 @@
+
+obj/kernel/timer.o:     file format elf32-i386
+
+
+Disassembly of section .text._ZN6kernel22handle_timer_interruptEPNS_15interrupt_frameE:
+
+00000000 <kernel::handle_timer_interrupt(kernel::interrupt_frame*)>:
+   0:	a1 00 00 00 00       	mov    0x0,%eax
+			1: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+   5:	83 c0 01             	add    $0x1,%eax
+   8:	a3 00 00 00 00       	mov    %eax,0x0
+			9: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+   d:	c3                   	ret
+
+Disassembly of section .text._ZN6kernel19set_timer_frequencyEm:
+
+00000000 <kernel::set_timer_frequency(unsigned long)>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	8b 45 08             	mov    0x8(%ebp),%eax
+   6:	5d                   	pop    %ebp
+   7:	a3 00 00 00 00       	mov    %eax,0x0
+			8: R_386_32	.bss._ZN12_GLOBAL__N_1L17g_timer_frequencyE
+   c:	c3                   	ret
+
+Disassembly of section .text._ZN6kernel11timer_ticksEv:
+
+00000000 <kernel::timer_ticks()>:
+   0:	a1 00 00 00 00       	mov    0x0,%eax
+			1: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+   5:	c3                   	ret
+
+Disassembly of section .text._ZN6kernel15timer_frequencyEv:
+
+00000000 <kernel::timer_frequency()>:
+   0:	a1 00 00 00 00       	mov    0x0,%eax
+			1: R_386_32	.bss._ZN12_GLOBAL__N_1L17g_timer_frequencyE
+   5:	c3                   	ret
+
+Disassembly of section .text._ZN6kernel14uptime_secondsEv:
+
+00000000 <kernel::uptime_seconds()>:
+   0:	8b 0d 00 00 00 00    	mov    0x0,%ecx
+			2: R_386_32	.bss._ZN12_GLOBAL__N_1L17g_timer_frequencyE
+   6:	85 c9                	test   %ecx,%ecx
+   8:	74 0b                	je     15 <kernel::uptime_seconds()+0x15>
+   a:	a1 00 00 00 00       	mov    0x0,%eax
+			b: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+   f:	31 d2                	xor    %edx,%edx
+  11:	f7 f1                	div    %ecx
+  13:	89 c1                	mov    %eax,%ecx
+  15:	89 c8                	mov    %ecx,%eax
+  17:	c3                   	ret
+
+Disassembly of section .text._ZN6kernel11sleep_ticksEm:
+
+00000000 <kernel::sleep_ticks(unsigned long)>:
+   0:	55                   	push   %ebp
+   1:	8b 0d 00 00 00 00    	mov    0x0,%ecx
+			3: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+   7:	89 e5                	mov    %esp,%ebp
+   9:	53                   	push   %ebx
+   a:	8b 55 08             	mov    0x8(%ebp),%edx
+   d:	9c                   	pushf
+   e:	5b                   	pop    %ebx
+   f:	a1 00 00 00 00       	mov    0x0,%eax
+			10: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+  14:	29 c8                	sub    %ecx,%eax
+  16:	39 d0                	cmp    %edx,%eax
+  18:	73 13                	jae    2d <kernel::sleep_ticks(unsigned long)+0x2d>
+  1a:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
+  20:	fb                   	sti
+  21:	f4                   	hlt
+  22:	a1 00 00 00 00       	mov    0x0,%eax
+			23: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+  27:	29 c8                	sub    %ecx,%eax
+  29:	39 d0                	cmp    %edx,%eax
+  2b:	72 f3                	jb     20 <kernel::sleep_ticks(unsigned long)+0x20>
+  2d:	80 e7 02             	and    $0x2,%bh
+  30:	75 01                	jne    33 <kernel::sleep_ticks(unsigned long)+0x33>
+  32:	fa                   	cli
+  33:	8b 5d fc             	mov    -0x4(%ebp),%ebx
+  36:	c9                   	leave
+  37:	c3                   	ret
+
+Disassembly of section .text._ZN6kernel8sleep_msEm:
+
+00000000 <kernel::sleep_ms(unsigned long)>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	56                   	push   %esi
+   4:	53                   	push   %ebx
+   5:	83 ec 04             	sub    $0x4,%esp
+   8:	8b 1d 00 00 00 00    	mov    0x0,%ebx
+			a: R_386_32	.bss._ZN12_GLOBAL__N_1L17g_timer_frequencyE
+   e:	85 db                	test   %ebx,%ebx
+  10:	74 71                	je     83 <kernel::sleep_ms(unsigned long)+0x83>
+  12:	8b 45 08             	mov    0x8(%ebp),%eax
+  15:	85 c0                	test   %eax,%eax
+  17:	74 6a                	je     83 <kernel::sleep_ms(unsigned long)+0x83>
+  19:	be d3 4d 62 10       	mov    $0x10624dd3,%esi
+  1e:	89 f0                	mov    %esi,%eax
+  20:	f7 65 08             	mull   0x8(%ebp)
+  23:	89 d8                	mov    %ebx,%eax
+  25:	89 d1                	mov    %edx,%ecx
+  27:	c1 e9 06             	shr    $0x6,%ecx
+  2a:	f7 e1                	mul    %ecx
+  2c:	89 45 f4             	mov    %eax,-0xc(%ebp)
+  2f:	0f 80 80 00 00 00    	jo     b5 <kernel::sleep_ms(unsigned long)+0xb5>
+  35:	69 c9 e8 03 00 00    	imul   $0x3e8,%ecx,%ecx
+  3b:	8b 55 08             	mov    0x8(%ebp),%edx
+  3e:	29 ca                	sub    %ecx,%edx
+  40:	0f af d3             	imul   %ebx,%edx
+  43:	8d 82 e7 03 00 00    	lea    0x3e7(%edx),%eax
+  49:	f7 e6                	mul    %esi
+  4b:	c1 ea 06             	shr    $0x6,%edx
+  4e:	03 55 f4             	add    -0xc(%ebp),%edx
+  51:	72 37                	jb     8a <kernel::sleep_ms(unsigned long)+0x8a>
+  53:	8b 0d 00 00 00 00    	mov    0x0,%ecx
+			55: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+  59:	9c                   	pushf
+  5a:	5b                   	pop    %ebx
+  5b:	a1 00 00 00 00       	mov    0x0,%eax
+			5c: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+  60:	29 c8                	sub    %ecx,%eax
+  62:	39 d0                	cmp    %edx,%eax
+  64:	73 17                	jae    7d <kernel::sleep_ms(unsigned long)+0x7d>
+  66:	66 90                	xchg   %ax,%ax
+  68:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  6f:	00 
+  70:	fb                   	sti
+  71:	f4                   	hlt
+  72:	a1 00 00 00 00       	mov    0x0,%eax
+			73: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+  77:	29 c8                	sub    %ecx,%eax
+  79:	39 d0                	cmp    %edx,%eax
+  7b:	72 f3                	jb     70 <kernel::sleep_ms(unsigned long)+0x70>
+  7d:	80 e7 02             	and    $0x2,%bh
+  80:	75 01                	jne    83 <kernel::sleep_ms(unsigned long)+0x83>
+  82:	fa                   	cli
+  83:	83 c4 04             	add    $0x4,%esp
+  86:	5b                   	pop    %ebx
+  87:	5e                   	pop    %esi
+  88:	5d                   	pop    %ebp
+  89:	c3                   	ret
+  8a:	8b 15 00 00 00 00    	mov    0x0,%edx
+			8c: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+  90:	9c                   	pushf
+  91:	59                   	pop    %ecx
+  92:	a1 00 00 00 00       	mov    0x0,%eax
+			93: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+  97:	29 d0                	sub    %edx,%eax
+  99:	83 c0 01             	add    $0x1,%eax
+  9c:	74 10                	je     ae <kernel::sleep_ms(unsigned long)+0xae>
+  9e:	66 90                	xchg   %ax,%ax
+  a0:	fb                   	sti
+  a1:	f4                   	hlt
+  a2:	a1 00 00 00 00       	mov    0x0,%eax
+			a3: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+  a7:	29 d0                	sub    %edx,%eax
+  a9:	83 f8 ff             	cmp    $0xffffffff,%eax
+  ac:	75 f2                	jne    a0 <kernel::sleep_ms(unsigned long)+0xa0>
+  ae:	80 e5 02             	and    $0x2,%ch
+  b1:	75 d0                	jne    83 <kernel::sleep_ms(unsigned long)+0x83>
+  b3:	eb cd                	jmp    82 <kernel::sleep_ms(unsigned long)+0x82>
+  b5:	8b 15 00 00 00 00    	mov    0x0,%edx
+			b7: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+  bb:	9c                   	pushf
+  bc:	59                   	pop    %ecx
+  bd:	a1 00 00 00 00       	mov    0x0,%eax
+			be: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+  c2:	29 d0                	sub    %edx,%eax
+  c4:	83 c0 01             	add    $0x1,%eax
+  c7:	74 e5                	je     ae <kernel::sleep_ms(unsigned long)+0xae>
+  c9:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
+  d0:	fb                   	sti
+  d1:	f4                   	hlt
+  d2:	a1 00 00 00 00       	mov    0x0,%eax
+			d3: R_386_32	.bss._ZN12_GLOBAL__N_1L13g_timer_ticksE
+  d7:	29 d0                	sub    %edx,%eax
+  d9:	83 f8 ff             	cmp    $0xffffffff,%eax
+  dc:	75 f2                	jne    d0 <kernel::sleep_ms(unsigned long)+0xd0>
+  de:	80 e5 02             	and    $0x2,%ch
+  e1:	75 a0                	jne    83 <kernel::sleep_ms(unsigned long)+0x83>
+  e3:	eb 9d                	jmp    82 <kernel::sleep_ms(unsigned long)+0x82>

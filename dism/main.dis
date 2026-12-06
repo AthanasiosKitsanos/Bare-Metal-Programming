@@ -1,0 +1,44 @@
+
+obj/main.o:     file format elf32-i386
+
+
+Disassembly of section .text.kernel_main:
+
+00000000 <kernel_main>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	53                   	push   %ebx
+   4:	8d 5d f0             	lea    -0x10(%ebp),%ebx
+   7:	83 ec 14             	sub    $0x14,%esp
+   a:	e8 fc ff ff ff       	call   b <kernel_main+0xb>
+			b: R_386_PC32	cpu::gdt::initialize()
+   f:	83 ec 0c             	sub    $0xc,%esp
+  12:	6a 64                	push   $0x64
+  14:	e8 fc ff ff ff       	call   15 <kernel_main+0x15>
+			15: R_386_PC32	kernel::initialize_pit(unsigned long)
+  19:	c7 04 24 64 00 00 00 	movl   $0x64,(%esp)
+  20:	e8 fc ff ff ff       	call   21 <kernel_main+0x21>
+			21: R_386_PC32	kernel::set_timer_frequency(unsigned long)
+  25:	e8 fc ff ff ff       	call   26 <kernel_main+0x26>
+			26: R_386_PC32	terminal::output::initialize()
+  2a:	89 1c 24             	mov    %ebx,(%esp)
+  2d:	e8 fc ff ff ff       	call   2e <kernel_main+0x2e>
+			2e: R_386_PC32	kernel::memory::get_e820_memory_map()
+  32:	b9 00 00 00 00       	mov    $0x0,%ecx
+			33: R_386_32	_kernel_end
+  37:	ba 00 00 00 00       	mov    $0x0,%edx
+			38: R_386_32	_kernel_start
+  3c:	89 d8                	mov    %ebx,%eax
+  3e:	83 c4 0c             	add    $0xc,%esp
+  41:	e8 fc ff ff ff       	call   42 <kernel_main+0x42>
+			42: R_386_PC32	kernel::memory::pmm_initialize(kernel::memory::e820_memory_map const*, unsigned long, unsigned long)
+  46:	e8 fc ff ff ff       	call   47 <kernel_main+0x47>
+			47: R_386_PC32	kernel::initialize_exceptions()
+  4b:	e8 fc ff ff ff       	call   4c <kernel_main+0x4c>
+			4c: R_386_PC32	driver::initialize_keyboard()
+  50:	fb                   	sti
+  51:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
+  58:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  5f:	00 
+  60:	f4                   	hlt
+  61:	eb fd                	jmp    60 <kernel_main+0x60>

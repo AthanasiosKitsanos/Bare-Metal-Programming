@@ -1,0 +1,28 @@
+
+obj/kernel/pit.o:     file format elf32-i386
+
+
+Disassembly of section .text._ZN6kernel14initialize_pitEm:
+
+00000000 <kernel::initialize_pit(unsigned long)>:
+   0:	55                   	push   %ebp
+   1:	89 e5                	mov    %esp,%ebp
+   3:	8b 4d 08             	mov    0x8(%ebp),%ecx
+   6:	8d 41 ec             	lea    -0x14(%ecx),%eax
+   9:	83 f8 50             	cmp    $0x50,%eax
+   c:	77 22                	ja     30 <kernel::initialize_pit(unsigned long)+0x30>
+   e:	89 c8                	mov    %ecx,%eax
+  10:	31 d2                	xor    %edx,%edx
+  12:	d1 e8                	shr    $1,%eax
+  14:	05 de 34 12 00       	add    $0x1234de,%eax
+  19:	f7 f1                	div    %ecx
+  1b:	89 c1                	mov    %eax,%ecx
+  1d:	b8 36 00 00 00       	mov    $0x36,%eax
+  22:	e6 43                	out    %al,$0x43
+  24:	89 c8                	mov    %ecx,%eax
+  26:	e6 40                	out    %al,$0x40
+  28:	89 c8                	mov    %ecx,%eax
+  2a:	66 c1 e8 08          	shr    $0x8,%ax
+  2e:	e6 40                	out    %al,$0x40
+  30:	5d                   	pop    %ebp
+  31:	c3                   	ret

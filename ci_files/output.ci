@@ -1,0 +1,9 @@
+graph: { title: "terminal/output.cpp"
+node: { title: "_ZN8terminal6output10initializeEv" label: "static void terminal::output::initialize()\nterminal/output.cpp:14:10\n16 bytes (static)" }
+node: { title: "_ZN2io15vga_text_buffer5clearEv" label: "static void io::vga_text_buffer::clear()\n./io/vga_text_buffer.h:59:21" shape : ellipse }
+edge: { sourcename: "_ZN8terminal6output10initializeEv" targetname: "_ZN2io15vga_text_buffer5clearEv" label: "terminal/output.cpp:18:35" }
+node: { title: "_ZN2io15hardware_cursor6enableEhh" label: "static void io::hardware_cursor::enable(uint8_t, uint8_t)\n./io/hardware_cursor.h:22:25" shape : ellipse }
+edge: { sourcename: "_ZN8terminal6output10initializeEv" targetname: "_ZN2io15hardware_cursor6enableEhh" label: "terminal/output.cpp:19:36" }
+node: { title: "_ZN2io15hardware_cursor12set_positionEt" label: "static void io::hardware_cursor::set_position(uint16_t)\n./io/hardware_cursor.h:25:25" shape : ellipse }
+edge: { sourcename: "_ZN8terminal6output10initializeEv" targetname: "_ZN2io15hardware_cursor12set_positionEt" label: "terminal/output.cpp:23:42" }
+}

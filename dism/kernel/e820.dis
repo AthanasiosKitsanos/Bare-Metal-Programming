@@ -1,0 +1,17 @@
+
+obj/kernel/e820.o:     file format elf32-i386
+
+
+Disassembly of section .text._ZN6kernel6memory19get_e820_memory_mapEv:
+
+00000000 <kernel::memory::get_e820_memory_map()>:
+   0:	55                   	push   %ebp
+   1:	0f b7 15 00 05 00 00 	movzwl 0x500,%edx
+   8:	31 c9                	xor    %ecx,%ecx
+   a:	89 e5                	mov    %esp,%ebp
+   c:	8b 45 08             	mov    0x8(%ebp),%eax
+   f:	66 89 48 06          	mov    %cx,0x6(%eax)
+  13:	c7 00 02 05 00 00    	movl   $0x502,(%eax)
+  19:	66 89 50 04          	mov    %dx,0x4(%eax)
+  1d:	5d                   	pop    %ebp
+  1e:	c2 04 00             	ret    $0x4
