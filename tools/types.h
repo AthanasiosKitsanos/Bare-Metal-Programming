@@ -52,4 +52,10 @@ namespace types
         static_assert(arg::value(10, 'a', true) == 10);
         static_assert(cmp::equal<arg::type, int>::value);
     };
+
+    template<typename T>
+    struct bit_width
+    {
+        static constexpr T value{sizeof(T) << 3};
+    };
 }

@@ -92,7 +92,7 @@ namespace terminal
                     {
                         const char* ptr{var_value};
                         while(*ptr != '\0') ++ptr;
-                        size_t length{static_cast<size_t>(ptr - var_value)};
+                        const size_t length{static_cast<size_t>(ptr - var_value)};
                         state_snapshot = output::write_text(state_snapshot, var_value, length);
                     }
                     else
@@ -103,6 +103,8 @@ namespace terminal
                         }
                         else if constexpr(t.rep == format_parser::representation::hex)
                         {
+                            constexpr uint8_t s{types::bit_width<typename variable::type>::value};
+
 
                         }
                         else if constexpr(t.rep == format_parser::representation::lex)
