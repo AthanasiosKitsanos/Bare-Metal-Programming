@@ -18,4 +18,4 @@ CompileFlags:
     - -fno-rtti
     - -mgeneral-regs-only
     - -D_MM_MALLOC_H_INCLUDED
-    - -IC:/Users/thano/OneDrive/Desktop/C++/Than_OS
+    - -IC:/Users/thanos/Desktop/C++/Than_OS

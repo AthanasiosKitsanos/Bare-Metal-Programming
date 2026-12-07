@@ -20,7 +20,8 @@ COMPILE_FLAGS = -std=gnu++20 \
 				-ffreestanding -fno-exceptions -fno-rtti \
 				-ffunction-sections -fdata-sections \
 				-fno-stack-protector -fcallgraph-info=su \
-				-mgeneral-regs-only
+				-mgeneral-regs-only	\
+				-I.
 
 LINKING_FLAGS = --gc-sections
 
@@ -89,6 +90,7 @@ clean:
 	rm -f obj/terminal/*
 	rm -f obj/io/*
 	rm -f obj/*.o
+	rm -f obj/cpu/*
 	rm -f bin/*
 	rm -f elf/*
 	rm -f lib/*.a
