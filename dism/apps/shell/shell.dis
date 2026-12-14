@@ -64,38 +64,39 @@ Disassembly of section .text._ZNK3app5shell14command_existsEv:
    4:	89 c7                	mov    %eax,%edi
    6:	56                   	push   %esi
    7:	53                   	push   %ebx
-   8:	83 ec 08             	sub    $0x8,%esp
-   b:	c6 45 f3 07          	movb   $0x7,-0xd(%ebp)
-   f:	c6 45 f2 00          	movb   $0x0,-0xe(%ebp)
-  13:	0f b6 45 f2          	movzbl -0xe(%ebp),%eax
-  17:	0f b6 5d f3          	movzbl -0xd(%ebp),%ebx
-  1b:	89 45 ec             	mov    %eax,-0x14(%ebp)
-  1e:	38 5d f2             	cmp    %bl,-0xe(%ebp)
-  21:	0f 83 82 00 00 00    	jae    a9 <app::shell::command_exists() const+0xa9>
-  27:	90                   	nop
-  28:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
-  2f:	00 
+   8:	83 ec 0c             	sub    $0xc,%esp
+   b:	0f b6 40 08          	movzbl 0x8(%eax),%eax
+   f:	c6 45 f3 07          	movb   $0x7,-0xd(%ebp)
+  13:	c6 45 f2 00          	movb   $0x0,-0xe(%ebp)
+  17:	88 45 f1             	mov    %al,-0xf(%ebp)
+  1a:	84 c0                	test   %al,%al
+  1c:	0f 95 45 eb          	setne  -0x15(%ebp)
+  20:	0f b6 45 f2          	movzbl -0xe(%ebp),%eax
+  24:	0f b6 5d f3          	movzbl -0xd(%ebp),%ebx
+  28:	89 45 ec             	mov    %eax,-0x14(%ebp)
+  2b:	38 5d f2             	cmp    %bl,-0xe(%ebp)
+  2e:	73 79                	jae    a9 <app::shell::command_exists() const+0xa9>
   30:	0f b6 45 f3          	movzbl -0xd(%ebp),%eax
   34:	2b 45 ec             	sub    -0x14(%ebp),%eax
   37:	89 c6                	mov    %eax,%esi
-  39:	0f b6 57 08          	movzbl 0x8(%edi),%edx
-  3d:	c1 ee 1f             	shr    $0x1f,%esi
-  40:	01 c6                	add    %eax,%esi
-  42:	0f b6 45 f2          	movzbl -0xe(%ebp),%eax
-  46:	d1 fe                	sar    $1,%esi
-  48:	01 c6                	add    %eax,%esi
-  4a:	89 f0                	mov    %esi,%eax
-  4c:	88 45 f1             	mov    %al,-0xf(%ebp)
-  4f:	0f be c0             	movsbl %al,%eax
-  52:	8b 1c 85 00 00 00 00 	mov    0x0(,%eax,4),%ebx
-			55: R_386_32	.rodata._ZN12_GLOBAL__N_1L14g_command_listE
-  59:	0f b6 0b             	movzbl (%ebx),%ecx
-  5c:	84 d2                	test   %dl,%dl
-  5e:	74 35                	je     95 <app::shell::command_exists() const+0x95>
-  60:	38 ca                	cmp    %cl,%dl
-  62:	75 31                	jne    95 <app::shell::command_exists() const+0x95>
-  64:	31 c0                	xor    %eax,%eax
-  66:	eb 18                	jmp    80 <app::shell::command_exists() const+0x80>
+  39:	c1 ee 1f             	shr    $0x1f,%esi
+  3c:	01 c6                	add    %eax,%esi
+  3e:	0f b6 45 f2          	movzbl -0xe(%ebp),%eax
+  42:	d1 fe                	sar    $1,%esi
+  44:	01 c6                	add    %eax,%esi
+  46:	89 f0                	mov    %esi,%eax
+  48:	88 45 f0             	mov    %al,-0x10(%ebp)
+  4b:	0f be c0             	movsbl %al,%eax
+  4e:	8b 1c 85 00 00 00 00 	mov    0x0(,%eax,4),%ebx
+			51: R_386_32	.rodata._ZN12_GLOBAL__N_1L14g_command_listE
+  55:	0f b6 0b             	movzbl (%ebx),%ecx
+  58:	38 4d f1             	cmp    %cl,-0xf(%ebp)
+  5b:	75 63                	jne    c0 <app::shell::command_exists() const+0xc0>
+  5d:	80 7d eb 00          	cmpb   $0x0,-0x15(%ebp)
+  61:	74 5d                	je     c0 <app::shell::command_exists() const+0xc0>
+  63:	31 c0                	xor    %eax,%eax
+  65:	eb 19                	jmp    80 <app::shell::command_exists() const+0x80>
+  67:	90                   	nop
   68:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
   6f:	00 
   70:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
@@ -112,23 +113,26 @@ Disassembly of section .text._ZNK3app5shell14command_existsEv:
   95:	29 ca                	sub    %ecx,%edx
   97:	84 d2                	test   %dl,%dl
   99:	74 12                	je     ad <app::shell::command_exists() const+0xad>
-  9b:	7f 1c                	jg     b9 <app::shell::command_exists() const+0xb9>
+  9b:	7f 29                	jg     c6 <app::shell::command_exists() const+0xc6>
   9d:	89 f0                	mov    %esi,%eax
   9f:	89 f3                	mov    %esi,%ebx
   a1:	88 45 f3             	mov    %al,-0xd(%ebp)
   a4:	38 5d f2             	cmp    %bl,-0xe(%ebp)
   a7:	72 87                	jb     30 <app::shell::command_exists() const+0x30>
-  a9:	c6 45 f1 ff          	movb   $0xff,-0xf(%ebp)
-  ad:	0f b6 45 f1          	movzbl -0xf(%ebp),%eax
-  b1:	83 c4 08             	add    $0x8,%esp
+  a9:	c6 45 f0 ff          	movb   $0xff,-0x10(%ebp)
+  ad:	0f b6 45 f0          	movzbl -0x10(%ebp),%eax
+  b1:	83 c4 0c             	add    $0xc,%esp
   b4:	5b                   	pop    %ebx
   b5:	5e                   	pop    %esi
   b6:	5f                   	pop    %edi
   b7:	5d                   	pop    %ebp
   b8:	c3                   	ret
-  b9:	8d 46 01             	lea    0x1(%esi),%eax
-  bc:	88 45 f2             	mov    %al,-0xe(%ebp)
-  bf:	e9 4f ff ff ff       	jmp    13 <app::shell::command_exists() const+0x13>
+  b9:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
+  c0:	0f b6 55 f1          	movzbl -0xf(%ebp),%edx
+  c4:	eb cf                	jmp    95 <app::shell::command_exists() const+0x95>
+  c6:	8d 46 01             	lea    0x1(%esi),%eax
+  c9:	88 45 f2             	mov    %al,-0xe(%ebp)
+  cc:	e9 4f ff ff ff       	jmp    20 <app::shell::command_exists() const+0x20>
 
 Disassembly of section .text._ZN3app5shell15execute_commandEv:
 
@@ -140,37 +144,38 @@ Disassembly of section .text._ZN3app5shell15execute_commandEv:
    5:	89 c6                	mov    %eax,%esi
    7:	53                   	push   %ebx
    8:	83 ec 1c             	sub    $0x1c,%esp
-   b:	c6 45 e7 07          	movb   $0x7,-0x19(%ebp)
-   f:	c6 45 e6 00          	movb   $0x0,-0x1a(%ebp)
-  13:	0f b6 45 e6          	movzbl -0x1a(%ebp),%eax
-  17:	0f b6 5d e7          	movzbl -0x19(%ebp),%ebx
-  1b:	89 45 e0             	mov    %eax,-0x20(%ebp)
-  1e:	38 5d e6             	cmp    %bl,-0x1a(%ebp)
-  21:	0f 83 82 00 00 00    	jae    a9 <app::shell::execute_command()+0xa9>
-  27:	90                   	nop
-  28:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
-  2f:	00 
+   b:	0f b6 40 08          	movzbl 0x8(%eax),%eax
+   f:	c6 45 e7 07          	movb   $0x7,-0x19(%ebp)
+  13:	c6 45 e6 00          	movb   $0x0,-0x1a(%ebp)
+  17:	88 45 e5             	mov    %al,-0x1b(%ebp)
+  1a:	84 c0                	test   %al,%al
+  1c:	0f 95 45 e4          	setne  -0x1c(%ebp)
+  20:	0f b6 45 e6          	movzbl -0x1a(%ebp),%eax
+  24:	0f b6 5d e7          	movzbl -0x19(%ebp),%ebx
+  28:	89 45 e0             	mov    %eax,-0x20(%ebp)
+  2b:	38 5d e6             	cmp    %bl,-0x1a(%ebp)
+  2e:	73 79                	jae    a9 <app::shell::execute_command()+0xa9>
   30:	0f b6 45 e7          	movzbl -0x19(%ebp),%eax
   34:	2b 45 e0             	sub    -0x20(%ebp),%eax
   37:	89 c7                	mov    %eax,%edi
-  39:	0f b6 56 08          	movzbl 0x8(%esi),%edx
-  3d:	c1 ef 1f             	shr    $0x1f,%edi
-  40:	01 c7                	add    %eax,%edi
-  42:	0f b6 45 e6          	movzbl -0x1a(%ebp),%eax
-  46:	d1 ff                	sar    $1,%edi
-  48:	01 c7                	add    %eax,%edi
-  4a:	89 f8                	mov    %edi,%eax
-  4c:	0f be c0             	movsbl %al,%eax
-  4f:	8b 1c 85 00 00 00 00 	mov    0x0(,%eax,4),%ebx
-			52: R_386_32	.rodata._ZN12_GLOBAL__N_1L14g_command_listE
-  56:	89 45 dc             	mov    %eax,-0x24(%ebp)
-  59:	0f b6 0b             	movzbl (%ebx),%ecx
-  5c:	84 d2                	test   %dl,%dl
-  5e:	74 35                	je     95 <app::shell::execute_command()+0x95>
-  60:	38 ca                	cmp    %cl,%dl
-  62:	75 31                	jne    95 <app::shell::execute_command()+0x95>
-  64:	31 c0                	xor    %eax,%eax
-  66:	eb 18                	jmp    80 <app::shell::execute_command()+0x80>
+  39:	c1 ef 1f             	shr    $0x1f,%edi
+  3c:	01 c7                	add    %eax,%edi
+  3e:	0f b6 45 e6          	movzbl -0x1a(%ebp),%eax
+  42:	d1 ff                	sar    $1,%edi
+  44:	01 c7                	add    %eax,%edi
+  46:	89 f8                	mov    %edi,%eax
+  48:	0f be c0             	movsbl %al,%eax
+  4b:	8b 1c 85 00 00 00 00 	mov    0x0(,%eax,4),%ebx
+			4e: R_386_32	.rodata._ZN12_GLOBAL__N_1L14g_command_listE
+  52:	89 45 dc             	mov    %eax,-0x24(%ebp)
+  55:	0f b6 0b             	movzbl (%ebx),%ecx
+  58:	38 4d e5             	cmp    %cl,-0x1b(%ebp)
+  5b:	75 5b                	jne    b8 <app::shell::execute_command()+0xb8>
+  5d:	80 7d e4 00          	cmpb   $0x0,-0x1c(%ebp)
+  61:	74 55                	je     b8 <app::shell::execute_command()+0xb8>
+  63:	31 c0                	xor    %eax,%eax
+  65:	eb 19                	jmp    80 <app::shell::execute_command()+0x80>
+  67:	90                   	nop
   68:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
   6f:	00 
   70:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
@@ -186,8 +191,8 @@ Disassembly of section .text._ZN3app5shell15execute_commandEv:
   93:	74 eb                	je     80 <app::shell::execute_command()+0x80>
   95:	29 ca                	sub    %ecx,%edx
   97:	84 d2                	test   %dl,%dl
-  99:	74 16                	je     b1 <app::shell::execute_command()+0xb1>
-  9b:	7f 2f                	jg     cc <app::shell::execute_command()+0xcc>
+  99:	74 27                	je     c2 <app::shell::execute_command()+0xc2>
+  9b:	7f 40                	jg     dd <app::shell::execute_command()+0xdd>
   9d:	89 f8                	mov    %edi,%eax
   9f:	89 fb                	mov    %edi,%ebx
   a1:	88 45 e7             	mov    %al,-0x19(%ebp)
@@ -199,119 +204,130 @@ Disassembly of section .text._ZN3app5shell15execute_commandEv:
   ae:	5f                   	pop    %edi
   af:	5d                   	pop    %ebp
   b0:	c3                   	ret
-  b1:	89 f8                	mov    %edi,%eax
-  b3:	3c ff                	cmp    $0xff,%al
-  b5:	74 f2                	je     a9 <app::shell::execute_command()+0xa9>
-  b7:	8b 45 dc             	mov    -0x24(%ebp),%eax
-  ba:	8b 14 85 00 00 00 00 	mov    0x0(,%eax,4),%edx
-			bd: R_386_32	.rodata._ZN12_GLOBAL__N_1L19g_command_functionsE
-  c1:	83 c4 1c             	add    $0x1c,%esp
-  c4:	89 f0                	mov    %esi,%eax
-  c6:	5b                   	pop    %ebx
-  c7:	5e                   	pop    %esi
-  c8:	5f                   	pop    %edi
-  c9:	5d                   	pop    %ebp
-  ca:	ff e2                	jmp    *%edx
-  cc:	8d 47 01             	lea    0x1(%edi),%eax
-  cf:	88 45 e6             	mov    %al,-0x1a(%ebp)
-  d2:	e9 3c ff ff ff       	jmp    13 <app::shell::execute_command()+0x13>
+  b1:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
+  b8:	0f b6 55 e5          	movzbl -0x1b(%ebp),%edx
+  bc:	29 ca                	sub    %ecx,%edx
+  be:	84 d2                	test   %dl,%dl
+  c0:	75 d9                	jne    9b <app::shell::execute_command()+0x9b>
+  c2:	89 f8                	mov    %edi,%eax
+  c4:	3c ff                	cmp    $0xff,%al
+  c6:	74 e1                	je     a9 <app::shell::execute_command()+0xa9>
+  c8:	8b 45 dc             	mov    -0x24(%ebp),%eax
+  cb:	8b 14 85 00 00 00 00 	mov    0x0(,%eax,4),%edx
+			ce: R_386_32	.rodata._ZN12_GLOBAL__N_1L19g_command_functionsE
+  d2:	83 c4 1c             	add    $0x1c,%esp
+  d5:	89 f0                	mov    %esi,%eax
+  d7:	5b                   	pop    %ebx
+  d8:	5e                   	pop    %esi
+  d9:	5f                   	pop    %edi
+  da:	5d                   	pop    %ebp
+  db:	ff e2                	jmp    *%edx
+  dd:	8d 47 01             	lea    0x1(%edi),%eax
+  e0:	88 45 e6             	mov    %al,-0x1a(%ebp)
+  e3:	e9 38 ff ff ff       	jmp    20 <app::shell::execute_command()+0x20>
 
 Disassembly of section .text._ZN3app5shell3runEv:
 
 00000000 <app::shell::run()>:
    0:	55                   	push   %ebp
    1:	89 e5                	mov    %esp,%ebp
-   3:	57                   	push   %edi
-   4:	89 c7                	mov    %eax,%edi
-   6:	56                   	push   %esi
-   7:	53                   	push   %ebx
-   8:	83 ec 1c             	sub    $0x1c,%esp
+   3:	83 ec 28             	sub    $0x28,%esp
+   6:	89 7d fc             	mov    %edi,-0x4(%ebp)
+   9:	89 c7                	mov    %eax,%edi
    b:	80 b8 8c 00 00 00 01 	cmpb   $0x1,0x8c(%eax)
-  12:	0f 85 a5 00 00 00    	jne    bd <app::shell::run()+0xbd>
-  18:	89 f8                	mov    %edi,%eax
-  1a:	e8 fc ff ff ff       	call   1b <app::shell::run()+0x1b>
-			1b: R_386_PC32	terminal::input::start_data_receiving()
-  1f:	c6 45 e7 07          	movb   $0x7,-0x19(%ebp)
-  23:	c6 45 e6 00          	movb   $0x0,-0x1a(%ebp)
-  27:	0f b6 45 e6          	movzbl -0x1a(%ebp),%eax
-  2b:	0f b6 5d e7          	movzbl -0x19(%ebp),%ebx
-  2f:	89 45 e0             	mov    %eax,-0x20(%ebp)
-  32:	38 5d e6             	cmp    %bl,-0x1a(%ebp)
-  35:	73 72                	jae    a9 <app::shell::run()+0xa9>
-  37:	90                   	nop
-  38:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
-  3f:	00 
-  40:	0f b6 45 e7          	movzbl -0x19(%ebp),%eax
-  44:	2b 45 e0             	sub    -0x20(%ebp),%eax
-  47:	89 c6                	mov    %eax,%esi
-  49:	0f b6 57 08          	movzbl 0x8(%edi),%edx
-  4d:	c1 ee 1f             	shr    $0x1f,%esi
-  50:	01 c6                	add    %eax,%esi
-  52:	0f b6 45 e6          	movzbl -0x1a(%ebp),%eax
-  56:	d1 fe                	sar    $1,%esi
-  58:	01 c6                	add    %eax,%esi
-  5a:	89 f0                	mov    %esi,%eax
-  5c:	0f be c0             	movsbl %al,%eax
-  5f:	8b 1c 85 00 00 00 00 	mov    0x0(,%eax,4),%ebx
-			62: R_386_32	.rodata._ZN12_GLOBAL__N_1L14g_command_listE
-  66:	89 45 dc             	mov    %eax,-0x24(%ebp)
-  69:	0f b6 0b             	movzbl (%ebx),%ecx
-  6c:	84 d2                	test   %dl,%dl
-  6e:	74 25                	je     95 <app::shell::run()+0x95>
-  70:	38 ca                	cmp    %cl,%dl
-  72:	75 21                	jne    95 <app::shell::run()+0x95>
-  74:	31 c0                	xor    %eax,%eax
-  76:	66 90                	xchg   %ax,%ax
-  78:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
-  7f:	00 
-  80:	0f b6 54 07 09       	movzbl 0x9(%edi,%eax,1),%edx
-  85:	0f b6 4c 03 01       	movzbl 0x1(%ebx,%eax,1),%ecx
-  8a:	83 c0 01             	add    $0x1,%eax
-  8d:	84 d2                	test   %dl,%dl
-  8f:	74 04                	je     95 <app::shell::run()+0x95>
-  91:	38 ca                	cmp    %cl,%dl
-  93:	74 eb                	je     80 <app::shell::run()+0x80>
-  95:	29 ca                	sub    %ecx,%edx
-  97:	84 d2                	test   %dl,%dl
-  99:	74 2a                	je     c5 <app::shell::run()+0xc5>
-  9b:	7f 56                	jg     f3 <app::shell::run()+0xf3>
-  9d:	89 f0                	mov    %esi,%eax
-  9f:	89 f3                	mov    %esi,%ebx
-  a1:	88 45 e7             	mov    %al,-0x19(%ebp)
-  a4:	38 5d e6             	cmp    %bl,-0x1a(%ebp)
-  a7:	72 97                	jb     40 <app::shell::run()+0x40>
-  a9:	89 f8                	mov    %edi,%eax
-  ab:	e8 fc ff ff ff       	call   ac <app::shell::run()+0xac>
-			ac: R_386_PC32	terminal::input::reset_buffer()
-  b0:	80 bf 8c 00 00 00 01 	cmpb   $0x1,0x8c(%edi)
-  b7:	0f 84 5b ff ff ff    	je     18 <app::shell::run()+0x18>
-  bd:	83 c4 1c             	add    $0x1c,%esp
-  c0:	5b                   	pop    %ebx
-  c1:	5e                   	pop    %esi
-  c2:	5f                   	pop    %edi
-  c3:	5d                   	pop    %ebp
-  c4:	c3                   	ret
-  c5:	89 f0                	mov    %esi,%eax
-  c7:	3c ff                	cmp    $0xff,%al
-  c9:	74 de                	je     a9 <app::shell::run()+0xa9>
-  cb:	8b 75 dc             	mov    -0x24(%ebp),%esi
-  ce:	89 f8                	mov    %edi,%eax
-  d0:	ff 14 b5 00 00 00 00 	call   *0x0(,%esi,4)
-			d3: R_386_32	.rodata._ZN12_GLOBAL__N_1L19g_command_functionsE
-  d7:	89 f8                	mov    %edi,%eax
-  d9:	e8 fc ff ff ff       	call   da <app::shell::run()+0xda>
-			da: R_386_PC32	terminal::input::reset_buffer()
-  de:	80 bf 8c 00 00 00 01 	cmpb   $0x1,0x8c(%edi)
-  e5:	0f 84 2d ff ff ff    	je     18 <app::shell::run()+0x18>
-  eb:	83 c4 1c             	add    $0x1c,%esp
-  ee:	5b                   	pop    %ebx
-  ef:	5e                   	pop    %esi
-  f0:	5f                   	pop    %edi
-  f1:	5d                   	pop    %ebp
-  f2:	c3                   	ret
-  f3:	8d 46 01             	lea    0x1(%esi),%eax
-  f6:	88 45 e6             	mov    %al,-0x1a(%ebp)
-  f9:	e9 29 ff ff ff       	jmp    27 <app::shell::run()+0x27>
+  12:	0f 85 cb 00 00 00    	jne    e3 <app::shell::run()+0xe3>
+  18:	89 5d f4             	mov    %ebx,-0xc(%ebp)
+  1b:	89 75 f8             	mov    %esi,-0x8(%ebp)
+  1e:	89 f8                	mov    %edi,%eax
+  20:	e8 fc ff ff ff       	call   21 <app::shell::run()+0x21>
+			21: R_386_PC32	terminal::input::start_data_receiving()
+  25:	0f b6 47 08          	movzbl 0x8(%edi),%eax
+  29:	c6 45 e7 07          	movb   $0x7,-0x19(%ebp)
+  2d:	c6 45 e6 00          	movb   $0x0,-0x1a(%ebp)
+  31:	88 45 e5             	mov    %al,-0x1b(%ebp)
+  34:	84 c0                	test   %al,%al
+  36:	0f 95 45 e4          	setne  -0x1c(%ebp)
+  3a:	0f b6 45 e6          	movzbl -0x1a(%ebp),%eax
+  3e:	0f b6 5d e7          	movzbl -0x19(%ebp),%ebx
+  42:	89 45 e0             	mov    %eax,-0x20(%ebp)
+  45:	38 5d e6             	cmp    %bl,-0x1a(%ebp)
+  48:	73 7f                	jae    c9 <app::shell::run()+0xc9>
+  4a:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
+  50:	0f b6 45 e7          	movzbl -0x19(%ebp),%eax
+  54:	2b 45 e0             	sub    -0x20(%ebp),%eax
+  57:	89 c6                	mov    %eax,%esi
+  59:	c1 ee 1f             	shr    $0x1f,%esi
+  5c:	01 c6                	add    %eax,%esi
+  5e:	0f b6 45 e6          	movzbl -0x1a(%ebp),%eax
+  62:	d1 fe                	sar    $1,%esi
+  64:	01 c6                	add    %eax,%esi
+  66:	89 f0                	mov    %esi,%eax
+  68:	0f be c0             	movsbl %al,%eax
+  6b:	8b 1c 85 00 00 00 00 	mov    0x0(,%eax,4),%ebx
+			6e: R_386_32	.rodata._ZN12_GLOBAL__N_1L14g_command_listE
+  72:	89 45 dc             	mov    %eax,-0x24(%ebp)
+  75:	0f b6 0b             	movzbl (%ebx),%ecx
+  78:	38 4d e5             	cmp    %cl,-0x1b(%ebp)
+  7b:	75 73                	jne    f0 <app::shell::run()+0xf0>
+  7d:	80 7d e4 00          	cmpb   $0x0,-0x1c(%ebp)
+  81:	74 6d                	je     f0 <app::shell::run()+0xf0>
+  83:	31 c0                	xor    %eax,%eax
+  85:	eb 19                	jmp    a0 <app::shell::run()+0xa0>
+  87:	90                   	nop
+  88:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  8f:	00 
+  90:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  97:	00 
+  98:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  9f:	00 
+  a0:	0f b6 54 07 09       	movzbl 0x9(%edi,%eax,1),%edx
+  a5:	0f b6 4c 03 01       	movzbl 0x1(%ebx,%eax,1),%ecx
+  aa:	83 c0 01             	add    $0x1,%eax
+  ad:	84 d2                	test   %dl,%dl
+  af:	74 04                	je     b5 <app::shell::run()+0xb5>
+  b1:	38 ca                	cmp    %cl,%dl
+  b3:	74 eb                	je     a0 <app::shell::run()+0xa0>
+  b5:	29 ca                	sub    %ecx,%edx
+  b7:	84 d2                	test   %dl,%dl
+  b9:	74 3f                	je     fa <app::shell::run()+0xfa>
+  bb:	7f 65                	jg     122 <app::shell::run()+0x122>
+  bd:	89 f0                	mov    %esi,%eax
+  bf:	89 f3                	mov    %esi,%ebx
+  c1:	88 45 e7             	mov    %al,-0x19(%ebp)
+  c4:	38 5d e6             	cmp    %bl,-0x1a(%ebp)
+  c7:	72 87                	jb     50 <app::shell::run()+0x50>
+  c9:	89 f8                	mov    %edi,%eax
+  cb:	e8 fc ff ff ff       	call   cc <app::shell::run()+0xcc>
+			cc: R_386_PC32	terminal::input::reset_buffer()
+  d0:	80 bf 8c 00 00 00 01 	cmpb   $0x1,0x8c(%edi)
+  d7:	0f 84 41 ff ff ff    	je     1e <app::shell::run()+0x1e>
+  dd:	8b 5d f4             	mov    -0xc(%ebp),%ebx
+  e0:	8b 75 f8             	mov    -0x8(%ebp),%esi
+  e3:	8b 7d fc             	mov    -0x4(%ebp),%edi
+  e6:	c9                   	leave
+  e7:	c3                   	ret
+  e8:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  ef:	00 
+  f0:	0f b6 55 e5          	movzbl -0x1b(%ebp),%edx
+  f4:	29 ca                	sub    %ecx,%edx
+  f6:	84 d2                	test   %dl,%dl
+  f8:	75 c1                	jne    bb <app::shell::run()+0xbb>
+  fa:	89 f0                	mov    %esi,%eax
+  fc:	3c ff                	cmp    $0xff,%al
+  fe:	74 c9                	je     c9 <app::shell::run()+0xc9>
+ 100:	8b 75 dc             	mov    -0x24(%ebp),%esi
+ 103:	89 f8                	mov    %edi,%eax
+ 105:	ff 14 b5 00 00 00 00 	call   *0x0(,%esi,4)
+			108: R_386_32	.rodata._ZN12_GLOBAL__N_1L19g_command_functionsE
+ 10c:	89 f8                	mov    %edi,%eax
+ 10e:	e8 fc ff ff ff       	call   10f <app::shell::run()+0x10f>
+			10f: R_386_PC32	terminal::input::reset_buffer()
+ 113:	80 bf 8c 00 00 00 01 	cmpb   $0x1,0x8c(%edi)
+ 11a:	0f 84 fe fe ff ff    	je     1e <app::shell::run()+0x1e>
+ 120:	eb bb                	jmp    dd <app::shell::run()+0xdd>
+ 122:	8d 46 01             	lea    0x1(%esi),%eax
+ 125:	88 45 e6             	mov    %al,-0x1a(%ebp)
+ 128:	e9 0d ff ff ff       	jmp    3a <app::shell::run()+0x3a>
 
 Disassembly of section .text._ZN3app5shell5clearEv:
 

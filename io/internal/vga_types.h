@@ -1,26 +1,10 @@
 #pragma once
 
 #include <stdint.h>
-#include <stddef.h>
+#include "tools/arch.h"
 
 namespace io::types_t
 {
-    template<size_t N>
-    struct nothing{};
-
-    template<bool B, typename T, typename U>
-    struct pick
-    {
-        using type = T;
-    };
-
-    template<typename T, typename U>
-    struct pick<false, T, U>
-    {
-        using type = U;
-    };
-
-    constexpr bool wide{sizeof(uintptr_t) == 8};
     constexpr uint32_t align_32{4};
     constexpr uint64_t align_64{8
     };
@@ -46,7 +30,7 @@ namespace io::types_t
         uint16_t reserved;
     };
 
-    using state_t = pick<wide, state_64, state_32>::type;
+    using state_t = arch::pick<arch::is_x64, state_64, state_32>::type;
 
     static_assert((sizeof(state_32) == 4), "Keep state_t size at 4 or 8 bytes.");
     static_assert((alignof(state_32) == align_32), "Keep state_t aligned at 4 or 8.");
@@ -92,4 +76,4 @@ namespace io::types_t
 }
 
 using layout = io::types_t::rules<sizeof(uintptr_t)>;
-using vga_state_packed = io::types_t::pick<io::types_t::wide, uint64_t, uint32_t>::type;
+using vga_state_packed = arch::pick<arch::is_x64, uint64_t, uint32_t>::type;

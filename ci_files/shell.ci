@@ -15,7 +15,7 @@ node: { title: "_ZN8terminal5inputC1Ev" label: "terminal::input::input()\n./term
 edge: { sourcename: "_ZN3app5shellC2Ev" targetname: "_ZN8terminal5inputC1Ev" label: "apps/shell/shell.cpp:86:30" }
 node: { title: "_ZN3app5shellC1Ev" label: "app::shell::shell()\napps/shell/shell.cpp:86:5" shape : triangle }
 edge: { sourcename: "_ZN3app5shellC1Ev" targetname: "_ZN3app5shellC2Ev" label: "apps/shell/shell.cpp:86:5" }
-node: { title: "_ZNK3app5shell14command_existsEv" label: "int8_t app::shell::command_exists() const\napps/shell/shell.cpp:90:12\n28 bytes (static)" }
+node: { title: "_ZNK3app5shell14command_existsEv" label: "int8_t app::shell::command_exists() const\napps/shell/shell.cpp:90:12\n32 bytes (static)" }
 node: { title: "_ZN3app5shell15execute_commandEv" label: "void app::shell::execute_command()\napps/shell/shell.cpp:108:10\n48 bytes (static)" }
 node: { title: "__indirect_call" label: "Indirect Call Placeholder" shape : ellipse }
 edge: { sourcename: "_ZN3app5shell15execute_commandEv" targetname: "__indirect_call" label: "apps/shell/shell.cpp:113:47" }

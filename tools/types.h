@@ -22,7 +22,7 @@ namespace types
         struct equal<T, T>: true_type{};
     };
 
-    template<size_t K, typename First, typename... Rest>
+    template<size_t K, typename... Types>
     struct get_type;
 
     template<typename First, typename... Rest>
@@ -35,7 +35,7 @@ namespace types
     };
 
     template<size_t K, typename First, typename... Rest>
-    struct get_type
+    struct get_type<K, First, Rest...>
     {
         private:
         static constexpr size_t first_arg{1};
@@ -46,16 +46,26 @@ namespace types
 
         [[gnu::always_inline]] [[nodiscard]]
         static constexpr type value(First, Rest... v) noexcept { return get_type<K - 1, Rest...>::value(v...); }
-
-        private:
-        using arg = get_type<0, int, char, bool>;
-        static_assert(arg::value(10, 'a', true) == 10);
-        static_assert(cmp::equal<arg::type, int>::value);
     };
 
     template<typename T>
     struct bit_width
     {
-        static constexpr T value{sizeof(T) << 3};
+        static constexpr uint8_t value{sizeof(T) << 3};
     };
+
+    template<typename T>
+    struct total_nibbles
+    {
+        static constexpr uint8_t value{sizeof(T) << 1};
+    };
+
+    namespace testing
+    {
+        static_assert(get_type<0, int, char, bool>::value(10, 'a', true) == 10);
+        static_assert(cmp::equal<get_type<0, int, char, bool>::type, int>::value);
+        static_assert(get_type<1, int, char, bool>::value(10, 'a', true) == 'a');
+        static_assert(cmp::equal<get_type<1, int, char, bool>::type, char>::value);
+        static_assert(get_type<2, int, char, bool>::value(10, 'a', true) == true);
+    }
 }

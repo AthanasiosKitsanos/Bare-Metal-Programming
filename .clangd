@@ -4,12 +4,11 @@
 If:
   PathExclude: diagnostic_tools/.*
 CompileFlags:
-  Compiler: /home/thanos/opt/cross_compiler/gcc_15/x86_32/bin/i686-elf-g++
+  Compiler: /home/thanos/opt/cross_compiler/gcc_16/x86_32/bin/i686-elf-g++
   Remove:
     - -std=*              # drop the user default -std=c++20
     - -fcallgraph-info*   # GCC-only flag
   Add:
-    - --target=i686-elf
     - -xc++
     - -Wno-gcc-compat
     - -std=gnu++20
@@ -19,3 +18,5 @@ CompileFlags:
     - -mgeneral-regs-only
     - -D_MM_MALLOC_H_INCLUDED
     - -I/home/thanos/Projects/Than_OS
+Diagnostics:
+    UnusedIncludes: None

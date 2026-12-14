@@ -2,6 +2,8 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include "arch.h"
+#include "types.h"
 
 namespace builtin
 {
@@ -28,13 +30,13 @@ namespace builtin
 
         if constexpr(sizeof(T) == sizeof(uint64_t))
         {
-            constexpr uint8_t shift_left_64{64 - (sizeof(T) * 8)};
-            return static_cast<uint8_t>(__builtin_clzll(static_cast<unsigned long long>(value) << shift_left_64));
+            constexpr uint8_t shift{types::bit_width<uint64_t>::value - types::bit_width<T>::value};
+            return static_cast<uint8_t>(__builtin_clzll(static_cast<unsigned long long>(value) << shift));
         }
         else
         {
-            constexpr uint8_t shift_left_32{32 - (sizeof(T) * 8)};
-            return static_cast<uint8_t>(__builtin_clz(static_cast<unsigned int>(value) << shift_left_32));
+            constexpr uint8_t shift{types::bit_width<uint32_t>::value - types::bit_width<T>::value};
+            return static_cast<uint8_t>(__builtin_clz(static_cast<unsigned int>(value) << shift));
         }
     }
 
@@ -48,16 +50,21 @@ namespace builtin
 
         if constexpr(sizeof(T) == sizeof(uint64_t))
         {
-            return static_cast<uint8_t>((value != 0) ? __builtin_clzll(static_cast<unsigned long long>(value)) : (sizeof(T) << 3));
+            return static_cast<uint8_t>((value != 0) ? __builtin_clzll(static_cast<unsigned long long>(value)) : types::bit_width<uint64_t>::value);
         }
         else if constexpr(sizeof(T) == sizeof(uint32_t))
         {
-            return static_cast<uint8_t>((value != 0) ? __builtin_clz(static_cast<unsigned int>(value)) : (sizeof(uint32_t) << 3));
+            if constexpr(arch::is_x64)
+            {
+                constexpr uint8_t shift{types::bit_width<uint64_t>::value - types::bit_width<T>::value};
+                constexpr unsigned long long mask{(static_cast<unsigned long long>(1) << shift) - 1};
+                return static_cast<uint8_t>(__builtin_clzll((static_cast<unsigned long long>(value) << shift) | mask));
+            }
+            else return static_cast<uint8_t>((value != 0) ? __builtin_clz(static_cast<unsigned int>(value)) : types::bit_width<uint32_t>::value);
         }
         else
         {
-            constexpr uint8_t shift{32 - (sizeof(T) << 3)};
-
+            constexpr uint8_t shift{types::bit_width<uint32_t>::value - types::bit_width<T>::value};
             constexpr unsigned int mask{(1u << shift) - 1};
             return static_cast<uint8_t>(__builtin_clz((static_cast<unsigned int>(value) << shift) | mask));
         }
@@ -89,17 +96,21 @@ namespace builtin
 
         if constexpr(sizeof(T) == sizeof(uint64_t))
         {
-            return static_cast<uint8_t>((value != 0) ? __builtin_ctzll(static_cast<unsigned long long>(value)) : (sizeof(uint64_t) << 3));
+            return static_cast<uint8_t>((value != 0) ? __builtin_ctzll(static_cast<unsigned long long>(value)) : types::bit_width<uint64_t>::value);
         }
         else if constexpr(sizeof(T) == sizeof(uint32_t))
         {
-            return static_cast<uint8_t>((value != 0) ? __builtin_ctz(static_cast<unsigned int>(value)) : (sizeof(uint32_t) << 3));
+            if constexpr(arch::is_x64)
+            {
+                constexpr unsigned long long mask{static_cast<unsigned long long>(0x01) << types::bit_width<uint32_t>::value};
+                return static_cast<uint8_t>(__builtin_ctzll(mask | static_cast<unsigned long long>(value)));
+            }
+            else return static_cast<uint8_t>((value != 0) ? __builtin_ctz(static_cast<unsigned int>(value)) : types::bit_width<uint32_t>::value);
         }
         else
         {
-            constexpr uint8_t width_bits{sizeof(T) * 8};
-            constexpr unsigned int mask{0x01 << width_bits};
-            return static_cast<uint8_t>(__builtin_ctz((mask | static_cast<unsigned int>(value))));
+            constexpr unsigned int mask{0x01 << types::bit_width<T>::value};
+            return static_cast<uint8_t>(__builtin_ctz(mask | static_cast<unsigned int>(value)));
         }
     }
 

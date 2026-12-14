@@ -89,7 +89,7 @@ namespace io
         static vga_state_packed new_line(vga_state_packed state_snapshot) noexcept
         {
             // In case of compiling in 64-bit, the index can only move forward by vga_width - column
-            if constexpr(types_t::wide)
+            if constexpr(arch::is_x64)
             {
                 state_snapshot += static_cast<vga_state_packed>(vga_width - static_cast<uint8_t>(state_snapshot >> layout::isolate_column));
             }
@@ -131,7 +131,7 @@ namespace io
         [[gnu::always_inline]]
         inline static uint16_t get_position(const vga_state_packed s) noexcept
         {
-            if constexpr(!types_t::wide)
+            if constexpr(!arch::is_x64)
             {
                 constexpr uint32_t mask{0xFFu};
 

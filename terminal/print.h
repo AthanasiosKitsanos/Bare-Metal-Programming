@@ -4,7 +4,7 @@
 #include "tools/types.h"
 #include "cpu/interrupt_guard.h"
 #include "tools/sequence.h"
-#include "terminal/output.h"
+#include "output.h"
 
 namespace terminal
 {
@@ -103,9 +103,7 @@ namespace terminal
                         }
                         else if constexpr(t.rep == format_parser::representation::hex)
                         {
-                            constexpr uint8_t nibble{4};
-                            constexpr uint8_t s{types::bit_width<typename variable::type>::value + nibble - 1};
-                            const uint8_t value_end_bit{(s - builtin::bit_guard_lz(var_value)) >> 4};
+                            // TODO:: make the hex representation convertion
 
                         }
                         else if constexpr(t.rep == format_parser::representation::lex)
