@@ -5,7 +5,8 @@
 #include "tools/builtin.h"
 #include "tools/arch.h"
 #include "tools/fixed_string.h"
-#include "terminal/internals/tab_array.h"
+#include "internals/tab_array.h"
+#include "internals/output_conversions.h"
 
 namespace terminal
 {
@@ -70,6 +71,13 @@ namespace terminal
             const size_t total_length{(length << 3) - (column & 7)};
             state_snapshot = io::vga_text_buffer::write_on_screen(state_snapshot, array_of_spaces.begin(), total_length);
             return state_snapshot;
+        }
+
+        template<typename T>
+        [[gnu::always_inline]]
+        static const char* make_hex(T value, char* ptr) noexcept
+        {
+            return internals::convert_to_hex(value, ptr);
         }
 
         public:
