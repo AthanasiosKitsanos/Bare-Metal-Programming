@@ -63,7 +63,7 @@
       "-O3",
       "diagnostic_tools/stack_calculator.cpp",
       "-o",
-      "diagnostic_tools/stack_calculator.exe"
+      "diagnostic_tools/stack_calculator"
     ],
     "cwd": "$ZED_WORKTREE_ROOT",
     "allow_concurrent_runs": false,
@@ -71,7 +71,7 @@
   },
   {
     "label": "Run Stack Calculator",
-    "command": "./diagnostic_tools/stack_calculator.exe",
+    "command": "./diagnostic_tools/stack_calculator",
     "cwd": "$ZED_WORKTREE_ROOT",
     "allow_concurrent_runs": false,
     "reveal": "always"
