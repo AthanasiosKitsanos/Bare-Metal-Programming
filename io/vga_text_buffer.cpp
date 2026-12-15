@@ -55,7 +55,7 @@ namespace io
         destination = vga::g_copy_dispatch<copy_bytes>[idx](source, destination);
 
 
-        constexpr vga_state_packed values{layout::inc_base_row | (layout::inc_row * vga_height_m1) | (types_t::wide ? vga_height * vga_width : 0)};
+        constexpr vga_state_packed values{layout::inc_base_row | (layout::inc_row * vga_height_m1) | (arch::is_x64 ? vga_height * vga_width : 0)};
         s = (s & layout::keep_color_n_reset) | values;
 
         constexpr uint8_t remaining_bytes{vga_width << 1};
@@ -168,7 +168,7 @@ namespace io
         state_snapshot |= (static_cast<vga_state_packed>(new_base_row) << layout::isolate_base_row);
         state_snapshot |= (static_cast<vga_state_packed>(new_row) << layout::isolate_row);
         state_snapshot |= (static_cast<vga_state_packed>(new_column) << layout::isolate_column);
-        if constexpr(types_t::wide) state_snapshot |= pos;
+        if constexpr(arch::is_x64) state_snapshot |= pos;
         return state_snapshot;
     }
 
@@ -195,7 +195,7 @@ namespace io
         state_snapshot |= (static_cast<vga_state_packed>(new_base_row) << layout::isolate_base_row);
         state_snapshot |= (static_cast<vga_state_packed>(new_row) << layout::isolate_row);
         state_snapshot |= (static_cast<vga_state_packed>(new_column) << layout::isolate_column);
-        if constexpr(types_t::wide) state_snapshot |= pos;
+        if constexpr(arch::is_x64) state_snapshot |= pos;
         return state_snapshot;
     }
 }

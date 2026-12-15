@@ -21,7 +21,9 @@ extern "C" [[noreturn]] void kernel_main()
 
     kernel::initialize_exceptions();
     drivers::initialize();
-    
+
+    constexpr uint8_t num{31};
+    terminal::print<"{h}">(num);
     // app::shell shell{};
     asm volatile("sti");
     // shell.run();

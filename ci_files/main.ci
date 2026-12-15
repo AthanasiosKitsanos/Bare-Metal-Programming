@@ -1,4 +1,9 @@
 graph: { title: "main.cpp"
+node: { title: "main.cpp:_ZN8terminal5printIXtlN5tools12fixed_stringILm4EEEtlA4_cLc123ELc104ELc125EEEEJhEEEvDpT0_" label: "> Fmt = tools::fixed_string<4>{{h}}; Args = {unsigned char}]\n./terminal/print.h:36:10\n64 bytes (static)" }
+node: { title: "_ZN2io15vga_text_buffer15write_on_screenEmPKcm" label: "static vga_state_packed io::vga_text_buffer::write_on_screen(vga_state_packed, const char*, size_t)\n./io/vga_text_buffer.h:76:33" shape : ellipse }
+edge: { sourcename: "main.cpp:_ZN8terminal5printIXtlN5tools12fixed_stringILm4EEEtlA4_cLc123ELc104ELc125EEEEJhEEEvDpT0_" targetname: "_ZN2io15vga_text_buffer15write_on_screenEmPKcm" label: "terminal/output.h:44:56" }
+node: { title: "_ZN2io15hardware_cursor12set_positionEt" label: "static void io::hardware_cursor::set_position(uint16_t)\n./io/hardware_cursor.h:25:25" shape : ellipse }
+edge: { sourcename: "main.cpp:_ZN8terminal5printIXtlN5tools12fixed_stringILm4EEEtlA4_cLc123ELc104ELc125EEEEJhEEEvDpT0_" targetname: "_ZN2io15hardware_cursor12set_positionEt" label: "terminal/output.h:37:46" }
 node: { title: "kernel_main" label: "void kernel_main()\nmain.cpp:9:30\n48 bytes (dynamic,bounded)" }
 node: { title: "_ZN3cpu3gdt10initializeEv" label: "void cpu::gdt::initialize()\ncpu/gdt.h:5:10" shape : ellipse }
 edge: { sourcename: "kernel_main" targetname: "_ZN3cpu3gdt10initializeEv" label: "main.cpp:11:25" }
@@ -6,7 +11,7 @@ node: { title: "_ZN6kernel14initialize_pitEm" label: "void kernel::initialize_pi
 edge: { sourcename: "kernel_main" targetname: "_ZN6kernel14initialize_pitEm" label: "main.cpp:13:27" }
 node: { title: "_ZN6kernel19set_timer_frequencyEm" label: "void kernel::set_timer_frequency(uint32_t)\nkernel/timer.h:13:10" shape : ellipse }
 edge: { sourcename: "kernel_main" targetname: "_ZN6kernel19set_timer_frequencyEm" label: "main.cpp:14:32" }
-node: { title: "_ZN8terminal6output10initializeEv" label: "static void terminal::output::initialize()\nterminal/output.h:79:25" shape : ellipse }
+node: { title: "_ZN8terminal6output10initializeEv" label: "static void terminal::output::initialize()\nterminal/output.h:87:25" shape : ellipse }
 edge: { sourcename: "kernel_main" targetname: "_ZN8terminal6output10initializeEv" label: "main.cpp:15:33" }
 node: { title: "_ZN6kernel6memory19get_e820_memory_mapEv" label: "kernel::memory::e820_memory_map kernel::memory::get_e820_memory_map()\nkernel/e820.h:31:21" shape : ellipse }
 edge: { sourcename: "kernel_main" targetname: "_ZN6kernel6memory19get_e820_memory_mapEv" label: "main.cpp:18:80" }
@@ -16,4 +21,5 @@ node: { title: "_ZN6kernel21initialize_exceptionsEv" label: "void kernel::initia
 edge: { sourcename: "kernel_main" targetname: "_ZN6kernel21initialize_exceptionsEv" label: "main.cpp:22:34" }
 node: { title: "_ZN6driver19initialize_keyboardEv" label: "void driver::initialize_keyboard()\ndrivers/keyboard/keyboard.h:12:10" shape : ellipse }
 edge: { sourcename: "kernel_main" targetname: "_ZN6driver19initialize_keyboardEv" label: "drivers/drivers.h:9:36" }
+edge: { sourcename: "kernel_main" targetname: "main.cpp:_ZN8terminal5printIXtlN5tools12fixed_stringILm4EEEtlA4_cLc123ELc104ELc125EEEEJhEEEvDpT0_" label: "main.cpp:26:27" }
 }
