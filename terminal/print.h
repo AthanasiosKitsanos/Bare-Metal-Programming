@@ -104,7 +104,10 @@ namespace terminal
                         else if constexpr(t.rep == format_parser::representation::hex)
                         {
                             // TODO:: make the hex representation convertion
-
+                            constexpr size_t size{types::bit_width<typename variable::type>::value + 2};
+                            char hex_output[size];
+                            const char* ptr{output::make_hex(var_value, &hex_output[size])};
+                            state_snapshot = output::write_text(state_snapshot, ptr, &hex_output[size] - ptr);
                         }
                         else if constexpr(t.rep == format_parser::representation::lex)
                         {
