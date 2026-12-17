@@ -302,4 +302,10 @@ int main()
     std::ofstream out{stack_result, std::ios::binary};
     out << "#Kernel Stack\n" << kernel_stack
     << "\n#Interrupt Stack\n" << interrupt_stack << '\n';
+
+    constexpr size_t interrupt_preamble_size{52};
+    const size_t kernel_total_stack{kernel_stack + interrupt_preamble_size};
+    const size_t total_interrupt_stack{interrupt_stack + (interrupt_stack + interrupt_preamble_size) * 17};
+    std::cout << "Kerenl Stack: " << kernel_total_stack
+    << "\nInterrupt Stack: " << total_interrupt_stack << '\n';
 }

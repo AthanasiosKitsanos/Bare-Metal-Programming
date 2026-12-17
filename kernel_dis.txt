@@ -11,7 +11,7 @@ Disassembly of section .text:
   100008:	8e e0                	mov    %eax,%fs
   10000a:	8e e8                	mov    %eax,%gs
   10000c:	8e d0                	mov    %eax,%ss
-  10000e:	bc c7 40 10 00       	mov    $0x1040c7,%esp
+  10000e:	bc e7 40 10 00       	mov    $0x1040e7,%esp
   100013:	bf 40 34 10 00       	mov    $0x103440,%edi
   100018:	b9 03 3f 10 00       	mov    $0x103f03,%ecx
 
@@ -25,7 +25,7 @@ Disassembly of section .text:
 00100027 <.kernel_call>:
   100027:	88 1d 02 3f 10 00    	mov    %bl,0x103f02
   10002d:	89 e5                	mov    %esp,%ebp
-  10002f:	e8 7c 06 00 00       	call   1006b0 <kernel_main>
+  10002f:	e8 4c 06 00 00       	call   100680 <kernel_main>
 
 00100034 <hang>:
   100034:	fa                   	cli
@@ -45,9 +45,9 @@ Disassembly of section .text:
   100051:	81 e3 00 00 00 ff    	and    $0xff000000,%ebx
   100057:	69 c0 a0 00 00 00    	imul   $0xa0,%eax,%eax
   10005d:	05 00 80 0b 00       	add    $0xb8000,%eax
-  100062:	ff 14 b5 ec 33 10 00 	call   *0x1033ec(,%esi,4)
+  100062:	ff 14 b5 0c 34 10 00 	call   *0x10340c(,%esi,4)
   100069:	ba a0 00 00 00       	mov    $0xa0,%edx
-  10006e:	ff 14 b5 e0 33 10 00 	call   *0x1033e0(,%esi,4)
+  10006e:	ff 14 b5 00 34 10 00 	call   *0x103400(,%esi,4)
   100075:	89 d8                	mov    %ebx,%eax
   100077:	5b                   	pop    %ebx
   100078:	5e                   	pop    %esi
@@ -489,8 +489,8 @@ Disassembly of section .text:
 
 001005d7 <common_interrupt_entry>:
   1005d7:	89 e2                	mov    %esp,%edx
-  1005d9:	bb c7 40 10 00       	mov    $0x1040c7,%ebx
-  1005de:	b9 1b 55 10 00       	mov    $0x10551b,%ecx
+  1005d9:	bb e7 40 10 00       	mov    $0x1040e7,%ebx
+  1005de:	b9 3b 55 10 00       	mov    $0x10553b,%ecx
   1005e3:	39 da                	cmp    %ebx,%edx
   1005e5:	0f 46 e1             	cmovbe %ecx,%esp
   1005e8:	39 ca                	cmp    %ecx,%edx
@@ -521,91 +521,92 @@ Disassembly of section .text:
   10061d:	f4                   	hlt
   10061e:	eb fd                	jmp    10061d <halt_interrupt_table>
 
-00100620 <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)123, (char)104, (char)125}}, unsigned char>(unsigned char)>:
+00100620 <void terminal::print<tools::fixed_string<7ul>{char [7]{(char)72, (char)101, (char)108, (char)108, (char)111, (char)10}}>()>:
   100620:	55                   	push   %ebp
-  100621:	89 c1                	mov    %eax,%ecx
-  100623:	89 e5                	mov    %esp,%ebp
-  100625:	57                   	push   %edi
-  100626:	56                   	push   %esi
-  100627:	53                   	push   %ebx
-  100628:	83 ec 2c             	sub    $0x2c,%esp
-  10062b:	9c                   	pushf
-  10062c:	5f                   	pop    %edi
-  10062d:	fa                   	cli
-  10062e:	8b 1d 18 34 10 00    	mov    0x103418,%ebx
-  100634:	8d 55 e8             	lea    -0x18(%ebp),%edx
-  100637:	89 5d d4             	mov    %ebx,-0x2c(%ebp)
-  10063a:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
-  100640:	89 cb                	mov    %ecx,%ebx
-  100642:	89 d6                	mov    %edx,%esi
-  100644:	83 ea 01             	sub    $0x1,%edx
-  100647:	83 e3 0f             	and    $0xf,%ebx
-  10064a:	80 fb 0a             	cmp    $0xa,%bl
-  10064d:	19 c0                	sbb    %eax,%eax
-  10064f:	f7 d0                	not    %eax
-  100651:	83 e0 07             	and    $0x7,%eax
-  100654:	c0 e9 04             	shr    $0x4,%cl
-  100657:	8d 44 18 30          	lea    0x30(%eax,%ebx,1),%eax
-  10065b:	88 02                	mov    %al,(%edx)
-  10065d:	75 e1                	jne    100640 <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)123, (char)104, (char)125}}, unsigned char>(unsigned char)+0x20>
-  10065f:	b9 30 78 00 00       	mov    $0x7830,%ecx
-  100664:	83 ee 03             	sub    $0x3,%esi
-  100667:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  10066a:	66 89 4a fe          	mov    %cx,-0x2(%edx)
-  10066e:	8d 4d e8             	lea    -0x18(%ebp),%ecx
-  100671:	89 f2                	mov    %esi,%edx
-  100673:	29 f1                	sub    %esi,%ecx
-  100675:	e8 e6 24 00 00       	call   102b60 <io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)>
-  10067a:	89 c1                	mov    %eax,%ecx
-  10067c:	0f b6 d4             	movzbl %ah,%edx
-  10067f:	a3 18 34 10 00       	mov    %eax,0x103418
-  100684:	0f b6 c0             	movzbl %al,%eax
-  100687:	c1 e9 10             	shr    $0x10,%ecx
-  10068a:	0f b6 c9             	movzbl %cl,%ecx
-  10068d:	01 ca                	add    %ecx,%edx
-  10068f:	8d 14 92             	lea    (%edx,%edx,4),%edx
-  100692:	c1 e2 04             	shl    $0x4,%edx
-  100695:	01 d0                	add    %edx,%eax
-  100697:	0f b7 c0             	movzwl %ax,%eax
-  10069a:	e8 21 26 00 00       	call   102cc0 <io::hardware_cursor::set_position(unsigned short)>
-  10069f:	81 e7 00 02 00 00    	and    $0x200,%edi
-  1006a5:	74 01                	je     1006a8 <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)123, (char)104, (char)125}}, unsigned char>(unsigned char)+0x88>
-  1006a7:	fb                   	sti
-  1006a8:	83 c4 2c             	add    $0x2c,%esp
-  1006ab:	5b                   	pop    %ebx
-  1006ac:	5e                   	pop    %esi
-  1006ad:	5f                   	pop    %edi
-  1006ae:	5d                   	pop    %ebp
-  1006af:	c3                   	ret
+  100621:	89 e5                	mov    %esp,%ebp
+  100623:	53                   	push   %ebx
+  100624:	83 ec 04             	sub    $0x4,%esp
+  100627:	9c                   	pushf
+  100628:	5b                   	pop    %ebx
+  100629:	fa                   	cli
+  10062a:	a1 38 34 10 00       	mov    0x103438,%eax
+  10062f:	b9 05 00 00 00       	mov    $0x5,%ecx
+  100634:	ba 40 2d 10 00       	mov    $0x102d40,%edx
+  100639:	e8 22 25 00 00       	call   102b60 <io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)>
+  10063e:	e8 8d 24 00 00       	call   102ad0 <io::vga_text_buffer::next_line(unsigned long)>
+  100643:	89 c1                	mov    %eax,%ecx
+  100645:	0f b6 d4             	movzbl %ah,%edx
+  100648:	a3 38 34 10 00       	mov    %eax,0x103438
+  10064d:	0f b6 c0             	movzbl %al,%eax
+  100650:	c1 e9 10             	shr    $0x10,%ecx
+  100653:	0f b6 c9             	movzbl %cl,%ecx
+  100656:	01 ca                	add    %ecx,%edx
+  100658:	8d 14 92             	lea    (%edx,%edx,4),%edx
+  10065b:	c1 e2 04             	shl    $0x4,%edx
+  10065e:	01 d0                	add    %edx,%eax
+  100660:	0f b7 c0             	movzwl %ax,%eax
+  100663:	e8 58 26 00 00       	call   102cc0 <io::hardware_cursor::set_position(unsigned short)>
+  100668:	80 e7 02             	and    $0x2,%bh
+  10066b:	74 01                	je     10066e <void terminal::print<tools::fixed_string<7ul>{char [7]{(char)72, (char)101, (char)108, (char)108, (char)111, (char)10}}>()+0x4e>
+  10066d:	fb                   	sti
+  10066e:	8b 5d fc             	mov    -0x4(%ebp),%ebx
+  100671:	c9                   	leave
+  100672:	c3                   	ret
+  100673:	66 90                	xchg   %ax,%ax
+  100675:	66 90                	xchg   %ax,%ax
+  100677:	66 90                	xchg   %ax,%ax
+  100679:	66 90                	xchg   %ax,%ax
+  10067b:	66 90                	xchg   %ax,%ax
+  10067d:	66 90                	xchg   %ax,%ax
+  10067f:	90                   	nop
 
-001006b0 <kernel_main>:
-  1006b0:	55                   	push   %ebp
-  1006b1:	89 e5                	mov    %esp,%ebp
-  1006b3:	53                   	push   %ebx
-  1006b4:	8d 5d f0             	lea    -0x10(%ebp),%ebx
-  1006b7:	83 ec 14             	sub    $0x14,%esp
-  1006ba:	e8 61 26 00 00       	call   102d20 <cpu::gdt::initialize()>
-  1006bf:	83 ec 0c             	sub    $0xc,%esp
-  1006c2:	6a 64                	push   $0x64
-  1006c4:	e8 87 02 00 00       	call   100950 <kernel::initialize_pit(unsigned long)>
-  1006c9:	c7 04 24 64 00 00 00 	movl   $0x64,(%esp)
-  1006d0:	e8 cb 02 00 00       	call   1009a0 <kernel::set_timer_frequency(unsigned long)>
-  1006d5:	e8 c6 21 00 00       	call   1028a0 <terminal::output::initialize()>
-  1006da:	89 1c 24             	mov    %ebx,(%esp)
-  1006dd:	e8 ce 02 00 00       	call   1009b0 <kernel::memory::get_e820_memory_map()>
-  1006e2:	b9 1b 55 10 00       	mov    $0x10551b,%ecx
-  1006e7:	ba 00 00 10 00       	mov    $0x100000,%edx
-  1006ec:	89 d8                	mov    %ebx,%eax
-  1006ee:	83 c4 0c             	add    $0xc,%esp
-  1006f1:	e8 8a 1c 00 00       	call   102380 <kernel::memory::pmm_initialize(kernel::memory::e820_memory_map const*, unsigned long, unsigned long)>
-  1006f6:	e8 95 00 00 00       	call   100790 <kernel::initialize_exceptions()>
-  1006fb:	e8 b0 1e 00 00       	call   1025b0 <driver::initialize_keyboard()>
-  100700:	b8 1f 00 00 00       	mov    $0x1f,%eax
-  100705:	e8 16 ff ff ff       	call   100620 <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)123, (char)104, (char)125}}, unsigned char>(unsigned char)>
-  10070a:	fb                   	sti
-  10070b:	2e 8d 74 26 00       	lea    %cs:0x0(%esi,%eiz,1),%esi
+00100680 <kernel_main>:
+  100680:	55                   	push   %ebp
+  100681:	89 e5                	mov    %esp,%ebp
+  100683:	53                   	push   %ebx
+  100684:	8d 5d f0             	lea    -0x10(%ebp),%ebx
+  100687:	83 ec 14             	sub    $0x14,%esp
+  10068a:	e8 91 26 00 00       	call   102d20 <cpu::gdt::initialize()>
+  10068f:	83 ec 0c             	sub    $0xc,%esp
+  100692:	6a 64                	push   $0x64
+  100694:	e8 b7 02 00 00       	call   100950 <kernel::initialize_pit(unsigned long)>
+  100699:	c7 04 24 64 00 00 00 	movl   $0x64,(%esp)
+  1006a0:	e8 fb 02 00 00       	call   1009a0 <kernel::set_timer_frequency(unsigned long)>
+  1006a5:	e8 f6 21 00 00       	call   1028a0 <terminal::output::initialize()>
+  1006aa:	89 1c 24             	mov    %ebx,(%esp)
+  1006ad:	e8 fe 02 00 00       	call   1009b0 <kernel::memory::get_e820_memory_map()>
+  1006b2:	b9 3b 55 10 00       	mov    $0x10553b,%ecx
+  1006b7:	ba 00 00 10 00       	mov    $0x100000,%edx
+  1006bc:	89 d8                	mov    %ebx,%eax
+  1006be:	83 c4 0c             	add    $0xc,%esp
+  1006c1:	e8 ba 1c 00 00       	call   102380 <kernel::memory::pmm_initialize(kernel::memory::e820_memory_map const*, unsigned long, unsigned long)>
+  1006c6:	e8 c5 00 00 00       	call   100790 <kernel::initialize_exceptions()>
+  1006cb:	e8 e0 1e 00 00       	call   1025b0 <driver::initialize_keyboard()>
+  1006d0:	9c                   	pushf
+  1006d1:	5b                   	pop    %ebx
+  1006d2:	fa                   	cli
+  1006d3:	a1 38 34 10 00       	mov    0x103438,%eax
+  1006d8:	89 c1                	mov    %eax,%ecx
+  1006da:	0f b6 d4             	movzbl %ah,%edx
+  1006dd:	0f b6 c0             	movzbl %al,%eax
+  1006e0:	c1 e9 10             	shr    $0x10,%ecx
+  1006e3:	0f b6 c9             	movzbl %cl,%ecx
+  1006e6:	01 ca                	add    %ecx,%edx
+  1006e8:	8d 14 92             	lea    (%edx,%edx,4),%edx
+  1006eb:	c1 e2 04             	shl    $0x4,%edx
+  1006ee:	01 d0                	add    %edx,%eax
+  1006f0:	0f b7 c0             	movzwl %ax,%eax
+  1006f3:	e8 c8 25 00 00       	call   102cc0 <io::hardware_cursor::set_position(unsigned short)>
+  1006f8:	80 e7 02             	and    $0x2,%bh
+  1006fb:	74 01                	je     1006fe <kernel_main+0x7e>
+  1006fd:	fb                   	sti
+  1006fe:	e8 1d ff ff ff       	call   100620 <void terminal::print<tools::fixed_string<7ul>{char [7]{(char)72, (char)101, (char)108, (char)108, (char)111, (char)10}}>()>
+  100703:	fb                   	sti
+  100704:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
+  100708:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  10070f:	00 
   100710:	f4                   	hlt
-  100711:	eb fd                	jmp    100710 <kernel_main+0x60>
+  100711:	eb fd                	jmp    100710 <kernel_main+0x90>
   100713:	66 90                	xchg   %ax,%ax
   100715:	66 90                	xchg   %ax,%ax
   100717:	66 90                	xchg   %ax,%ax
@@ -648,7 +649,7 @@ Disassembly of section .text:
   100754:	83 ec 04             	sub    $0x4,%esp
   100757:	8b 45 08             	mov    0x8(%ebp),%eax
   10075a:	8b 58 20             	mov    0x20(%eax),%ebx
-  10075d:	ff 14 9d 40 2d 10 00 	call   *0x102d40(,%ebx,4)
+  10075d:	ff 14 9d 60 2d 10 00 	call   *0x102d60(,%ebx,4)
   100764:	8d 43 e0             	lea    -0x20(%ebx),%eax
   100767:	83 f8 0f             	cmp    $0xf,%eax
   10076a:	76 0c                	jbe    100778 <interrupt_dispatcher+0x28>
@@ -944,7 +945,7 @@ Disassembly of section .text:
   100a3a:	20 08                	and    %cl,(%eax)
   100a3c:	0f b6 0d 02 3f 10 00 	movzbl 0x103f02,%ecx
   100a43:	83 c0 01             	add    $0x1,%eax
-  100a46:	ff 14 8d 40 31 10 00 	call   *0x103140(,%ecx,4)
+  100a46:	ff 14 8d 60 31 10 00 	call   *0x103160(,%ecx,4)
   100a4d:	22 1e                	and    (%esi),%bl
   100a4f:	88 1e                	mov    %bl,(%esi)
   100a51:	83 c4 1c             	add    $0x1c,%esp
@@ -3242,7 +3243,7 @@ Disassembly of section .text:
   102418:	89 15 84 3c 10 00    	mov    %edx,0x103c84
   10241e:	89 3d 80 3c 10 00    	mov    %edi,0x103c80
   102424:	89 3d 88 3c 10 00    	mov    %edi,0x103c88
-  10242a:	ff 14 8d 4c 31 10 00 	call   *0x10314c(,%ecx,4)
+  10242a:	ff 14 8d 6c 31 10 00 	call   *0x10316c(,%ecx,4)
   102431:	a1 84 3c 10 00       	mov    0x103c84,%eax
   102436:	8b 4c 24 08          	mov    0x8(%esp),%ecx
   10243a:	c7 05 74 3c 10 00 01 	movl   $0x1,0x103c74
@@ -3451,7 +3452,7 @@ Disassembly of section .text:
   102699:	89 df                	mov    %ebx,%edi
   10269b:	84 db                	test   %bl,%bl
   10269d:	0f 85 bd 00 00 00    	jne    102760 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x100>
-  1026a3:	0f b7 8c 09 e0 32 10 	movzwl 0x1032e0(%ecx,%ecx,1),%ecx
+  1026a3:	0f b7 8c 09 00 33 10 	movzwl 0x103300(%ecx,%ecx,1),%ecx
   1026aa:	00 
   1026ab:	89 c3                	mov    %eax,%ebx
   1026ad:	f7 d3                	not    %ebx
@@ -3466,7 +3467,7 @@ Disassembly of section .text:
   1026cf:	66 83 fe 1d          	cmp    $0x1d,%si
   1026d3:	77 1d                	ja     1026f2 <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x92>
   1026d5:	0f b7 f6             	movzwl %si,%esi
-  1026d8:	ff 24 b5 58 31 10 00 	jmp    *0x103158(,%esi,4)
+  1026d8:	ff 24 b5 78 31 10 00 	jmp    *0x103178(,%esi,4)
   1026df:	90                   	nop
   1026e0:	c3                   	ret
   1026e1:	84 c0                	test   %al,%al
@@ -3501,7 +3502,7 @@ Disassembly of section .text:
   102757:	c3                   	ret
   102758:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
   10275f:	00 
-  102760:	0f b7 8c 09 e0 31 10 	movzwl 0x1031e0(%ecx,%ecx,1),%ecx
+  102760:	0f b7 8c 09 00 32 10 	movzwl 0x103200(%ecx,%ecx,1),%ecx
   102767:	00 
   102768:	e9 3e ff ff ff       	jmp    1026ab <driver::keyboard::handle_keyboard_interrupt(kernel::interrupt_frame*)+0x4b>
   10276d:	8d 76 00             	lea    0x0(%esi),%esi
@@ -3787,9 +3788,9 @@ Disassembly of section .text:
   102aab:	89 e5                	mov    %esp,%ebp
   102aad:	83 ec 08             	sub    $0x8,%esp
   102ab0:	0f b6 0d 02 3f 10 00 	movzbl 0x103f02,%ecx
-  102ab7:	ff 14 8d e0 33 10 00 	call   *0x1033e0(,%ecx,4)
+  102ab7:	ff 14 8d 00 34 10 00 	call   *0x103400(,%ecx,4)
   102abe:	31 c0                	xor    %eax,%eax
-  102ac0:	81 25 18 34 10 00 00 	andl   $0xff000000,0x103418
+  102ac0:	81 25 38 34 10 00 00 	andl   $0xff000000,0x103438
   102ac7:	00 00 ff 
   102aca:	c9                   	leave
   102acb:	e9 20 02 00 00       	jmp    102cf0 <io::hardware_cursor::set_display_start(unsigned short)>
@@ -3821,7 +3822,7 @@ Disassembly of section .text:
   102b17:	8d 44 80 78          	lea    0x78(%eax,%eax,4),%eax
   102b1b:	c1 e0 05             	shl    $0x5,%eax
   102b1e:	05 00 80 0b 00       	add    $0xb8000,%eax
-  102b23:	ff 14 8d e0 33 10 00 	call   *0x1033e0(,%ecx,4)
+  102b23:	ff 14 8d 00 34 10 00 	call   *0x103400(,%ecx,4)
   102b2a:	89 f0                	mov    %esi,%eax
   102b2c:	0f b6 c0             	movzbl %al,%eax
   102b2f:	8d 04 80             	lea    (%eax,%eax,4),%eax
@@ -4016,7 +4017,7 @@ Disassembly of section .text:
 
 00102d20 <cpu::gdt::initialize()>:
   102d20:	b8 10 00 00 00       	mov    $0x10,%eax
-  102d25:	0f 01 15 f8 33 10 00 	lgdtl  0x1033f8
+  102d25:	0f 01 15 18 34 10 00 	lgdtl  0x103418
   102d2c:	8e d8                	mov    %eax,%ds
   102d2e:	8e c0                	mov    %eax,%es
   102d30:	8e e0                	mov    %eax,%fs

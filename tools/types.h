@@ -5,6 +5,21 @@
 
 namespace types
 {
+    template<size_t N>
+    struct nothing{};
+    
+    template<bool B, typename T, typename U>
+    struct pick
+    {
+        using type = T;
+    };
+    
+    template<typename T, typename U>
+    struct pick<false, T, U>
+    {
+        using type = U;
+    };
+    
     struct cmp
     {
         private:

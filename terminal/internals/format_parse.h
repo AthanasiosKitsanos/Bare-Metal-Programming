@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "tools/fixed_string.h"
 #include "tools/sequence.h"
+#include "tools/types.h"
 
 namespace terminal::format_parser
 {
@@ -141,8 +142,6 @@ namespace terminal::format_parser
     {
         static_assert(Capacity > 0, "token_collection: collection must have at least 1 element");
         token entries[Capacity];
-        size_t counter{0};
-        size_t total_arguments{0};
 
         [[gnu::always_inline]]
         constexpr token& operator[](const size_t index) noexcept { return entries[index]; }
@@ -150,23 +149,51 @@ namespace terminal::format_parser
         [[gnu::always_inline]]
         constexpr const token& operator[](const size_t index) const noexcept { return entries[index]; }
     };
+    
+    template<size_t Capacity>
+    struct arguments_array
+    {
+        static constexpr size_t size{Capacity};
+        token entries[size];
 
+        [[gnu::always_inline]]
+        constexpr token& operator[](size_t index) noexcept
+        {
+            return entries[index];
+        }
 
+        [[gnu::always_inline]]
+        constexpr const token& operator[](size_t index) const noexcept
+        {
+            return entries[index];
+        }
+    };
+
+    template<size_t Capacity>
+    struct token_collection_packed
+    {
+        token_collection<Capacity> tokens;
+        arguments_array<Capacity> arguments;
+        size_t counter{0};
+        size_t total_arguments{0};
+    };
+    
     consteval bool is_argument_start(const char c) noexcept { return c == '{' || c == '}'; }
 
     template<size_t N>
-    consteval token_collection<N - 1> generate_token_collection(const tools::fixed_string<N> Fmt) noexcept
+    consteval token_collection_packed<N - 1> generate_token_collection(const tools::fixed_string<N> Fmt) noexcept
     {
         static_assert(N >= 2, "generate_token_collection: String must not be empty");
         // variable end points to the termination character '\0'
         constexpr size_t end{N - 1};
-        token_collection<end> collection{};
+        token_collection_packed<end> coll{};
+        
         size_t text_start{0};
         const auto close_text = [&](const size_t stop)
         {
                 if(stop > text_start)
                 {
-                    collection[collection.counter++] = token{text_start, (stop - text_start), output_type::plain_text};
+                    coll.tokens[coll.counter++] = token{text_start, (stop - text_start), output_type::plain_text};
                 }
         };
 
@@ -183,14 +210,18 @@ namespace terminal::format_parser
             switch(rpt.kind)
             {
                 case lexeme_kind::argument_placeholder:
-                    collection[collection.counter++] = token{collection.total_arguments++, 0, output_type::argument, rpt.rep};
+                {
+                    token t{coll.total_arguments, 0, output_type::argument, rpt.rep};
+                    coll.tokens[coll.counter++] = t;
+                    coll.arguments[coll.total_arguments++] = t;
                     text_start = i + rpt.width;
                     break;
+                }
                 case lexeme_kind::escape:
                     text_start = i + 1;
                     break;
                 case lexeme_kind::special_ch:
-                    collection[collection.counter++] = token{i, rpt.width, output_type::special_character, rpt.rep};
+                    coll.tokens[coll.counter++] = token{i, rpt.width, output_type::special_character, rpt.rep};
                     text_start = i + rpt.width;
                     break;
                 case lexeme_kind::wrong_syntax:
@@ -209,37 +240,45 @@ namespace terminal::format_parser
             i += rpt.width;
         }
         close_text(end);
-        return collection;
+        return coll;
     }
 
     template<tools::fixed_string Fmt>
     struct valid_token_collection
     {
         private:
-        static constexpr token_collection temp_collection{generate_token_collection(Fmt)};
-        static_assert(temp_collection.counter >= 1, "valid_token_collection: Collection must have at least 1 element");
+        static constexpr token_collection_packed temp_pack{generate_token_collection(Fmt)};
+        static_assert(temp_pack.counter >= 1, "valid_token_collection: Collection must have at least 1 element");
 
         public:
-            static constexpr size_t size{temp_collection.counter};
-            static constexpr size_t total_arguments{temp_collection.total_arguments};
+            static constexpr size_t size{temp_pack.counter};
+            static constexpr size_t total_arguments{temp_pack.total_arguments};
 
         private:
-            token entries[size];
+            token tokens[size];
+            using arg_type = typename types::pick<(total_arguments > 0), arguments_array<total_arguments>, types::nothing<0>>::type;
+            arg_type arguments;
 
-        template<size_t... I>
-        [[gnu::always_inline]]
-        constexpr explicit valid_token_collection(sequence::index_list<I...>) noexcept: entries{temp_collection[I]...}
-        {}
+            template<size_t... T, size_t... A>
+            [[gnu::always_inline]]
+            constexpr explicit valid_token_collection(sequence::index_list<T...>, sequence::index_list<A...>) noexcept: tokens{temp_pack.tokens[T]...}, arguments{temp_pack.arguments[A]...}
+            {}
 
         public:
             [[gnu::always_inline]]
-            constexpr valid_token_collection() noexcept: valid_token_collection(sequence::make_index_list<size>{})
+            constexpr valid_token_collection() noexcept: valid_token_collection(sequence::make_index_list<size>{}, sequence::make_index_list<total_arguments>{})
             {}
 
             [[gnu::always_inline]]
-            constexpr const token& operator[](const size_t index) const noexcept { return entries[index]; }
+            consteval token get_token(const size_t index) const noexcept
+            {
+                return tokens[index];
+            }
 
             [[gnu::always_inline]]
-            constexpr token operator[](const size_t index) noexcept { return entries[index]; }
+            consteval token get_argument(const size_t index) const noexcept
+            {
+                return arguments[index];
+            }
     };
 }

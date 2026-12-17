@@ -6,6 +6,11 @@
 #include "tools/sequence.h"
 #include "output.h"
 
+namespace terminal::helpers
+{
+    
+}
+
 namespace terminal
 {
     // Compile-time formatted print to the VGA text terminal.
@@ -35,9 +40,11 @@ namespace terminal
     [[REGPARM(3)]]
     void print(Args... values) noexcept
     {
-        using tkn_collection = format_parser::valid_token_collection<Fmt>;
         constexpr size_t total_args{sizeof...(Args)};
+        using tkn_collection = format_parser::valid_token_collection<Fmt>;
         static_assert(tkn_collection::total_arguments == total_args, "number of placeholders does not match the amount of arguments given");
+
+        
         cpu::interrupt_guard guard{};
 
         vga_state_packed state_snapshot{output::read_vga_state()};
@@ -46,7 +53,7 @@ namespace terminal
         {
             auto step = [&]<size_t T>(sequence::index_list<T>)
             {
-                constexpr format_parser::token t{tkn_collection{}[T]};
+                constexpr format_parser::token t{tkn_collection{}.get_token(T)};
                 if constexpr(t.o_type == format_parser::output_type::plain_text)
                 {
                     if constexpr(t.length > 1)
@@ -104,10 +111,6 @@ namespace terminal
                         else if constexpr(t.rep == format_parser::representation::hex)
                         {
                             // TODO:: make the hex representation convertion
-                            constexpr size_t size{types::bit_width<typename variable::type>::value + 2};
-                            char hex_output[size];
-                            const char* ptr{output::make_hex(var_value, &hex_output[size])};
-                            state_snapshot = output::write_text(state_snapshot, ptr, &hex_output[size] - ptr);
                         }
                         else if constexpr(t.rep == format_parser::representation::lex)
                         {

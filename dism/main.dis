@@ -2,68 +2,45 @@
 obj/main.o:     file format elf32-i386
 
 
-Disassembly of section .text._ZN8terminal5printIXtlN5tools12fixed_stringILm4EEEtlA4_cLc123ELc104ELc125EEEEJhEEEvDpT0_:
+Disassembly of section .text._ZN8terminal5printIXtlN5tools12fixed_stringILm7EEEtlA7_cLc72ELc101ELc108ELc108ELc111ELc10EEEEJEEEvDpT0_:
 
-00000000 <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)123, (char)104, (char)125}}, unsigned char>(unsigned char)>:
+00000000 <void terminal::print<tools::fixed_string<7ul>{char [7]{(char)72, (char)101, (char)108, (char)108, (char)111, (char)10}}>()>:
    0:	55                   	push   %ebp
-   1:	89 c1                	mov    %eax,%ecx
-   3:	89 e5                	mov    %esp,%ebp
-   5:	57                   	push   %edi
-   6:	56                   	push   %esi
-   7:	53                   	push   %ebx
-   8:	83 ec 2c             	sub    $0x2c,%esp
-   b:	9c                   	pushf
-   c:	5f                   	pop    %edi
-   d:	fa                   	cli
-   e:	8b 1d 00 00 00 00    	mov    0x0,%ebx
-			10: R_386_32	io::vga_text_buffer::state
-  14:	8d 55 e8             	lea    -0x18(%ebp),%edx
-  17:	89 5d d4             	mov    %ebx,-0x2c(%ebp)
-  1a:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
-  20:	89 cb                	mov    %ecx,%ebx
-  22:	89 d6                	mov    %edx,%esi
-  24:	83 ea 01             	sub    $0x1,%edx
-  27:	83 e3 0f             	and    $0xf,%ebx
-  2a:	80 fb 0a             	cmp    $0xa,%bl
-  2d:	19 c0                	sbb    %eax,%eax
-  2f:	f7 d0                	not    %eax
-  31:	83 e0 07             	and    $0x7,%eax
-  34:	c0 e9 04             	shr    $0x4,%cl
-  37:	8d 44 18 30          	lea    0x30(%eax,%ebx,1),%eax
-  3b:	88 02                	mov    %al,(%edx)
-  3d:	75 e1                	jne    20 <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)123, (char)104, (char)125}}, unsigned char>(unsigned char)+0x20>
-  3f:	b9 30 78 00 00       	mov    $0x7830,%ecx
-  44:	83 ee 03             	sub    $0x3,%esi
-  47:	8b 45 d4             	mov    -0x2c(%ebp),%eax
-  4a:	66 89 4a fe          	mov    %cx,-0x2(%edx)
-  4e:	8d 4d e8             	lea    -0x18(%ebp),%ecx
-  51:	89 f2                	mov    %esi,%edx
-  53:	29 f1                	sub    %esi,%ecx
-  55:	e8 fc ff ff ff       	call   56 <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)123, (char)104, (char)125}}, unsigned char>(unsigned char)+0x56>
-			56: R_386_PC32	io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)
-  5a:	89 c1                	mov    %eax,%ecx
-  5c:	0f b6 d4             	movzbl %ah,%edx
-  5f:	a3 00 00 00 00       	mov    %eax,0x0
-			60: R_386_32	io::vga_text_buffer::state
-  64:	0f b6 c0             	movzbl %al,%eax
-  67:	c1 e9 10             	shr    $0x10,%ecx
-  6a:	0f b6 c9             	movzbl %cl,%ecx
-  6d:	01 ca                	add    %ecx,%edx
-  6f:	8d 14 92             	lea    (%edx,%edx,4),%edx
-  72:	c1 e2 04             	shl    $0x4,%edx
-  75:	01 d0                	add    %edx,%eax
-  77:	0f b7 c0             	movzwl %ax,%eax
-  7a:	e8 fc ff ff ff       	call   7b <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)123, (char)104, (char)125}}, unsigned char>(unsigned char)+0x7b>
-			7b: R_386_PC32	io::hardware_cursor::set_position(unsigned short)
-  7f:	81 e7 00 02 00 00    	and    $0x200,%edi
-  85:	74 01                	je     88 <void terminal::print<tools::fixed_string<4ul>{char [4]{(char)123, (char)104, (char)125}}, unsigned char>(unsigned char)+0x88>
-  87:	fb                   	sti
-  88:	83 c4 2c             	add    $0x2c,%esp
-  8b:	5b                   	pop    %ebx
-  8c:	5e                   	pop    %esi
-  8d:	5f                   	pop    %edi
-  8e:	5d                   	pop    %ebp
-  8f:	c3                   	ret
+   1:	89 e5                	mov    %esp,%ebp
+   3:	53                   	push   %ebx
+   4:	83 ec 04             	sub    $0x4,%esp
+   7:	9c                   	pushf
+   8:	5b                   	pop    %ebx
+   9:	fa                   	cli
+   a:	a1 00 00 00 00       	mov    0x0,%eax
+			b: R_386_32	io::vga_text_buffer::state
+   f:	b9 05 00 00 00       	mov    $0x5,%ecx
+  14:	ba 00 00 00 00       	mov    $0x0,%edx
+			15: R_386_32	template parameter object for tools::fixed_string<7ul>{char [7]{(char)72, (char)101, (char)108, (char)108, (char)111, (char)10}}
+  19:	e8 fc ff ff ff       	call   1a <void terminal::print<tools::fixed_string<7ul>{char [7]{(char)72, (char)101, (char)108, (char)108, (char)111, (char)10}}>()+0x1a>
+			1a: R_386_PC32	io::vga_text_buffer::write_on_screen(unsigned long, char const*, unsigned long)
+  1e:	e8 fc ff ff ff       	call   1f <void terminal::print<tools::fixed_string<7ul>{char [7]{(char)72, (char)101, (char)108, (char)108, (char)111, (char)10}}>()+0x1f>
+			1f: R_386_PC32	io::vga_text_buffer::next_line(unsigned long)
+  23:	89 c1                	mov    %eax,%ecx
+  25:	0f b6 d4             	movzbl %ah,%edx
+  28:	a3 00 00 00 00       	mov    %eax,0x0
+			29: R_386_32	io::vga_text_buffer::state
+  2d:	0f b6 c0             	movzbl %al,%eax
+  30:	c1 e9 10             	shr    $0x10,%ecx
+  33:	0f b6 c9             	movzbl %cl,%ecx
+  36:	01 ca                	add    %ecx,%edx
+  38:	8d 14 92             	lea    (%edx,%edx,4),%edx
+  3b:	c1 e2 04             	shl    $0x4,%edx
+  3e:	01 d0                	add    %edx,%eax
+  40:	0f b7 c0             	movzwl %ax,%eax
+  43:	e8 fc ff ff ff       	call   44 <void terminal::print<tools::fixed_string<7ul>{char [7]{(char)72, (char)101, (char)108, (char)108, (char)111, (char)10}}>()+0x44>
+			44: R_386_PC32	io::hardware_cursor::set_position(unsigned short)
+  48:	80 e7 02             	and    $0x2,%bh
+  4b:	74 01                	je     4e <void terminal::print<tools::fixed_string<7ul>{char [7]{(char)72, (char)101, (char)108, (char)108, (char)111, (char)10}}>()+0x4e>
+  4d:	fb                   	sti
+  4e:	8b 5d fc             	mov    -0x4(%ebp),%ebx
+  51:	c9                   	leave
+  52:	c3                   	ret
 
 Disassembly of section .text.kernel_main:
 
@@ -99,10 +76,31 @@ Disassembly of section .text.kernel_main:
 			47: R_386_PC32	kernel::initialize_exceptions()
   4b:	e8 fc ff ff ff       	call   4c <kernel_main+0x4c>
 			4c: R_386_PC32	driver::initialize_keyboard()
-  50:	b8 1f 00 00 00       	mov    $0x1f,%eax
-  55:	e8 fc ff ff ff       	call   56 <kernel_main+0x56>
-			56: R_386_PC32	void terminal::print<tools::fixed_string<4ul>{char [4]{(char)123, (char)104, (char)125}}, unsigned char>(unsigned char)
-  5a:	fb                   	sti
-  5b:	2e 8d 74 26 00       	lea    %cs:0x0(%esi,%eiz,1),%esi
-  60:	f4                   	hlt
-  61:	eb fd                	jmp    60 <kernel_main+0x60>
+  50:	9c                   	pushf
+  51:	5b                   	pop    %ebx
+  52:	fa                   	cli
+  53:	a1 00 00 00 00       	mov    0x0,%eax
+			54: R_386_32	io::vga_text_buffer::state
+  58:	89 c1                	mov    %eax,%ecx
+  5a:	0f b6 d4             	movzbl %ah,%edx
+  5d:	0f b6 c0             	movzbl %al,%eax
+  60:	c1 e9 10             	shr    $0x10,%ecx
+  63:	0f b6 c9             	movzbl %cl,%ecx
+  66:	01 ca                	add    %ecx,%edx
+  68:	8d 14 92             	lea    (%edx,%edx,4),%edx
+  6b:	c1 e2 04             	shl    $0x4,%edx
+  6e:	01 d0                	add    %edx,%eax
+  70:	0f b7 c0             	movzwl %ax,%eax
+  73:	e8 fc ff ff ff       	call   74 <kernel_main+0x74>
+			74: R_386_PC32	io::hardware_cursor::set_position(unsigned short)
+  78:	80 e7 02             	and    $0x2,%bh
+  7b:	74 01                	je     7e <kernel_main+0x7e>
+  7d:	fb                   	sti
+  7e:	e8 fc ff ff ff       	call   7f <kernel_main+0x7f>
+			7f: R_386_PC32	void terminal::print<tools::fixed_string<7ul>{char [7]{(char)72, (char)101, (char)108, (char)108, (char)111, (char)10}}>()
+  83:	fb                   	sti
+  84:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
+  88:	2e 8d b4 26 00 00 00 	lea    %cs:0x0(%esi,%eiz,1),%esi
+  8f:	00 
+  90:	f4                   	hlt
+  91:	eb fd                	jmp    90 <kernel_main+0x90>
