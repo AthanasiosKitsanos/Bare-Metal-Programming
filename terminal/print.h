@@ -44,7 +44,6 @@ namespace terminal
         using tkn_collection = format_parser::valid_token_collection<Fmt>;
         static_assert(tkn_collection::total_arguments == total_args, "number of placeholders does not match the amount of arguments given");
 
-        
         cpu::interrupt_guard guard{};
 
         vga_state_packed state_snapshot{output::read_vga_state()};

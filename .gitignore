@@ -1,4 +1,10 @@
 .vscode
-bin/*
-obj//*
-ci_files/*
+bin
+obj
+ci_files
+elf
+lib
+obj
+code_32_dis.txt
+dism
+kernel_dis.txt

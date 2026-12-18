@@ -256,7 +256,7 @@ namespace terminal::format_parser
 
         private:
             token tokens[size];
-            using arg_type = typename types::pick<(total_arguments > 0), arguments_array<total_arguments>, types::nothing<0>>::type;
+            using arg_type = types::pick<(total_arguments > 0), arguments_array<total_arguments>, types::nothing<0>>;
             arg_type arguments;
 
             template<size_t... T, size_t... A>

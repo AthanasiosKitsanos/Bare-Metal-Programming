@@ -7,8 +7,7 @@
 namespace io::types_t
 {
     constexpr uint32_t align_32{4};
-    constexpr uint64_t align_64{8
-    };
+    constexpr uint64_t align_64{8};
     // If compiled with a 64-bit targer, the struct will have a size of 8 bytes
     // and an alignment of 8, else it gets a size of 4 and alignment of 4
     // This is made in such way to load the struct inside a register.
@@ -31,7 +30,7 @@ namespace io::types_t
         uint16_t reserved;
     };
 
-    using state_t = types::pick<arch::is_x64, state_64, state_32>::type;
+    using state_t = types::pick<arch::is_x64, state_64, state_32>;
 
     static_assert((sizeof(state_32) == 4), "Keep state_t size at 4 or 8 bytes.");
     static_assert((alignof(state_32) == align_32), "Keep state_t aligned at 4 or 8.");
@@ -77,4 +76,4 @@ namespace io::types_t
 }
 
 using layout = io::types_t::rules<sizeof(uintptr_t)>;
-using vga_state_packed = types::pick<arch::is_x64, uint64_t, uint32_t>::type;
+using vga_state_packed = types::pick<arch::is_x64, uint64_t, uint32_t>;

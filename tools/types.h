@@ -9,16 +9,31 @@ namespace types
     struct nothing{};
     
     template<bool B, typename T, typename U>
-    struct pick
+    struct pick_type
     {
         using type = T;
     };
     
     template<typename T, typename U>
-    struct pick<false, T, U>
+    struct pick_type<false, T, U>
     {
         using type = U;
     };
+
+    template<bool B, typename T, typename U>
+    using pick = typename pick_type<B, T, U>::type;
+
+    struct unsupported_integer_type;
+
+    template<typename T>
+    struct unsigned_conversion
+    {
+        static constexpr size_t T_size{sizeof(T)};
+        using type = pick<T_size == sizeof(uint8_t), uint8_t, pick<T_size == sizeof(uint16_t), uint16_t, pick<T_size == sizeof(uint32_t), uint32_t, pick<T_size == sizeof(uint64_t), uint64_t, unsupported_integer_type>>>>;
+    };
+
+    template<typename T>
+    using convert_to_unsigned = typename unsigned_conversion<T>::type;
     
     struct cmp
     {
