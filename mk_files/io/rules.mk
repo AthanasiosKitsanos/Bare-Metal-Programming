@@ -1,7 +1,9 @@
 # VGA cursor
-$(CURSOR_OBJ): $(IO_H) $(CURSOR_H)
-	$(CC) $(COMPILE_FLAGS) -c $(CURSOR_CPP) -o $(CURSOR_OBJ)
+$(CURSOR_OBJ): $(CURSOR_CPP) $(CURSOR_H) $(IO_H)
+	@mkdir -p $(@D)
+	$(CC) $(COMPILE_FLAGS) -c $< -o $@
 
 # VGA Buffer
 $(VGA_OBJ): $(VGA_CPP) $(VGA_H) $(CPU_FEATURES_H) $(CURSOR_H) $(BUILTIN_H) $(VGA_TEMPLATES) $(VGA_TYPES)
-	$(CC) $(COMPILE_FLAGS) -c $(VGA_CPP) -o $(VGA_OBJ)
+	@mkdir -p $(@D)
+	$(CC) $(COMPILE_FLAGS) -c $< -o $@

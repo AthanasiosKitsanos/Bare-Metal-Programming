@@ -11,7 +11,6 @@
 #include "cpu/interrupt_guard.h"
 #include "kernel/e820.h"
 #include "kernel/pmm.h"
-#include "apps/shell/shell.h"
 #include "cpu/features.h"
 #include "cpu/gdt.h"
 #include "tools/stopwatch.h"

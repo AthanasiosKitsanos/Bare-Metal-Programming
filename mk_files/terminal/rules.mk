@@ -1,7 +1,9 @@
 # Terminal Output
-$(OUTPUT_OBJ): $(VGA_H) $(TERMINAL_H) $(OUTPUT_CPP) $(IO_H) $(LOGGER_H)
-	$(CC) $(COMPILE_FLAGS) -c $(OUTPUT_CPP) -o $(OUTPUT_OBJ)
+$(OUTPUT_OBJ): $(OUTPUT_CPP) $(VGA_H) $(TERMINAL_H) $(IO_H) $(LOGGER_H)
+	@mkdir -p $(@D)
+	$(CC) $(COMPILE_FLAGS) -c $< -o $@
 
 # Terminal Input
 $(INPUT_OBJ): $(INPUT_CPP) $(INPUT_H)
-	$(CC) $(COMPILE_FLAGS) -c $(INPUT_CPP) -o $(INPUT_OBJ)
+	@mkdir -p $(@D)
+	$(CC) $(COMPILE_FLAGS) -c $< -o $@

@@ -1,7 +1,9 @@
 #CPU FEATURES
 $(CPU_FEATURES_OBJ): $(CPU_FEATURES_CPP) $(CPU_FEATURES_H)
-	$(CC) $(COMPILE_FLAGS) -c $(CPU_FEATURES_CPP) -o $(CPU_FEATURES_OBJ)
+	@mkdir -p $(@D)
+	$(CC) $(COMPILE_FLAGS) -c $< -o $@
 
 #CPU GDT
 $(CPU_GDT_OBJ): $(CPU_GDT_CPP) $(CPU_GDT_CPP)
-	$(CC) $(COMPILE_FLAGS) -c $(CPU_GDT_CPP) -o $(CPU_GDT_OBJ) 
+	@mkdir -p $(@D)
+	$(CC) $(COMPILE_FLAGS) -c $< -o $@ 
