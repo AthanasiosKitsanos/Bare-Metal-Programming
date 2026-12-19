@@ -1,4 +1,4 @@
 # Per-object dissasembly: dis/<module>/<name>.dis from obj/<module>/<name>.o
-dism/%.dis: obj/%.o
-	mkdir -p $(dir $@)
+$(DISM_DIR)/%.dis: $(OBJ_DIR)/%.o
+	@mkdir -p $(@D)
 	$(DISASM) $< > $@
