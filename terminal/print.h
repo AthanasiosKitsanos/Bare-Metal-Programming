@@ -105,11 +105,20 @@ namespace terminal
                     {
                         if constexpr(t.rep == format_parser::representation::bin)
                         {
-
+                       		constexpr size_t size{static_cast<size_t>(types::bit_width<typename variable::type>::value + 2)};
+                        	char buffer[size];
+                          	char* ptr_end{buffer + size};
+                           	const char* const ptr_start{internals::convert_to_bin(var_value, ptr_end)};
+                            state_snapshot = output::write_text(state_snapshot, ptr_start, ptr_end - ptr_start);
                         }
                         else if constexpr(t.rep == format_parser::representation::hex)
                         {
                             // TODO:: make the hex representation convertion
+                            constexpr size_t size{static_cast<size_t>(types::total_nibbles<typename variable::type>::value + 2)};
+                            char buffer[size];
+                            char* ptr_end{buffer + size};
+                            const char* const ptr_start{internals::convert_to_hex(var_value, ptr_end)};
+                            state_snapshot = output::write_text(state_snapshot, ptr_start, ptr_end - ptr_start);
                         }
                         else if constexpr(t.rep == format_parser::representation::lex)
                         {
