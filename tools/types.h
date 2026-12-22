@@ -34,6 +34,12 @@ namespace types
 
     template<typename T>
     using convert_to_unsigned = typename unsigned_conversion<T>::type;
+
+    template<typename T>
+    struct is_signed
+    {
+        static constexpr bool value{static_cast<T>(-1) < static_cast<T>(0)};
+    };
     
     struct cmp
     {

@@ -7,6 +7,45 @@
 namespace terminal::internals
 {
     constexpr uint8_t nibble{4};
+
+    template<typename T>
+    consteval size_t get_output_size() noexcept
+    {
+        using unsigned_type = types::convert_to_unsigned<T>;
+        unsigned_type max_type_value{0};
+        size_t counter{0};
+        if(types::is_signed<T>::value)
+        {
+            ++counter;
+            max_type_value = static_cast<unsigned_type>(1) << (types::bit_width<T>::value - 1);
+        }
+        else
+        {
+            max_type_value = (~static_cast<unsigned_type>(0));
+        }
+
+        while(max_type_value != 0)
+        {
+            max_type_value /= 10;
+            ++counter;
+        }
+        return counter;
+    }
+    
+    template<typename T>
+    struct dec_output_size
+    {
+        static constexpr size_t value{get_output_size<T>()};
+    };
+
+    static_assert(dec_output_size<int16_t>::value == 6);
+
+    template<typename T>
+    [[REGPARM(2)]]
+    const char* covnert_to_dec(T value, char* ptr) noexcept
+    {
+        constexpr int64_t v{INT64_MIN};
+    }
     
     template<typename T>
     [[REGPARM(2)]]
