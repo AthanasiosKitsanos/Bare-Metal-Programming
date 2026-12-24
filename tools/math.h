@@ -16,6 +16,7 @@ namespace power
         else return static_cast<int8_t>(__builtin_ctz(static_cast<unsigned int>(value)));
     }
 
+    constexpr int8_t power{of_2(0x08040201ul)};
     template<typename T>
     [[gnu::always_inline]]
     static constexpr size_t highest_of_2(const T value) noexcept

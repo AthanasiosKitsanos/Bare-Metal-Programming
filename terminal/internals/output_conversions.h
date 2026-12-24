@@ -14,14 +14,14 @@ namespace terminal::internals
         using unsigned_type = types::convert_to_unsigned<T>;
         unsigned_type max_type_value{0};
         size_t counter{0};
-        if(types::is_signed<T>::value)
+        if constexpr(types::is_signed<T>::value)
         {
             ++counter;
-            max_type_value = static_cast<unsigned_type>(1) << (types::bit_width<T>::value - 1);
+            max_type_value = static_cast<unsigned_type>(static_cast<unsigned_type>(1) << (types::bit_width<T>::value - 1));
         }
         else
         {
-            max_type_value = (~static_cast<unsigned_type>(0));
+            max_type_value = static_cast<unsigned_type>(~static_cast<unsigned_type>(0));
         }
 
         while(max_type_value != 0)
@@ -38,13 +38,41 @@ namespace terminal::internals
         static constexpr size_t value{get_output_size<T>()};
     };
 
+    static_assert(dec_output_size<int8_t>::value == 4);
+    static_assert(dec_output_size<uint8_t>::value == 3);
     static_assert(dec_output_size<int16_t>::value == 6);
+    static_assert(dec_output_size<uint16_t>::value == 5);
+    static_assert(dec_output_size<int32_t>::value == 11);
+    static_assert(dec_output_size<uint32_t>::value == 10);
+    static_assert(dec_output_size<int64_t>::value == 20);
+    static_assert(dec_output_size<uint64_t>::value == 20);
 
     template<typename T>
     [[REGPARM(2)]]
     const char* covnert_to_dec(T value, char* ptr) noexcept
     {
-        constexpr int64_t v{INT64_MIN};
+        using unsigned_type = types::convert_to_unsigned<T>;
+        // Needs testing
+        if constexpr(types::is_signed<T>::value)
+        {
+            do
+            {
+                const T q{value / 10};
+            }while(value != 0);
+            
+            if(value < 0)
+            {
+                
+            }
+        }
+        else
+        {
+            unsigned_type val{static_cast<unsigned_type>(value)};
+            do
+            {
+                
+            }while(val != 0);
+        }
     }
     
     template<typename T>
