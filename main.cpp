@@ -35,15 +35,16 @@ extern "C" [[noreturn]] void kernel_main()
     terminal::print<"{b}\n">(uint8_t{0x18});
     terminal::print<"{b}\n">(int8_t{-1});
     terminal::print<"{b}\n">(uint16_t{4096});
-    terminal::print<"{b}\n">(uint32_t{4294967295});
+    terminal::print<"{b}\n\n">(uint32_t{4294967295});
 
     terminal::print<"Dec\n">();
-    terminal::print<"{}">(static_cast<uint32_t>(0));
-    terminal::print<"{}">(static_cast<uint32_t>(UINT32_MAX));
-    terminal::print<"{}">(static_cast<int32_t>(42));
-    terminal::print<"{}">(static_cast<int32_t>(-1));
-    terminal::print<"{}">(static_cast<int8_t>(-128));
-    terminal::print<"{}">(static_cast<int32_t>(INT32_MIN));
+    terminal::print<"{}\n">(static_cast<uint32_t>(0));
+    terminal::print<"{}\n">(static_cast<uint32_t>(7));
+    terminal::print<"{}\n">(static_cast<uint8_t>(0xFF));
+    terminal::print<"{}\n">(static_cast<uint16_t>(0xFFFF));
+    terminal::print<"{}\n">(static_cast<int8_t>(-128));
+    terminal::print<"{}\n">(static_cast<int32_t>(INT32_MIN));
+    terminal::print<"{}\n">(static_cast<uint32_t>(UINT32_MAX));
 
     
     // app::shell shell{};
