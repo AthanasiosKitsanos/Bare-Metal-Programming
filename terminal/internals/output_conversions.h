@@ -19,15 +19,13 @@ namespace terminal::internals
             ++counter;
             max_type_value = static_cast<unsigned_type>(static_cast<unsigned_type>(1) << (types::bit_width<T>::value - 1));
         }
-        else
-        {
-            max_type_value = static_cast<unsigned_type>(~static_cast<unsigned_type>(0));
-        }
+        else max_type_value = static_cast<unsigned_type>(~static_cast<unsigned_type>(0));
 
-        while(max_type_value != 0)
+        for(; max_type_value != 0; max_type_value /= 10) ++counter;
+
+        if constexpr(!types::is_signed<T>::value)
         {
-            max_type_value /= 10;
-            ++counter;
+            counter = static_cast<size_t>((counter + 1) & static_cast<size_t>(~static_cast<size_t>(1)));
         }
         return counter;
     }
@@ -39,9 +37,9 @@ namespace terminal::internals
     };
 
     static_assert(dec_output_size<int8_t>::value == 4);
-    static_assert(dec_output_size<uint8_t>::value == 3);
+    static_assert(dec_output_size<uint8_t>::value == 4);
     static_assert(dec_output_size<int16_t>::value == 6);
-    static_assert(dec_output_size<uint16_t>::value == 5);
+    static_assert(dec_output_size<uint16_t>::value == 6);
     static_assert(dec_output_size<int32_t>::value == 11);
     static_assert(dec_output_size<uint32_t>::value == 10);
     static_assert(dec_output_size<int64_t>::value == 20);
@@ -60,21 +58,25 @@ namespace terminal::internals
             val = is_less_than_zero ? static_cast<unsigned_type>(static_cast<unsigned_type>(0) - val) : val;
         }
         
+        unsigned_type tens{0};
         do
         {
-            const unsigned_type q{static_cast<unsigned_type>(val / 10)};
-            --ptr;
-            *ptr = static_cast<char>('0' + (val - q * 10));
+                const unsigned_type q{static_cast<unsigned_type>(val / 100)};
+                const unsigned_type r{static_cast<unsigned_type>(val - q * 100)};
+                tens = static_cast<unsigned_type>((r * 103) >> 10);
+                const unsigned_type ones{static_cast<unsigned_type>(r - tens * 10)};
+                const uint16_t vessel{static_cast<uint16_t>((ones << 8) + tens + 0x3030)};
+                ptr -= sizeof(uint16_t);
+                using uint16_al [[gnu::may_alias]] = uint16_t;
+                *(reinterpret_cast<uint16_al*>(ptr)) = vessel;
             val = q;
         }while(val != 0);
 
+        ptr += (tens == 0);
         if constexpr(types::is_signed<T>::value)
         {
-            if(is_less_than_zero)
-            {
-                --ptr;
-                *ptr = '-';
-            }
+            *(ptr - 1) = '-';
+            ptr -= is_less_than_zero;
         }
         return ptr;
     }
@@ -96,7 +98,6 @@ namespace terminal::internals
         using uint16_al [[gnu::may_alias]] = uint16_t; 
         // This means that the prefix is the characters 'x' and '0', and since the x86 arch uses little endian, in the memory it will pass as '0' and 'x'
         constexpr uint16_t prefix{0x7830};
-        ptr -= sizeof(uint16_t);
         *(reinterpret_cast<uint16_al*>(ptr)) = prefix;
         return ptr;
     }
