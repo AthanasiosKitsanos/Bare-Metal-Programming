@@ -3,13 +3,8 @@
 #include "internals/format_parse.h"
 #include "tools/types.h"
 #include "cpu/interrupt_guard.h"
-#include "tools/sequence.h"
+#include "tools/sequence.h" 
 #include "output.h"
-
-namespace terminal::helpers
-{
-    
-}
 
 namespace terminal
 {
@@ -126,7 +121,11 @@ namespace terminal
                         }
                         else
                         {
-
+                            constexpr size_t size{internals::dec_output_size<typename variable::type>::value};
+                            char buffer[size];
+                            char* ptr_end{buffer + size};
+                            const char* ptr_start{internals::convert_to_dec(var_value, ptr_end)};
+                            state_snapshot = output::write_text(state_snapshot, ptr_start, ptr_end - ptr_start);
                         }
                     }
 

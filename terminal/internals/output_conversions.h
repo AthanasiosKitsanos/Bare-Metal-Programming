@@ -49,30 +49,34 @@ namespace terminal::internals
 
     template<typename T>
     [[REGPARM(2)]]
-    const char* covnert_to_dec(T value, char* ptr) noexcept
+    const char* convert_to_dec(T value, char* ptr) noexcept
     {
         using unsigned_type = types::convert_to_unsigned<T>;
-        // Needs testing
+        bool is_less_than_zero{false};
+        unsigned_type val{static_cast<unsigned_type>(value)};
         if constexpr(types::is_signed<T>::value)
         {
-            do
+            is_less_than_zero = (value < 0);
+            val = is_less_than_zero ? static_cast<unsigned_type>(static_cast<unsigned_type>(0) - val) : val;
+        }
+        
+        do
+        {
+            const unsigned_type q{static_cast<unsigned_type>(val / 10)};
+            --ptr;
+            *ptr = static_cast<char>('0' + (val - q * 10));
+            val = q;
+        }while(val != 0);
+
+        if constexpr(types::is_signed<T>::value)
+        {
+            if(is_less_than_zero)
             {
-                const T q{value / 10};
-            }while(value != 0);
-            
-            if(value < 0)
-            {
-                
+                --ptr;
+                *ptr = '-';
             }
         }
-        else
-        {
-            unsigned_type val{static_cast<unsigned_type>(value)};
-            do
-            {
-                
-            }while(val != 0);
-        }
+        return ptr;
     }
     
     template<typename T>
