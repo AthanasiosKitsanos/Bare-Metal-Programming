@@ -61,10 +61,10 @@ namespace terminal::internals
         unsigned_type tens{0};
         do
         {
-                const unsigned_type q{static_cast<unsigned_type>(val / 100)};
-                const unsigned_type r{static_cast<unsigned_type>(val - q * 100)};
-                tens = static_cast<unsigned_type>((r * 103) >> 10);
-                const unsigned_type ones{static_cast<unsigned_type>(r - tens * 10)};
+                const unsigned_type quotient{static_cast<unsigned_type>(val / 100)};
+                const unsigned_type remainder{static_cast<unsigned_type>(val - q * 100)};
+                tens = static_cast<unsigned_type>((remainder * 103) >> 10);
+                const unsigned_type ones{static_cast<unsigned_type>(remainder - tens * 10)};
                 const uint16_t vessel{static_cast<uint16_t>((ones << 8) + tens + 0x3030)};
                 ptr -= sizeof(uint16_t);
                 using uint16_al [[gnu::may_alias]] = uint16_t;
