@@ -7,13 +7,13 @@ namespace types
 {
     template<size_t N>
     struct nothing{};
-    
+
     template<bool B, typename T, typename U>
     struct pick_type
     {
         using type = T;
     };
-    
+
     template<typename T, typename U>
     struct pick_type<false, T, U>
     {
@@ -40,7 +40,7 @@ namespace types
     {
         static constexpr bool value{static_cast<T>(-1) < static_cast<T>(0)};
     };
-    
+
     struct cmp
     {
         private:
@@ -53,6 +53,18 @@ namespace types
         public:
         template<typename T, typename U>
         struct equal: false_type{};
+
+        template<typename T, typename U>
+        struct greater
+        {
+            static constexpr bool value{sizeof(T) > sizeof(U)};
+        };
+
+        template<typename T, typename U>
+        struct less
+        {
+            static constexpr bool value{sizeof(T) < sizeof(U)};
+        };
 
         template<typename T>
         struct equal<T, T>: true_type{};
