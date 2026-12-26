@@ -5,6 +5,7 @@
 #include "cpu/interrupt_guard.h"
 #include "tools/sequence.h" 
 #include "output.h"
+#include "internals/arg_storage.h"
 
 namespace terminal
 {
@@ -39,6 +40,11 @@ namespace terminal
         using tkn_collection = format_parser::valid_token_collection<Fmt>;
         static_assert(tkn_collection::total_arguments == total_args, "number of placeholders does not match the amount of arguments given");
 
+        [&]<size_t... A>(sequence::index_list<A...>)
+        {
+            
+        }(sequence::make_index_list<tkn_collection::total_arguments>{});
+        
         cpu::interrupt_guard guard{};
 
         vga_state_packed state_snapshot{output::read_vga_state()};
@@ -108,7 +114,6 @@ namespace terminal
                         }
                         else if constexpr(t.rep == format_parser::representation::hex)
                         {
-                            // TODO:: make the hex representation convertion
                             constexpr size_t size{static_cast<size_t>(types::total_nibbles<typename variable::type>::value + 2)};
                             char buffer[size];
                             char* ptr_end{buffer + size};
@@ -118,6 +123,7 @@ namespace terminal
                         else if constexpr(t.rep == format_parser::representation::lex)
                         {
                             static_assert(types::cmp::equal<typename variable::type, bool>::value, "To use lexical, the type of the value needs to be a bool");
+                            
                         }
                         else
                         {

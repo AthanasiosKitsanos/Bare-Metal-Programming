@@ -72,6 +72,7 @@ namespace
         // << "\nESP:" << frame->esp << " EBP:" << frame->ebp << "\nESI:" << frame->esi << "  EDI:" << frame->edi
         // << "\nVector:" << frame->vector << '\n';
         // log.panic("Unhandled CPU exception");
+        while(true) asm volatile("cli; hlt");
     }
 
     [[gnu::regparm(1)]] [[noreturn]]
@@ -97,7 +98,7 @@ namespace
     void default_interrupt_handler(kernel::interrupt_frame* frame) noexcept
     {
         if(!frame) halt_forever();
-        const uint32_t vector{frame->vector};
+        // const uint32_t vector{frame->vector};
         // log.error() << "Unhandled interrupt vector: " << vector << "\nError Code: " << frame->error_code
         // << "\nEIP: " << terminal::hex << frame->eip << '\n' << terminal::dec;
         // if(vector >= irq_base && vector <= irq_max) return;
