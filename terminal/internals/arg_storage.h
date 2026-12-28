@@ -6,44 +6,77 @@
 #include "tools/count.h"
 
 namespace terminal::internals
-{   
-    template<typename T, format_parser::representation Rep>
-    consteval size_t get_buffer_size() noexcept
+{
+    struct buffer
     {
-        if constexpr(Rep == format_parser::representation::hex) return types::total_nibbles<T>::value + 2;
-        else if constexpr(Rep == format_parser::representation::bin) return types::bit_width<T>::value + 2;
-        else if constexpr(Rep == format_parser::representation::dec)
-        {
-            using unsigned_type = types::convert_to_unsigned<T>;
-            unsigned_type type_value{0};
-            size_t counter{0};
-            const bool is_signed{types::is_signed<T>::value};
-            if constexpr(is_signed)
+        private:
+            template<typename T, format_parser::representation Rep>
+            static consteval size_t get_buffer_size() noexcept
             {
-                ++counter;
-                type_value = static_cast<unsigned_type>(static_cast<unsigned_type>(1) << (types::bit_width<T>::value - 1));
-            }
-            else type_value = static_cast<unsigned_type>(~static_cast<unsigned_type>(0));
-    
-            for(; type_value != 0; type_value /= 10) ++counter;
-    
-            if constexpr(!is_signed)
-            {
-                counter = static_cast<size_t>((counter + 1) & static_cast<size_t>(~static_cast<size_t>(1)));
-            }
-            return counter;
-        }
-        else static_assert(false, "Numbers can not have the lexical flag '{l}'");
-    }
+                if constexpr(Rep == format_parser::representation::hex) return types::total_nibbles<T>::value + 2;
+                else if constexpr(Rep == format_parser::representation::bin) return types::bit_width<T>::value + 2;
+                else if constexpr(Rep == format_parser::representation::dec)
+                {
+                    using unsigned_type = types::convert_to_unsigned<T>;
+                    unsigned_type type_value{0};
+                    size_t counter{0};
+                    if constexpr(types::is_signed<T>::value)
+                    {
+                        ++counter;
+                        type_value = static_cast<unsigned_type>(static_cast<unsigned_type>(1) << (types::bit_width<T>::value - 1));
+                    }
+                    else type_value = static_cast<unsigned_type>(~static_cast<unsigned_type>(0));
 
-    template<typename T, format_parser::representation Rep>
-    struct create_buffer
-    {
-        static constexpr size_t value{get_buffer_size<T, Rep>()};
+                    for(; type_value != 0; type_value /= 10) ++counter;
+
+                    if constexpr(!types::is_signed<T>::value)
+                    {
+                        counter = static_cast<size_t>((counter + 1) & static_cast<size_t>(~static_cast<size_t>(1)));
+                    }
+                    return counter;
+                }
+                else static_assert(false, "Numbers can not have the lexical flag '{l}'");
+            }
+
+        public:
+            template<typename T, format_parser::representation Rep>
+            struct size
+            {
+                static constexpr size_t value{get_buffer_size<T, Rep>()};
+            };
     };
-    
+
     template<size_t K, typename T, format_parser::representation Rep>
-    struct arg_storage;
+    struct arg_storage
+    {
+        private:
+            static constexpr size_t size{buffer::size<T, Rep>::value};
+            static_assert(size <= UINT8_MAX, "Size must not exceed 255");
+
+        public:
+            char text[size];
+            const uint8_t length;
+
+        private:
+            [[gnu::always_inline]]
+            uint8_t pick_convertion(const T value) noexcept
+            {
+                const char* ptr_start{};
+                char* end{text + size};
+                if constexpr(Rep == format_parser::representation::dec) ptr_start = internals::convert_to_dec(value, end);
+                else if constexpr(Rep == format_parser::representation::hex) ptr_start = internals::convert_to_hex(value, end);
+                else ptr_start = internals::convert_to_bin(value, end);
+                return static_cast<uint8_t>(end - ptr_start);
+            }
+
+        public:
+            [[gnu::always_inline]]
+            explicit arg_storage(const T value) noexcept: length{pick_convertion(value)}
+            {}
+
+            [[gnu::always_inline]] [[nodiscard]]
+            const char* begin() const noexcept { return text + size - length;}
+    };
 
     template<size_t K, format_parser::representation Rep>
     struct arg_storage<K, const char*, Rep>
@@ -74,21 +107,37 @@ namespace terminal::internals
         constexpr explicit arg_storage(bool) noexcept {}
     };
 
+
+
     namespace testing
     {
-        static_assert(dec_output_size<int8_t>::value == 4);
-        static_assert(dec_output_size<uint8_t>::value == 4);
-        static_assert(dec_output_size<int16_t>::value == 6);
-        static_assert(dec_output_size<uint16_t>::value == 6);
-        static_assert(dec_output_size<int32_t>::value == 11);
-        static_assert(dec_output_size<uint32_t>::value == 10);
-        static_assert(dec_output_size<int64_t>::value == 20);
-        static_assert(dec_output_size<uint64_t>::value == 20);
+        static_assert(buffer::size<int8_t, format_parser::representation::hex>::value == 4);
+        static_assert(buffer::size<uint8_t, format_parser::representation::hex>::value == 4);
+        static_assert(buffer::size<int16_t, format_parser::representation::hex>::value == 6);
+        static_assert(buffer::size<uint16_t, format_parser::representation::hex>::value == 6);
+        static_assert(buffer::size<int32_t, format_parser::representation::hex>::value == 10);
+        static_assert(buffer::size<uint32_t, format_parser::representation::hex>::value == 10);
+        static_assert(buffer::size<int64_t, format_parser::representation::hex>::value == 18);
+        static_assert(buffer::size<uint64_t, format_parser::representation::hex>::value == 18);
 
-        constexpr size_t size_unsigned_8_hex{buffer_size<uint8_t, format_parser::representation::hex>()};
-        constexpr size_t size_unsigend_16_bin{buffer_size<uint16_t, format_parser::representation::bin>()};
-        constexpr size_t size_signed_8_dec{buffer_size<int8_t, format_parser::representation::dec>()};
-        
+        static_assert(buffer::size<int8_t, format_parser::representation::dec>::value == 4);
+        static_assert(buffer::size<uint8_t, format_parser::representation::dec>::value == 4);
+        static_assert(buffer::size<int16_t, format_parser::representation::dec>::value == 6);
+        static_assert(buffer::size<uint16_t, format_parser::representation::dec>::value == 6);
+        static_assert(buffer::size<int32_t, format_parser::representation::dec>::value == 11);
+        static_assert(buffer::size<uint32_t, format_parser::representation::dec>::value == 10);
+        static_assert(buffer::size<int64_t, format_parser::representation::dec>::value == 20);
+        static_assert(buffer::size<uint64_t, format_parser::representation::dec>::value == 20);
+
+        static_assert(buffer::size<int8_t, format_parser::representation::bin>::value == 10);
+        static_assert(buffer::size<uint8_t, format_parser::representation::bin>::value == 10);
+        static_assert(buffer::size<int16_t, format_parser::representation::bin>::value == 18);
+        static_assert(buffer::size<uint16_t, format_parser::representation::bin>::value == 18);
+        static_assert(buffer::size<int32_t, format_parser::representation::bin>::value == 34);
+        static_assert(buffer::size<uint32_t, format_parser::representation::bin>::value == 34);
+        static_assert(buffer::size<int64_t, format_parser::representation::bin>::value == 66);
+        static_assert(buffer::size<uint64_t, format_parser::representation::bin>::value == 66);
+
         using arg_stor_const_char = arg_storage<0, const char*, format_parser::representation::dec>;
         static_assert(arg_stor_const_char{""}.length == 0);
         static_assert(arg_stor_const_char{"Thanos"}.length == 6);
