@@ -22,7 +22,6 @@ extern "C" [[noreturn]] void kernel_main()
     kernel::initialize_exceptions();
     drivers::initialize();
 
-    terminal::print<"Flag: {}\n">(cpu::features::get());
     // terminal::print<"Hex:\n">();
     // terminal::print<"{h}\n">(uint8_t{0});
     // terminal::print<"{h}\n">(uint8_t{255});
@@ -47,7 +46,9 @@ extern "C" [[noreturn]] void kernel_main()
     // terminal::print<"{}\n">(static_cast<int32_t>(INT32_MIN));
     // terminal::print<"{}\n">(static_cast<uint32_t>(UINT32_MAX));
 
-    
+    terminal::print<"{}|{}|{} {b}\n">('A', "Thanos", int32_t{-42}, uint8_t{5});
+
+
     // app::shell shell{};
     asm volatile("sti");
     // shell.run();
