@@ -9,7 +9,7 @@ namespace terminal::internals
     constexpr uint8_t nibble{4};
 
     template<typename T>
-    [[REGPARM(2)]]
+    [[gnu::noinline]] [[REGPARM(2)]]
     const char* convert_to_dec(T value, char* ptr) noexcept
     {
         using unsigned_type = types::convert_to_unsigned<T>;
@@ -45,7 +45,7 @@ namespace terminal::internals
     }
 
     template<typename T>
-    [[REGPARM(2)]]
+    [[gnu::noinline]] [[REGPARM(2)]]
     const char* convert_to_hex(T value, char* ptr) noexcept
     {
         using unsigned_type = types::convert_to_unsigned<T>;
@@ -61,12 +61,13 @@ namespace terminal::internals
         using uint16_al [[gnu::may_alias]] = uint16_t;
         // This means that the prefix is the characters 'x' and '0', and since the x86 arch uses little endian, in the memory it will pass as '0' and 'x'
         constexpr uint16_t prefix{0x7830};
+        ptr -= sizeof(uint16_t);
         *(reinterpret_cast<uint16_al*>(ptr)) = prefix;
         return ptr;
     }
 
 	template<typename T>
-	[[REGPARM(2)]]
+	[[gnu::noinline]] [[REGPARM(2)]]
 	const char* convert_to_bin(T value, char* ptr) noexcept
 	{
 		constexpr uint32_t mask{0x08080808ul};
