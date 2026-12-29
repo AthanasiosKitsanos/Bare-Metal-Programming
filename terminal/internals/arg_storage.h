@@ -4,6 +4,7 @@
 #include "format_parse.h"
 #include "output_conversions.h"
 #include "tools/count.h"
+#include "tools/builtin.h"
 
 namespace terminal::internals
 {
@@ -52,10 +53,10 @@ namespace terminal::internals
         private:
             static constexpr size_t size{buffer::size<T, Rep>::value};
             static_assert(size <= UINT8_MAX, "Size must not exceed 255");
+            const uint8_t length;
 
         public:
             char text[size];
-            const uint8_t length;
 
         private:
             [[gnu::always_inline]]
@@ -76,6 +77,7 @@ namespace terminal::internals
 
             [[gnu::always_inline]] [[nodiscard]]
             const char* begin() const noexcept { return text + size - length;}
+
     };
 
     template<size_t K, format_parser::representation Rep>
@@ -101,13 +103,39 @@ namespace terminal::internals
     template<size_t K, format_parser::representation Rep>
     struct arg_storage<K, bool, Rep>
     {
-        static_assert(Rep == format_parser::representation::dec || Rep == format_parser::representation::lex, "Argument of type 'bool' must have a dec or a lexical representation, use {} or {l}");
+        static_assert(Rep == format_parser::representation::dec, "Argument of type 'bool' must have a dec or a lexical representation, use {} or {l}");
 
         [[gnu::always_inline]]
         constexpr explicit arg_storage(bool) noexcept {}
     };
 
+    // The buffer below will be only used for the lexical boolean
+    inline constexpr char lexical_buffer[]{"truefalse"};
 
+    template<size_t K>
+    struct arg_storage<K, bool, format_parser::representation::lex>
+    {
+        private:
+            static constexpr size_t true_length{count::str_len("true")};
+
+        public:
+            [[gnu::always_inline]]
+            constexpr explicit arg_storage(const bool) noexcept {}
+
+            [[gnu::always_inline]]
+            static constexpr const char* begin(bool value) noexcept
+            {
+                const bool is_false{!value};
+                return lexical_buffer + (is_false << builtin::trailing_zeros(true_length));
+            }
+
+            [[gnu::always_inline]]
+            static constexpr size_t length(const bool value) noexcept
+            {
+                const bool is_false{!value};
+                return true_length + is_false;
+            }
+    };
 
     namespace testing
     {
@@ -147,9 +175,9 @@ namespace terminal::internals
         using arg_stor_char = arg_storage<0, char, format_parser::representation::dec>;
         static_assert(sizeof(arg_stor_char) == 1);
 
-        using arg_stor_bool_0 = arg_storage<0, bool, format_parser::representation::dec>;
-        using arg_stor_bool_1 = arg_storage<0, bool, format_parser::representation::lex>;
+        using arg_stor_bool_0 = arg_storage<0, bool, format_parser::representation::lex>;
         static_assert(sizeof(arg_stor_bool_0) == 1);
-        static_assert(sizeof(arg_stor_bool_1) == 1);
+        static_assert(arg_stor_bool_0::length(true) == 4);
+        static_assert(arg_stor_bool_0::length(false) == 5);
     }
 }

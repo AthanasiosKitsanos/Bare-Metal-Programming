@@ -6,6 +6,8 @@
 #include "tools/sequence.h"
 #include "output.h"
 #include "internals/arg_storage.h"
+#include "tools/cmp.h"
+#include "tools/builtin.h"
 
 namespace terminal
 {
@@ -102,39 +104,22 @@ namespace terminal
                         const size_t length{static_cast<size_t>(ptr - var_value)};
                         state_snapshot = output::write_text(state_snapshot, var_value, length);
                     }
+                    else if constexpr(types::cmp::equal<typename variable::type, bool>::value)
+                    {
+                        if constexpr(t.rep == format_parser::representation::dec)
+                        {
+                            state_snapshot = output::write_single_character(state_snapshot, static_cast<char>('0' + var_value));
+                        }
+                        else
+                        {
+                            using bool_arg = internals::arg_storage<t.base, typename variable::type, t.rep>;
+                            state_snapshot = output::write_text(state_snapshot, bool_arg::begin(var_value), bool_arg::length(var_value));
+                        }
+                    }
                     else
                     {
                         const internals::arg_storage<t.base, typename variable::type, t.rep> arg{var_value};
                         state_snapshot = output::write_text(state_snapshot, arg.begin(), arg.length);
-                        // if constexpr(t.rep == format_parser::representation::bin)
-                        // {
-                       	// 	constexpr size_t size{internals::buffer::size<typename variable::type, t.rep>::value};
-                        // 	char buffer[internals::buffer::size<typename variable::type, t.rep>::value];
-                        //   	char* ptr_end{buffer + size};
-                        //    	const char* const ptr_start{internals::convert_to_bin(var_value, ptr_end)};
-                        //     state_snapshot = output::write_text(state_snapshot, ptr_start, ptr_end - ptr_start);
-                        // }
-                        // else if constexpr(t.rep == format_parser::representation::hex)
-                        // {
-                        //     constexpr size_t size{internals::buffer::size<typename variable::type, t.rep>::value};
-                        //     char buffer[size];
-                        //     char* ptr_end{buffer + size};
-                        //     const char* const ptr_start{internals::convert_to_hex(var_value, ptr_end)};
-                        //     state_snapshot = output::write_text(state_snapshot, ptr_start, ptr_end - ptr_start);
-                        // }
-                        // else if constexpr(t.rep == format_parser::representation::lex)
-                        // {
-                        //     static_assert(types::cmp::equal<typename variable::type, bool>::value, "To use lexical, the type of the value needs to be a bool");
-
-                        // }
-                        // else
-                        // {
-                        //     constexpr size_t size{internals::buffer::size<typename variable::type, t.rep>::value};
-                        //     char buffer[size];
-                        //     char* ptr_end{buffer + size};
-                        //     const char* ptr_start{internals::convert_to_dec(var_value, ptr_end)};
-                        //     state_snapshot = output::write_text(state_snapshot, ptr_start, ptr_end - ptr_start);
-                        // }
                     }
                 }
                 else
