@@ -42,10 +42,7 @@ namespace terminal
         using tkn_collection = format_parser::valid_token_collection<Fmt>;
         static_assert(tkn_collection::total_arguments == total_args, "number of placeholders does not match the amount of arguments given");
 
-        // [&]<size_t... A>(sequence::index_list<A...>)
-        // {
-
-        // }(sequence::make_index_list<tkn_collection::total_arguments>{});
+        const internals::arg_storage_collection<tkn_collection, sequence::make_index_list<total_args>, Args...> arg_collection{values...};
 
         cpu::interrupt_guard guard{};
 
@@ -93,16 +90,15 @@ namespace terminal
                 {
                     using variable = types::get_type<t.base, Args...>;
                     const auto var_value{variable::value(values...)};
+                    using storage_type = internals::arg_storage<t.base, typename variable::type, t.rep>;
                     if constexpr(types::cmp::equal<typename variable::type, char>::value)
                     {
                         state_snapshot = output::write_single_character(state_snapshot, var_value);
                     }
                     else if constexpr(types::cmp::equal<typename variable::type, const char*>::value)
                     {
-                        const char* ptr{var_value};
-                        while(*ptr != '\0') ++ptr;
-                        const size_t length{static_cast<size_t>(ptr - var_value)};
-                        state_snapshot = output::write_text(state_snapshot, var_value, length);
+                        const storage_type* const ar{static_cast<const storage_type*>(&arg_collection)};
+                        state_snapshot = output::write_text(state_snapshot, var_value, ar->length);
                     }
                     else if constexpr(types::cmp::equal<typename variable::type, bool>::value)
                     {
@@ -112,14 +108,13 @@ namespace terminal
                         }
                         else
                         {
-                            using bool_arg = internals::arg_storage<t.base, typename variable::type, t.rep>;
-                            state_snapshot = output::write_text(state_snapshot, bool_arg::begin(var_value), bool_arg::length(var_value));
+                            state_snapshot = output::write_text(state_snapshot, storage_type::begin(var_value), storage_type::length(var_value));
                         }
                     }
                     else
                     {
-                        const internals::arg_storage<t.base, typename variable::type, t.rep> arg{var_value};
-                        state_snapshot = output::write_text(state_snapshot, arg.begin(), arg.length);
+                        const storage_type* const ar{static_cast<const storage_type*>(&arg_collection)};
+                        state_snapshot = output::write_text(state_snapshot, ar->begin(), ar->length);
                     }
                 }
                 else

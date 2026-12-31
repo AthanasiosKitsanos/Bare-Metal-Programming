@@ -53,10 +53,10 @@ namespace terminal::internals
         private:
             static constexpr size_t size{buffer::size<T, Rep>::value};
             static_assert(size <= UINT8_MAX, "Size must not exceed 255");
-            const uint8_t length;
+            char text[size];
 
         public:
-            char text[size];
+            const uint8_t length;
 
         private:
             [[gnu::always_inline]]
@@ -84,10 +84,10 @@ namespace terminal::internals
     struct arg_storage<K, const char*, Rep>
     {
         static_assert(Rep == format_parser::representation::dec, "Argument of type 'const char*' must have a dec representation, use {} without letters inside");
-        const size_t length;
+        size_t length;
 
         [[gnu::always_inline]]
-        constexpr explicit arg_storage(const char* ptr) noexcept: length{count::str_len(ptr)}
+        constexpr explicit arg_storage(const char* ptr) noexcept: length{static_cast<size_t>(count::str_len(ptr))}
         {}
     };
 
@@ -137,6 +137,18 @@ namespace terminal::internals
             }
     };
 
+    template<typename Tokens, typename List, typename... Args>
+    struct arg_storage_collection;
+
+    template<typename Tokens, size_t... I, typename... Args>
+    struct arg_storage_collection<Tokens, sequence::index_list<I...>, Args...>
+        : arg_storage<I, Args, Tokens{}.get_argument(I).rep>...
+    {
+        [[gnu::always_inline]]
+        explicit arg_storage_collection(Args... values) noexcept: arg_storage<I, Args, Tokens{}.get_argument(I).rep>{values}...
+        {} 
+    };
+
     namespace testing
     {
         static_assert(buffer::size<int8_t, format_parser::representation::hex>::value == 4);
@@ -179,5 +191,11 @@ namespace terminal::internals
         static_assert(sizeof(arg_stor_bool_0) == 1);
         static_assert(arg_stor_bool_0::length(true) == 4);
         static_assert(arg_stor_bool_0::length(false) == 5);
+        
+        constexpr tools::fixed_string str{"{h} {l} {}"};
+        using t_collection = format_parser::valid_token_collection<str>;
+        using list = sequence::make_index_list<3>;
+        static_assert(sizeof(arg_storage_collection<t_collection, list, int16_t, bool, const char*>) == 12);
+        
     }
 }

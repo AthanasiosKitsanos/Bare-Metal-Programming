@@ -1,14 +1,15 @@
 #pragma once
 
 #include <stddef.h>
+#include "tools/arch.h"
 
 namespace count
 {
-    [[gnu::always_inline]]
-    constexpr size_t str_len(const char* ptr) noexcept
+    [[gnu::noinline]] [[REGPARM(1)]]
+    constexpr uint8_t str_len(const char* ptr) noexcept
     {
-        const char* end{ptr};
-        while(*end != '\0') ++end;
-        return static_cast<size_t>(end - ptr);
+        uint8_t count{0};
+        for(; *ptr != '\0'; ++ptr) ++count;
+        return count;
     }
 }

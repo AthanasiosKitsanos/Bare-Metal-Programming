@@ -22,9 +22,9 @@ extern "C" [[noreturn]] void kernel_main()
     kernel::initialize_exceptions();
     drivers::initialize();
 
-    terminal::print<"{} {} {l} {l}">(true, false, true, false);
     asm volatile("sti");
 
+    // terminal::print<"{h}|{l}|{}|{b}|{}|{}">(int16_t{5}, true, "Thanos", uint8_t{5}, -42, 'A');
     for(;;)
     {
         asm volatile("hlt");
