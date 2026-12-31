@@ -12,7 +12,7 @@ namespace terminal::internals
     [[gnu::noinline]] [[REGPARM(2)]]
     const char* convert_to_dec(T value, char* ptr) noexcept
     {
-        using unsigned_type = types::convert_to_unsigned<T>;
+        using unsigned_type = _unsigned(T);
         bool is_less_than_zero{false};
         unsigned_type val{static_cast<unsigned_type>(value)};
         if constexpr(types::is_signed<T>::value)
@@ -48,7 +48,7 @@ namespace terminal::internals
     [[gnu::noinline]] [[REGPARM(2)]]
     const char* convert_to_hex(T value, char* ptr) noexcept
     {
-        using unsigned_type = types::convert_to_unsigned<T>;
+        using unsigned_type = _unsigned(T);
         unsigned_type val{static_cast<unsigned_type>(value)};
         do
         {
@@ -75,7 +75,7 @@ namespace terminal::internals
 		constexpr uint32_t magic_num{0x08040201ul};
 
 		using uint32_al [[gnu::may_alias]] = uint32_t;
-		using unsigned_type = types::convert_to_unsigned<T>;
+		using unsigned_type = _unsigned(T);
 		unsigned_type val{static_cast<unsigned_type>(value)};
 
 		do

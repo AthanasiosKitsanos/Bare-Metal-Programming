@@ -91,16 +91,16 @@ namespace terminal
                     using variable = types::get_type<t.base, Args...>;
                     const auto var_value{variable::value(values...)};
                     using storage_type = internals::arg_storage<t.base, typename variable::type, t.rep>;
-                    if constexpr(types::cmp::equal<typename variable::type, char>::value)
+                    if constexpr(__is_same(typename variable::type, char))
                     {
                         state_snapshot = output::write_single_character(state_snapshot, var_value);
                     }
-                    else if constexpr(types::cmp::equal<typename variable::type, const char*>::value)
+                    else if constexpr(__is_same(typename variable::type, const char*))
                     {
                         const storage_type* const ar{static_cast<const storage_type*>(&arg_collection)};
                         state_snapshot = output::write_text(state_snapshot, var_value, ar->length);
                     }
-                    else if constexpr(types::cmp::equal<typename variable::type, bool>::value)
+                    else if constexpr(__is_same(typename variable::type, bool))
                     {
                         if constexpr(t.rep == format_parser::representation::dec)
                         {

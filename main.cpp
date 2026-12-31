@@ -24,7 +24,8 @@ extern "C" [[noreturn]] void kernel_main()
 
     asm volatile("sti");
 
-    // terminal::print<"{h}|{l}|{}|{b}|{}|{}">(int16_t{5}, true, "Thanos", uint8_t{5}, -42, 'A');
+    terminal::print<"{}">(5u);
+    terminal::print<"{}">(uint32_t{5});
     for(;;)
     {
         asm volatile("hlt");

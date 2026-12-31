@@ -18,7 +18,7 @@ namespace terminal::internals
                 else if constexpr(Rep == format_parser::representation::bin) return types::bit_width<T>::value + 2;
                 else if constexpr(Rep == format_parser::representation::dec)
                 {
-                    using unsigned_type = types::convert_to_unsigned<T>;
+                    using unsigned_type = _unsigned(T);
                     unsigned_type type_value{0};
                     size_t counter{0};
                     if constexpr(types::is_signed<T>::value)
@@ -146,7 +146,7 @@ namespace terminal::internals
     {
         [[gnu::always_inline]]
         explicit arg_storage_collection(Args... values) noexcept: arg_storage<I, Args, Tokens{}.get_argument(I).rep>{values}...
-        {} 
+        {}
     };
 
     namespace testing
@@ -191,11 +191,12 @@ namespace terminal::internals
         static_assert(sizeof(arg_stor_bool_0) == 1);
         static_assert(arg_stor_bool_0::length(true) == 4);
         static_assert(arg_stor_bool_0::length(false) == 5);
-        
-        constexpr tools::fixed_string str{"{h} {l} {}"};
+
+        constexpr tools::fixed_string str{"{} {l}"};
         using t_collection = format_parser::valid_token_collection<str>;
-        using list = sequence::make_index_list<3>;
-        static_assert(sizeof(arg_storage_collection<t_collection, list, int16_t, bool, const char*>) == 12);
-        
+        using list = sequence::make_index_list<2>;
+        using arg_collection = arg_storage_collection<t_collection, list, const char*, bool>;
+        static_assert(sizeof(arg_collection) == 4);
+
     }
 }

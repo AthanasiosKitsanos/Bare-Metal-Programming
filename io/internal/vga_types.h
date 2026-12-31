@@ -30,7 +30,7 @@ namespace io::types_t
         uint16_t reserved;
     };
 
-    using state_t = types::pick<arch::is_x64, state_64, state_32>;
+    using state_t = pick_if(arch::is_x64, state_64, state_32);
 
     static_assert((sizeof(state_32) == 4), "Keep state_t size at 4 or 8 bytes.");
     static_assert((alignof(state_32) == align_32), "Keep state_t aligned at 4 or 8.");
@@ -76,4 +76,4 @@ namespace io::types_t
 }
 
 using layout = io::types_t::rules<sizeof(uintptr_t)>;
-using vga_state_packed = types::pick<arch::is_x64, uint64_t, uint32_t>;
+using vga_state_packed = pick_if(arch::is_x64, uint64_t, uint32_t);

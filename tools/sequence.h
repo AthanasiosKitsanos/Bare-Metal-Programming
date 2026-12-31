@@ -29,6 +29,6 @@ namespace sequence
         using make_index_list = index_list<__integer_pack(N)...>;
     #endif
 
-    static_assert(types::cmp::equal<make_index_list<3>, index_list<0, 1, 2>>::value, "make_index_list<3> must be index_list<0, 1, 2>");
-    static_assert(types::cmp::equal<make_index_list<0>, index_list<>>::value, "make_index_list<0> must be an empty index_list");
+    static_assert(__is_same(make_index_list<3>, index_list<0, 1, 2>), "make_index_list<3> must be index_list<0, 1, 2>");
+    static_assert(__is_same(make_index_list<0>, index_list<>), "make_index_list<0> must be an empty index_list");
 }
