@@ -1,0 +1,4 @@
+CompileFlags:
+  Compiler: /usr/bin/g++   # host C++ compiler; allowed by --query-driver in Zed settings
+  Add:
+    - -std=c++20

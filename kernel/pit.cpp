@@ -22,16 +22,16 @@ namespace kernel
     {
         if(frequency < min_supported_frequency || frequency > max_supported_frequency)
         {
-            kernel::logger log{};
-            log.panic("Failed to initialize PIT");
+            // kernel::logger log{};
+            // log.panic("Failed to initialize PIT");
             return;
         }
 
         const uint32_t divisor_32{(input_frequency + frequency / 2) / frequency};
         if(divisor_32 < min_divisor || divisor_32 > max_divisor)
         {
-            kernel::logger log{};
-            log.panic("Failed to initialize PIT");
+            // kernel::logger log{};
+            // log.panic("Failed to initialize PIT");
             return;
         }
 

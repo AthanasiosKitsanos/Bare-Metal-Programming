@@ -1,7 +1,10 @@
+.vscode
 bin
 obj
-.vscode
-.zed
+ci_files
 elf
 lib
-.clangd
+obj
+code_32_dis.txt
+dism
+kernel_dis.txt

@@ -1,250 +1,201 @@
 #include "vga_text_buffer.h"
 #include "hardware_cursor.h"
 #include "cpu/features.h"
-#include <immintrin.h>
+#include "tools/cmp.h"
+#include "io/internal/vga_templates.h"
+#include "tools/builtin.h"
 
 namespace
 {
-    [[gnu::target("sse2")]] [[gnu::regparm(3)]]
-    void use_sse_2(volatile uint32_t* dst, uint16_t bytes, const uint32_t entry) noexcept
+    template<uint32_t entry>
+    [[gnu::always_inline]]
+    inline void clear_row(volatile uint32_t* const cell, const uint8_t bytes) noexcept
     {
-        bytes >>= 4;
-        __m128i blank{_mm_set1_epi32(static_cast<int>(entry))};
-        __m128i* ptr{reinterpret_cast<__m128i*>(const_cast<uint32_t*>(dst))};
-        const __m128i* const end{ptr + bytes};
-        while(ptr < end)
-        {
-            _mm_store_si128(ptr, blank);
-            ++ptr;
-        }
+        io::vga::g_fill_dispatch<entry>[cpu::features::get()](cell, bytes);
     }
-
-    [[gnu::target("avx2")]] [[gnu::regparm(3)]]
-    void use_avx_2(volatile uint32_t* dst, uint16_t bytes, const uint32_t entry) noexcept
-    {
-        bytes >>= 5;
-        __m256i blank{_mm256_set1_epi32(static_cast<int>(entry))};
-        __m256i* ptr{reinterpret_cast<__m256i*>(const_cast<uint32_t*>(dst))};
-        const __m256i* const end{ptr + bytes};
-        while(ptr < end)
-        {
-            _mm256_store_si256(ptr, blank);
-            ++ptr;
-        }   
-    }
-
-    [[gnu::regparm(3)]]
-    void fallback_fill(volatile uint32_t* dst, uint16_t bytes, const uint32_t entry) noexcept
-    {
-        bytes >>= 2;
-        const volatile uint32_t* const end{dst + bytes};
-        while(dst < end)
-        {
-            *dst = entry;
-            ++dst;
-        }
-    }
-
-    
-    using fill_fn = void(*)(volatile uint32_t* dst, uint16_t count, const uint32_t entry) noexcept [[gnu::regparm(3)]];
-    struct fill_functions
-    {
-        fill_fn entries[3];
-
-        constexpr fill_functions(): entries{fallback_fill, use_sse_2, use_avx_2}
-        {}
-    };
-    constexpr fill_functions g_dispatch{};
-
-    [[gnu::target("sse2")]] [[gnu::regparm(3)]]
-    volatile uint32_t* use_sse_2_copy(const volatile uint32_t* src, volatile uint32_t* dst, uint16_t count) noexcept
-    {
-        count >>= 4;
-        const __m128i* source{reinterpret_cast<__m128i*>(const_cast<uint32_t*>(src))};
-        __m128i* destination{reinterpret_cast<__m128i*>(const_cast<uint32_t*>(dst))};
-        const __m128i* const end{source + count};
-        while(source < end)
-        {
-            _mm_store_si128(destination, _mm_load_si128(source));
-            ++destination;
-            ++source;
-        }
-        return reinterpret_cast<volatile uint32_t*>(destination);
-    }
-
-    [[gnu::target("avx2")]] [[gnu::regparm(3)]]
-    volatile uint32_t* use_avx_2_copy(const volatile uint32_t* src, volatile uint32_t* dst, uint16_t count) noexcept
-    {
-        count >>= 5;
-        const __m256i* source{reinterpret_cast<__m256i*>(const_cast<uint32_t*>(src))};
-        __m256i * destination{reinterpret_cast<__m256i*>(const_cast<uint32_t*>(dst))};
-        const __m256i* const end{source + count};
-        while(source < end)
-        {
-            _mm256_store_si256(destination, _mm256_load_si256(source));
-            ++source;
-            ++destination;
-        }
-        return reinterpret_cast<volatile uint32_t*>(destination);
-    }
-
-    [[gnu::regparm(3)]]
-    volatile uint32_t* fallback_copy(const volatile uint32_t* src, volatile uint32_t* dst, uint16_t count) noexcept
-    {
-        count >>= 2;
-        const volatile uint32_t* const end{src + count};
-        while(src < end)
-        {
-            *dst = *src;
-            ++dst;
-            ++src;
-        }
-        return dst;
-    }
-
-    using fill_copy_fn = volatile uint32_t*(*)(const volatile uint32_t* source, volatile uint32_t* dst, uint16_t count) noexcept [[gnu::regparm(3)]];
-    struct fill_copy_function
-    {
-        fill_copy_fn entries[3];
-
-        constexpr fill_copy_function(): entries{fallback_copy, use_sse_2_copy, use_avx_2_copy}
-        {}
-    };
-    constexpr fill_copy_function g_dispatch_cpy{};
 }
 
 namespace io
 {
-    void vga_text_buffer::reset() noexcept
+    [[REGPARM(3)]] [[gnu::hot]] [[gnu::noinline]] [[nodiscard]]
+    vga_state_packed vga_text_buffer::write_on_screen(vga_state_packed state_snapshot, const char *ptr, size_t length) noexcept
     {
-        constexpr uint16_t copy_bytes{(vga_height - 1) * vga_width << 1};
+        const uint32_t color{static_cast<uint32_t>(state_snapshot >> layout::isolate_color)};
+        volatile uint16_t* cell_ptr{cell(state_snapshot)};
+        while(length > 0)
+        {
+            const size_t segment_length{cmp::min_cmov(length, static_cast<size_t>(vga_width - static_cast<uint8_t>(state_snapshot >> layout::isolate_column)))};
+            const char* const end{ptr + segment_length};
+            for(; ptr < end; ++ptr)
+            {
+                *cell_ptr = make_entry(color, *ptr);
+                ++cell_ptr;
+            }
+            state_snapshot += (layout::step * segment_length);
+            if(static_cast<uint8_t>(state_snapshot >> layout::isolate_column) >= vga_width)
+            {
+                state_snapshot = next_line(state_snapshot);
+                cell_ptr = cell(state_snapshot);
+            }
+            length -= segment_length;
+        }
+        return state_snapshot;
+    }
 
-        const volatile uint32_t* source{begin_32() + ((base_row * vga_width) >> 1)};
+    [[gnu::noinline]] [[REGPARM(1)]] [[gnu::cold]] [[nodiscard]]
+    vga_state_packed vga_text_buffer::reset(vga_state_packed s) noexcept
+    {
+        const volatile uint32_t* source{begin_32() + ((static_cast<uint8_t>(s >> layout::isolate_base_row) * vga_width) >> 1)};
         constexpr uint16_t dst_width{vga_width >> 1};
         volatile uint32_t* destination{begin_32() + dst_width};
 
-        uint8_t idx{cpu::features::get()};
-        destination = g_dispatch_cpy.entries[idx](source, destination, copy_bytes);
-
+        const uint8_t idx{cpu::features::get()};
         constexpr uint8_t vga_height_m1{vga_height - 1};
-        base_row = 1;
-        row = vga_height_m1;
+        constexpr size_t copy_bytes{static_cast<size_t>(vga_height_m1 * vga_width << 1)};
+        destination = vga::g_copy_dispatch<copy_bytes>[idx](source, destination);
+
+
+        constexpr vga_state_packed values{layout::inc_base_row | (layout::inc_row * vga_height_m1) | (arch::is_x64 ? vga_height * vga_width : 0)};
+        s = (s & layout::keep_color_n_reset) | values;
 
         constexpr uint8_t remaining_bytes{vga_width << 1};
-        constexpr uint16_t entry{make_entry(' ', default_color)};
-        constexpr uint32_t entry_32{(static_cast<uint32_t>(entry) << 16 | entry)};
-        g_dispatch.entries[idx](destination, remaining_bytes, entry_32);
+        vga::g_fill_dispatch<default_entry_32>[idx](destination, remaining_bytes);
+        return s;
     }
 
+    [[gnu::noinline]]
     void vga_text_buffer::clear() noexcept
     {
-        constexpr uint16_t entry{make_entry(' ', default_color)};
-        constexpr uint32_t entry_32{(static_cast<uint32_t>(entry) << 16) | entry};
-        constexpr uint16_t bytes{length};
+        constexpr uint16_t length{static_cast<uint16_t>(vga_height * vga_width) << 1};
+        vga::g_fill_dispatch<default_entry_32>[cpu::features::get()](begin_32(), length);
 
-        g_dispatch.entries[cpu::features::get()](begin_32(), bytes, entry_32);
-
-        base_row = 0;
-        column = 0;
-        row = 0;
+        vga_state_packed snapshot{builtin::convert_type<vga_state_packed>(state)};
+        snapshot &= layout::keep_color_n_reset;
+        state = builtin::convert_type<io::types_t::state_t>(snapshot);
 
         hardware_cursor::set_display_start(0);
     }
 
-    [[gnu::regparm(1)]]
-    void vga_text_buffer::clear_row() noexcept
+    [[REGPARM(2)]] [[gnu::noinline]] [[nodiscard]]
+    vga_state_packed vga_text_buffer::put(vga_state_packed state_snapshot, const char c) noexcept
     {
-        constexpr uint16_t entry{make_entry(' ', default_color)};
-        constexpr uint32_t entry_32{(static_cast<uint32_t>(entry) << 16) | entry};
-        constexpr uint8_t bytes{vga_width << 1};
-
-        g_dispatch.entries[cpu::features::get()](cell_32(), bytes, entry_32);
-    }
-
-    [[gnu::regparm(2)]]
-    void vga_text_buffer::put(char c) noexcept
-    {
-        *cell() = make_entry(c, active_color);
-        move_forward();
-    }
-
-    [[gnu::regparm(1)]]
-    void vga_text_buffer::remove_last_char() noexcept
-    {
-        move_backwards();
-        *cell() = make_entry(' ', active_color);
-    }
-
-    [[gnu::regparm(1)]]
-    void vga_text_buffer::move_forward() noexcept
-    {
-        ++column;
-
-        bool overflowed{column == vga_width};
-        column -= overflowed * vga_width;
-        row += overflowed;
-
-        overflowed = (row == vga_height);
-        base_row += overflowed;
-        row -= overflowed;
-
-        if(overflowed)
+        const uint32_t color{static_cast<uint32_t>(state_snapshot >> layout::isolate_color)};
+        *cell(state_snapshot) = make_entry(color, c);
+        state_snapshot += layout::step;
+        if(static_cast<uint8_t>(state_snapshot >> layout::isolate_column) >= vga_width)
         {
-            if(base_row > base_row_max) reset();
-            else clear_row();
-            hardware_cursor::set_display_start(base_row * vga_width);
+            state_snapshot = next_line(state_snapshot);
         }
+        return state_snapshot;
     }
 
-    [[gnu::regparm(1)]]
-    void vga_text_buffer::move_backwards() noexcept
+    [[gnu::noinline]] [[gnu::cold]] [[REGPARM(1)]] [[nodiscard]]
+    vga_state_packed vga_text_buffer::remove_last_char(vga_state_packed state_snapshot) noexcept
     {
-        bool column_at_end{column == 0};
-        column = (column - 1) + column_at_end * vga_width;
-
-        bool row_at_end{static_cast<bool>((row == 0) & (column_at_end))};
-        base_row -= row_at_end;
-        row = (row - column_at_end) + row_at_end * vga_height;
-    }
-
-    [[gnu::regparm(1)]]
-    void vga_text_buffer::move_to_next_line() noexcept
-    {
-        column = 0;
-        ++row;
-        bool overflowed{(row == vga_height)};
-        base_row += overflowed;
-        row -= overflowed;
-        
-        if(overflowed)
+        if((state_snapshot & ~layout::keep_color_n_reset) != 0)
         {
-            if(base_row > base_row_max) reset();
-             else clear_row();
-            hardware_cursor::set_display_start(base_row * vga_width);
+            state_snapshot = move_backwards(state_snapshot);
+            *cell(state_snapshot) = make_entry(static_cast<uint32_t>(state_snapshot >> layout::isolate_color), ' ');
         }
+        return state_snapshot;
     }
 
-    [[gnu::regparm(2)]]
-    void vga_text_buffer::move_cursor_left_n(const uint8_t count) noexcept
+    [[REGPARM(1)]] [[gnu::noinline]] [[nodiscard]]
+    vga_state_packed vga_text_buffer::next_line(vga_state_packed state_snapshot) noexcept
     {
-        int16_t abs_pos{static_cast<int16_t>(row * vga_width + column - count)};
-        const uint8_t new_row{static_cast<uint8_t>(abs_pos / vga_width)};
-        const uint8_t new_column{static_cast<uint8_t>(abs_pos - new_row * vga_width)};
+            state_snapshot &= layout::reset_column;
+            state_snapshot += layout::inc_row;
 
-        base_row -= static_cast<uint8_t>(row - new_row);
-        row = new_row;
-        column = new_column;
+            if(static_cast<uint8_t>(state_snapshot >> layout::isolate_row) == vga_height)
+            {
+                state_snapshot += layout::inc_base_row_dec_row;
+
+                if(static_cast<uint8_t>(state_snapshot >> layout::isolate_base_row) > base_row_max)
+                {
+                    state_snapshot = reset(state_snapshot);
+                }
+                else
+                {
+                    constexpr uint8_t bytes{vga_width << 1};
+                    clear_row<default_entry_32>(cell_32(state_snapshot), bytes);
+                }
+                hardware_cursor::set_display_start(static_cast<uint8_t>(state_snapshot >> layout::isolate_base_row) * vga_width);
+            }
+        return state_snapshot;
     }
 
-    [[gnu::regparm(2)]]
-    void vga_text_buffer::move_cursor_right_n(const uint8_t count) noexcept
+    [[REGPARM(1)]] [[gnu::noinline]] [[nodiscard]]
+    vga_state_packed vga_text_buffer::move_backwards(vga_state_packed state_snapshot) noexcept
     {
-        int16_t abs_pos{static_cast<int16_t>(row * vga_width + column + count)};
-        const uint8_t new_row{static_cast<uint8_t>(abs_pos / vga_width)};
-        const uint8_t new_column{static_cast<uint8_t>(abs_pos - new_row * vga_width)};
+        constexpr vga_state_packed e{static_cast<vga_state_packed>((vga_width << layout::isolate_column) - layout::step)};
+        constexpr vga_state_packed base_row{layout::inc_base_row - e};
+        constexpr vga_state_packed row{layout::inc_row - e};
+        if(static_cast<uint8_t>(state_snapshot >> layout::isolate_column) == 0x0u)
+        {
+            if(static_cast<uint8_t>(state_snapshot >> layout::isolate_row) == 0x0u)
+            {
+                if(static_cast<uint8_t>(state_snapshot >> layout::isolate_base_row) == 0x0u)
+                {
+                    return state_snapshot;
+                }
+                state_snapshot -= base_row;
+                io::hardware_cursor::set_display_start(static_cast<uint8_t>(state_snapshot >> layout::isolate_base_row) * vga_width);
+            }
+            else state_snapshot -= row;
+        }
+        else state_snapshot -= layout::step;
+        return state_snapshot;
+    }
 
-        base_row -= static_cast<uint8_t>(row - new_row);
-        row = new_row;
-        column = new_column;
+    // The destination is one that is already written
+    [[REGPARM(2)]] [[gnu::noinline]] [[nodiscard]]
+    vga_state_packed vga_text_buffer::move_cursor_left_n(vga_state_packed state_snapshot, const uint8_t count) noexcept
+    {
+        uint16_t pos{get_position(state_snapshot)};
+        pos = pos - cmp::min_cmov(pos, static_cast<uint16_t>(count));
+        const uint8_t abs_line{static_cast<uint8_t>(pos / vga_width)};
+        const uint8_t old_base_row{static_cast<uint8_t>(state_snapshot >> layout::isolate_base_row)};
+        const uint8_t new_base_row{cmp::min_cmov(old_base_row, abs_line)};
+
+        if(old_base_row != new_base_row)
+        {
+            hardware_cursor::set_display_start(new_base_row * vga_width);
+        }
+
+        const uint8_t new_row{static_cast<uint8_t>(abs_line - new_base_row)};
+        const uint8_t new_column{static_cast<uint8_t>(pos - (abs_line * vga_width))};
+        state_snapshot &= layout::keep_color_n_reset;
+        state_snapshot |= (static_cast<vga_state_packed>(new_base_row) << layout::isolate_base_row);
+        state_snapshot |= (static_cast<vga_state_packed>(new_row) << layout::isolate_row);
+        state_snapshot |= (static_cast<vga_state_packed>(new_column) << layout::isolate_column);
+        if constexpr(arch::is_x64) state_snapshot |= pos;
+        return state_snapshot;
+    }
+
+    // The destination is one that is already written
+    [[REGPARM(2)]] [[gnu::noinline]] [[nodiscard]]
+    vga_state_packed vga_text_buffer::move_cursor_right_n(vga_state_packed state_snapshot, const uint8_t count) noexcept
+    {
+        uint16_t pos{get_position(state_snapshot)};
+        constexpr uint16_t max_pos{(base_row_max + vga_height) * vga_width - 1};
+        pos = pos + cmp::min_cmov(static_cast<uint16_t>(max_pos - pos), static_cast<uint16_t>(count));
+        const uint8_t abs_line{static_cast<uint8_t>(pos / vga_width)};
+        const uint8_t old_base_row{static_cast<uint8_t>(state_snapshot >> layout::isolate_base_row)};
+        constexpr uint8_t vga_height_m1{vga_height - 1};
+        const uint8_t new_base_row{static_cast<uint8_t>(cmp::max_cmov(static_cast<uint8_t>(old_base_row + vga_height_m1), abs_line) - vga_height_m1)};
+
+        if(old_base_row != new_base_row)
+        {
+            hardware_cursor::set_display_start(new_base_row * vga_width);
+        }
+
+        const uint8_t new_row{static_cast<uint8_t>(abs_line - new_base_row)};
+        const uint8_t new_column{static_cast<uint8_t>(pos - (abs_line * vga_width))};
+        state_snapshot &= layout::keep_color_n_reset;
+        state_snapshot |= (static_cast<vga_state_packed>(new_base_row) << layout::isolate_base_row);
+        state_snapshot |= (static_cast<vga_state_packed>(new_row) << layout::isolate_row);
+        state_snapshot |= (static_cast<vga_state_packed>(new_column) << layout::isolate_column);
+        if constexpr(arch::is_x64) state_snapshot |= pos;
+        return state_snapshot;
     }
 }
